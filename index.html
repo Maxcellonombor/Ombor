@@ -161,6 +161,7 @@ table.spec td:first-child{color:var(--steel);width:42%}
 }
 @media (min-width:760px){.logo small{display:inline}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.vgrid{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vb{border:1px solid #B5C2CC;background:#fff;border-radius:6px;padding:7px 11px;font-weight:700;cursor:pointer;min-height:38px;color:var(--ink)}.vb.on{background:var(--ink);color:#fff;border-color:var(--ink)}.sech{font-size:24px;margin:24px 0 8px}.po-note{color:var(--steel);margin:0 0 12px;font-size:15px}.card.po{cursor:default}
 </style>
 </head>
 <body>
@@ -222,7 +223,11 @@ en:{
  f_title:'Title', f_titleph:'e.g. 48 V 560 Ah traction battery', f_price:'Price (optional)', f_cur:'Currency', f_qty:'Quantity in stock', f_wt:'Weight (kg)', f_desc:'Description', f_photos:'Photos (up to 6)', f_addph:'Add photos',
  save:'Save listing', saved:'Saved. New and edited listings go live after review.', del:'Delete', del_q:'Delete this listing?', editb:'Edit', hide:'Hide', show:'Submit for review',
  none_my:'You have no listings yet. Add your first battery.', none_inq:'No inquiries yet.', none_rev:'Nothing waiting for review.', approve:'Approve', reject:'Reject',
- need_dims:'Enter length, width and height: buyers search by size.', sign_first:'Sign in to sell batteries.', from:'From', back:'Back', close:'Close', uploading:'Uploading…', err:'Something went wrong. Try again.'
+ need_dims:'Enter length, width and height: buyers search by size.', sign_first:'Sign in to sell batteries.', from:'From', back:'Back', close:'Close', uploading:'Uploading…', err:'Something went wrong. Try again.',
+ sec_stock:'Available now', sec_order:'Made to order (prepayment)', order_note:'These models fit your compartment but no seller lists them right now. Order with prepayment: price, prepayment and lead time are confirmed after your request.', order_note2:'Price, prepayment amount and lead time are confirmed after your request.',
+ none_stock:'No matching listings in stock yet. See the made-to-order options below.', none_po:'No made-to-order models fit these dimensions.', order_btn:'Order with prepayment', po_title:'Made-to-order request', po_comp:'Your compartment',
+ po_sent:'Request sent. We will contact you about price, prepayment and lead time.', po_err:'Please enter your name, email and message.', po_msgdef:'I would like to order this battery with prepayment. Please send the price and lead time.',
+ ahx:'Exact', cells_txt:'{n} × 2 V cells', units_txt:'{n} × {v} V units', fits_in:'Fits: {l} × {w} mm', tab_po:'Pre-orders', none_po_admin:'No pre-orders yet.'
 },
 ru:{
  tagline:'Тяговые батареи, которые подходят', footer:'ForkliftCell связывает владельцев погрузчиков с продавцами батарей. Каждое объявление проходит проверку перед публикацией.',
@@ -248,7 +253,11 @@ ru:{
  f_title:'Название', f_titleph:'например: тяговая батарея 48 В 560 Ач', f_price:'Цена (необязательно)', f_cur:'Валюта', f_qty:'Количество в наличии', f_wt:'Вес (кг)', f_desc:'Описание', f_photos:'Фото (до 6)', f_addph:'Добавить фото',
  save:'Сохранить объявление', saved:'Сохранено. Новые и изменённые объявления публикуются после проверки.', del:'Удалить', del_q:'Удалить это объявление?', editb:'Изменить', hide:'Скрыть', show:'Отправить на проверку',
  none_my:'У вас пока нет объявлений. Добавьте первую батарею.', none_inq:'Запросов пока нет.', none_rev:'Нет объявлений на проверке.', approve:'Одобрить', reject:'Отклонить',
- need_dims:'Укажите длину, ширину и высоту: покупатели ищут по размеру.', sign_first:'Войдите, чтобы продавать батареи.', from:'От', back:'Назад', close:'Закрыть', uploading:'Загрузка…', err:'Что-то пошло не так. Повторите.'
+ need_dims:'Укажите длину, ширину и высоту: покупатели ищут по размеру.', sign_first:'Войдите, чтобы продавать батареи.', from:'От', back:'Назад', close:'Закрыть', uploading:'Загрузка…', err:'Что-то пошло не так. Повторите.',
+ sec_stock:'В наличии сейчас', sec_order:'Под заказ (по предоплате)', order_note:'Эти модели подходят по размеру, но сейчас никто из продавцов их не выставил. Заказ по предоплате: цена, сумма предоплаты и срок подтверждаются после заявки.', order_note2:'Цена, сумма предоплаты и срок подтверждаются после заявки.',
+ none_stock:'Подходящих объявлений в наличии пока нет. Смотрите варианты под заказ ниже.', none_po:'Под эти размеры нет моделей под заказ.', order_btn:'Заказать по предоплате', po_title:'Заявка на заказ', po_comp:'Ваш отсек',
+ po_sent:'Заявка отправлена. Мы свяжемся с вами по цене, предоплате и сроку.', po_err:'Укажите имя, email и сообщение.', po_msgdef:'Хочу заказать эту батарею по предоплате. Пришлите цену и срок.',
+ ahx:'Точно', cells_txt:'{n} × элементов 2 В', units_txt:'{n} × {v} В', fits_in:'Размер: {l} × {w} мм', tab_po:'Предзаказы', none_po_admin:'Предзаказов пока нет.'
 },
 uz:{
  tagline:'Mos keladigan tyagoviy akkumulyatorlar', footer:'ForkliftCell forklift egalarini akkumulyator sotuvchilari bilan bog\u2018laydi. Har bir e\u2019lon e\u2019lon qilinishdan oldin tekshiriladi.',
@@ -274,7 +283,11 @@ uz:{
  f_title:'Sarlavha', f_titleph:'masalan: 48 V 560 Ah tyagoviy akkumulyator', f_price:'Narxi (ixtiyoriy)', f_cur:'Valyuta', f_qty:'Omborda soni', f_wt:'Og\u2018irligi (kg)', f_desc:'Tavsif', f_photos:'Rasmlar (6 tagacha)', f_addph:'Rasm qo\u2018shish',
  save:'E\u2019lonni saqlash', saved:'Saqlandi. Yangi va o\u2018zgartirilgan e\u2019lonlar tekshiruvdan so\u2018ng chiqadi.', del:'O\u2018chirish', del_q:'Bu e\u2019lonni o\u2018chirasizmi?', editb:'Tahrirlash', hide:'Yashirish', show:'Tekshiruvga yuborish',
  none_my:'Hozircha e\u2019lonlaringiz yo\u2018q. Birinchi akkumulyatoringizni qo\u2018shing.', none_inq:'Hozircha so\u2018rovlar yo\u2018q.', none_rev:'Tekshiruvni kutayotgan e\u2019lon yo\u2018q.', approve:'Tasdiqlash', reject:'Rad etish',
- need_dims:'Uzunlik, en va balandlikni kiriting: xaridorlar o\u2018lcham bo\u2018yicha qidiradi.', sign_first:'Akkumulyator sotish uchun kiring.', from:'Dan', back:'Orqaga', close:'Yopish', uploading:'Yuklanmoqda…', err:'Xatolik yuz berdi. Qayta urinib ko\u2018ring.'
+ need_dims:'Uzunlik, en va balandlikni kiriting: xaridorlar o\u2018lcham bo\u2018yicha qidiradi.', sign_first:'Akkumulyator sotish uchun kiring.', from:'Dan', back:'Orqaga', close:'Yopish', uploading:'Yuklanmoqda…', err:'Xatolik yuz berdi. Qayta urinib ko\u2018ring.',
+ sec_stock:'Hozir mavjud', sec_order:'Buyurtma asosida (oldindan to\u2018lov)', order_note:'Bu modellar kara o\u2018lchamingizga mos, lekin hozir sotuvchilarda yo\u2018q. Oldindan to\u2018lov bilan buyurtma bering: narx, to\u2018lov summasi va muddat so\u2018rovdan keyin tasdiqlanadi.', order_note2:'Narx, oldindan to\u2018lov summasi va muddat so\u2018rovdan keyin tasdiqlanadi.',
+ none_stock:'Mos e\u2019lonlar hozircha yo\u2018q. Pastdagi buyurtma asosidagi variantlarni ko\u2018ring.', none_po:'Bu o\u2018lchamga mos buyurtma modellari yo\u2018q.', order_btn:'Oldindan to\u2018lov bilan buyurtma', po_title:'Buyurtma so\u2018rovi', po_comp:'Sizning karangiz',
+ po_sent:'So\u2018rov yuborildi. Narx, oldindan to\u2018lov va muddat bo\u2018yicha siz bilan bog\u2018lanamiz.', po_err:'Ism, email va xabarni kiriting.', po_msgdef:'Ushbu akkumulyatorga oldindan to\u2018lov bilan buyurtma bermoqchiman. Narx va muddatni yuboring.',
+ ahx:'Aniq', cells_txt:'{n} ta 2 V kapsula', units_txt:'{n} ta × {v} V', fits_in:'Sig\u2018adi: {l} × {w} mm', tab_po:'Buyurtmalar', none_po_admin:'Buyurtmalar hali yo\u2018q.'
 }};
 var lang=localStorage.getItem('fc_lang')||((navigator.language||'en').slice(0,2));
 if(!I18N[lang])lang='en';
@@ -303,7 +316,7 @@ function demoData(){
 }
 
 function makeDemoApi(){
-  var store={listings:demoData(),inqs:[],user:null};
+  var store={listings:demoData(),inqs:[],pos:[],user:null};
   try{var u=localStorage.getItem('fc_demo_user');if(u)store.user=JSON.parse(u);}catch(e){}
   var uid=function(){return 'demo-'+Math.random().toString(36).slice(2,9);};
   return {
@@ -317,6 +330,9 @@ function makeDemoApi(){
     remove:function(id){store.listings=store.listings.filter(function(l){return l.id!==id;});return Promise.resolve();},
     inquiries:function(){return Promise.resolve(store.inqs.slice());},
     sendInquiry:function(row){row.created_at=new Date().toISOString();var l=store.listings.filter(function(x){return x.id===row.listing_id;})[0];row.listing_title=l?l.title:'';store.inqs.unshift(row);return Promise.resolve();},
+    sendPreorder:function(row){row.id=uid();row.created_at=new Date().toISOString();store.pos.unshift(row);return Promise.resolve();},
+    preorders:function(){return Promise.resolve(store.pos.slice());},
+    delPreorder:function(id){store.pos=store.pos.filter(function(x){return x.id!==id;});return Promise.resolve();},
     pending:function(){return Promise.resolve(store.listings.filter(function(l){return l.status==='pending';}));},
     setStatus:function(id,st){store.listings.forEach(function(l){if(l.id===id)l.status=st;});return Promise.resolve();},
     upload:function(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result);};r.readAsDataURL(blob);});},
@@ -338,6 +354,9 @@ function makeSbApi(){
     remove:function(id){return sb.from('listings').delete().eq('id',id).then(chk);},
     inquiries:function(){return sb.from('inquiries').select('*, listings(title)').eq('seller_id',state.user.id).order('created_at',{ascending:false}).then(function(r){var d=chk(r)||[];return d.map(function(x){x.listing_title=x.listings?x.listings.title:'';return x;});});},
     sendInquiry:function(row){return sb.from('inquiries').insert(row).then(chk);},
+    sendPreorder:function(row){return sb.from('preorders').insert(row).then(chk);},
+    preorders:function(){return sb.from('preorders').select('*').order('created_at',{ascending:false}).then(chk);},
+    delPreorder:function(id){return sb.from('preorders').delete().eq('id',id).then(chk);},
     pending:function(){return sb.from('listings').select('*').eq('status','pending').order('created_at',{ascending:true}).then(chk);},
     setStatus:function(id,st){return sb.from('listings').update({status:st}).eq('id',id).then(chk);},
     upload:function(blob){
@@ -363,8 +382,413 @@ function makeSbApi(){
 }
 
 /* ============ STATE ============ */
-var state={user:null,listings:[],loaded:false,shown:24,tab:'listings',editId:null,editImages:[],formDraft:null,pending:[],mine:[],inqs:[]};
-var F={L:'',W:'',H:'',clr:40,loose:false,volt:'',ah:'',type:'',brand:'',country:'',cond:'',q:''};
+var state={user:null,listings:[],loaded:false,shown:24,tab:'listings',editId:null,editImages:[],formDraft:null,pending:[],mine:[],inqs:[],po:[],poShown:24,pos:[]};
+var F={L:'',W:'',H:'',clr:40,loose:false,volt:0,ah:'',ahMode:'pct',ahPct:20,type:'',brand:'',country:'',cond:'',q:''};
+
+
+/* ============ SPEC DATABASE (made-to-order) ============ */
+var AKB_SPECS = [
+  // ===== INCI DIN PzS 60Ah (Plate: PzS 60Ah, H1=342, H=370, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:60,cellW:198,totalH:370,models:[
+    {model:'2PzS120',cells:2,cellL:47,ah:120},{model:'3PzS180',cells:3,cellL:65,ah:180},
+    {model:'4PzS240',cells:4,cellL:83,ah:240},{model:'5PzS300',cells:5,cellL:101,ah:300},
+    {model:'6PzS360',cells:6,cellL:119,ah:360},{model:'7PzS420',cells:7,cellL:137,ah:420},
+    {model:'8PzS480',cells:8,cellL:155,ah:480},{model:'9PzS540',cells:9,cellL:174,ah:540},
+    {model:'10PzS600',cells:10,cellL:192,ah:600}
+  ]},
+  // ===== INCI DIN PzS 80Ah (H1=402, H=430, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:80,cellW:198,totalH:430,models:[
+    {model:'2PzS160',cells:2,cellL:47,ah:160},{model:'3PzS240',cells:3,cellL:65,ah:240},
+    {model:'4PzS320',cells:4,cellL:83,ah:320},{model:'5PzS400',cells:5,cellL:101,ah:400},
+    {model:'6PzS480',cells:6,cellL:119,ah:480},{model:'7PzS560',cells:7,cellL:137,ah:560},
+    {model:'8PzS640',cells:8,cellL:155,ah:640},{model:'9PzS720',cells:9,cellL:174,ah:720},
+    {model:'10PzS800',cells:10,cellL:192,ah:800}
+  ]},
+  // ===== INCI DIN PzS 90Ah (H1=477, H=505, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:90,cellW:198,totalH:505,models:[
+    {model:'2PzS180',cells:2,cellL:47,ah:180},{model:'3PzS270',cells:3,cellL:65,ah:270},
+    {model:'4PzS360',cells:4,cellL:83,ah:360},{model:'5PzS450',cells:5,cellL:101,ah:450},
+    {model:'6PzS540',cells:6,cellL:119,ah:540},{model:'7PzS630',cells:7,cellL:137,ah:630},
+    {model:'8PzS720',cells:8,cellL:155,ah:720},{model:'9PzS810',cells:9,cellL:174,ah:810},
+    {model:'10PzS900',cells:10,cellL:192,ah:900}
+  ]},
+  // ===== INCI DIN PzS 105Ah (H1=527, H=555, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:105,cellW:198,totalH:555,models:[
+    {model:'2PzS210',cells:2,cellL:47,ah:210},{model:'3PzS315',cells:3,cellL:65,ah:315},
+    {model:'4PzS420',cells:4,cellL:83,ah:420},{model:'5PzS525',cells:5,cellL:101,ah:525},
+    {model:'6PzS630',cells:6,cellL:119,ah:630},{model:'7PzS735',cells:7,cellL:137,ah:735},
+    {model:'8PzS840',cells:8,cellL:155,ah:840},{model:'9PzS945',cells:9,cellL:174,ah:945},
+    {model:'10PzS1050',cells:10,cellL:192,ah:1050}
+  ]},
+  // ===== INCI DIN PzS 115Ah (H1=547, H=575, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:115,cellW:198,totalH:575,models:[
+    {model:'2PzS230',cells:2,cellL:47,ah:230},{model:'3PzS345',cells:3,cellL:65,ah:345},
+    {model:'4PzS460',cells:4,cellL:83,ah:460},{model:'5PzS575',cells:5,cellL:101,ah:575},
+    {model:'6PzS690',cells:6,cellL:119,ah:690},{model:'7PzS805',cells:7,cellL:137,ah:805},
+    {model:'8PzS920',cells:8,cellL:155,ah:920},{model:'9PzS1035',cells:9,cellL:174,ah:1035},
+    {model:'10PzS1150',cells:10,cellL:192,ah:1150}
+  ]},
+  // ===== INCI DIN PzS 125Ah (H1=567, H=595, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:125,cellW:198,totalH:595,models:[
+    {model:'2PzS250',cells:2,cellL:47,ah:250},{model:'3PzS375',cells:3,cellL:65,ah:375},
+    {model:'4PzS500',cells:4,cellL:83,ah:500},{model:'5PzS625',cells:5,cellL:101,ah:625},
+    {model:'6PzS750',cells:6,cellL:119,ah:750},{model:'7PzS875',cells:7,cellL:137,ah:875},
+    {model:'8PzS1000',cells:8,cellL:155,ah:1000},{model:'9PzS1125',cells:9,cellL:174,ah:1125},
+    {model:'10PzS1250',cells:10,cellL:192,ah:1250}
+  ]},
+  // ===== INCI DIN PzS 140Ah (H1=687, H=715, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:140,cellW:198,totalH:715,models:[
+    {model:'2PzS280',cells:2,cellL:47,ah:280},{model:'3PzS420',cells:3,cellL:65,ah:420},
+    {model:'4PzS560',cells:4,cellL:83,ah:560},{model:'5PzS700',cells:5,cellL:101,ah:700},
+    {model:'6PzS840',cells:6,cellL:119,ah:840},{model:'7PzS980',cells:7,cellL:137,ah:980},
+    {model:'8PzS1120',cells:8,cellL:155,ah:1120},{model:'9PzS1260',cells:9,cellL:174,ah:1260},
+    {model:'10PzS1400',cells:10,cellL:192,ah:1400}
+  ]},
+  // ===== INCI DIN PzS 155Ah (H1=722, H=750, W=198) =====
+  {brand:'INCI',type:'PzS',plateAh:155,cellW:198,totalH:750,models:[
+    {model:'2PzS310',cells:2,cellL:47,ah:310},{model:'3PzS465',cells:3,cellL:65,ah:465},
+    {model:'4PzS620',cells:4,cellL:83,ah:620},{model:'5PzS775',cells:5,cellL:101,ah:775},
+    {model:'6PzS930',cells:6,cellL:119,ah:930},{model:'7PzS1085',cells:7,cellL:137,ah:1085},
+    {model:'8PzS1240',cells:8,cellL:155,ah:1240},{model:'9PzS1395',cells:9,cellL:174,ah:1395},
+    {model:'10PzS1550',cells:10,cellL:192,ah:1550}
+  ]},
+  // ===== INCI BS PzB 55Ah (H1=402, H=432, W=158) =====
+  {brand:'INCI',type:'PzB',plateAh:55,cellW:158,totalH:432,models:[
+    {model:'2PzB110',cells:2,cellL:45,ah:110},{model:'3PzB165',cells:3,cellL:61,ah:165},
+    {model:'4PzB220',cells:4,cellL:77,ah:220},{model:'5PzB275',cells:5,cellL:93,ah:275},
+    {model:'6PzB330',cells:6,cellL:109,ah:330},{model:'7PzB385',cells:7,cellL:125,ah:385},
+    {model:'8PzB440',cells:8,cellL:141,ah:440},{model:'9PzB495',cells:9,cellL:157,ah:495},
+    {model:'10PzB550',cells:10,cellL:173,ah:550}
+  ]},
+  // ===== INCI BS PzB 65Ah (H1=457, H=487, W=158) =====
+  {brand:'INCI',type:'PzB',plateAh:65,cellW:158,totalH:487,models:[
+    {model:'2PzB130',cells:2,cellL:45,ah:130},{model:'3PzB195',cells:3,cellL:61,ah:195},
+    {model:'4PzB260',cells:4,cellL:77,ah:260},{model:'5PzB325',cells:5,cellL:93,ah:325},
+    {model:'6PzB390',cells:6,cellL:109,ah:390},{model:'7PzB455',cells:7,cellL:125,ah:455},
+    {model:'8PzB520',cells:8,cellL:141,ah:520},{model:'9PzB585',cells:9,cellL:157,ah:585},
+    {model:'10PzB650',cells:10,cellL:173,ah:650}
+  ]},
+  // ===== INCI BS PzB 75Ah (H1=513, H=543, W=158) =====
+  {brand:'INCI',type:'PzB',plateAh:75,cellW:158,totalH:543,models:[
+    {model:'2PzB150',cells:2,cellL:45,ah:150},{model:'3PzB225',cells:3,cellL:61,ah:225},
+    {model:'4PzB300',cells:4,cellL:77,ah:300},{model:'5PzB375',cells:5,cellL:93,ah:375},
+    {model:'6PzB450',cells:6,cellL:109,ah:450},{model:'7PzB525',cells:7,cellL:125,ah:525},
+    {model:'8PzB600',cells:8,cellL:141,ah:600},{model:'9PzB675',cells:9,cellL:157,ah:675},
+    {model:'10PzB750',cells:10,cellL:173,ah:750}
+  ]},
+  // ===== INCI BS PzB 85Ah (H1=570, H=600, W=158) =====
+  {brand:'INCI',type:'PzB',plateAh:85,cellW:158,totalH:600,models:[
+    {model:'2PzB170',cells:2,cellL:45,ah:170},{model:'3PzB255',cells:3,cellL:61,ah:255},
+    {model:'4PzB340',cells:4,cellL:77,ah:340},{model:'5PzB425',cells:5,cellL:93,ah:425},
+    {model:'6PzB510',cells:6,cellL:109,ah:510},{model:'7PzB595',cells:7,cellL:125,ah:595},
+    {model:'8PzB680',cells:8,cellL:141,ah:680},{model:'9PzB765',cells:9,cellL:157,ah:765},
+    {model:'10PzB850',cells:10,cellL:173,ah:850}
+  ]},
+  // ===== INCI BS PzB 100Ah (H1=608, H=638, W=158) =====
+  {brand:'INCI',type:'PzB',plateAh:100,cellW:158,totalH:638,models:[
+    {model:'2PzB200',cells:2,cellL:45,ah:200},{model:'3PzB300',cells:3,cellL:61,ah:300},
+    {model:'4PzB400',cells:4,cellL:77,ah:400},{model:'5PzB500',cells:5,cellL:93,ah:500},
+    {model:'6PzB600',cells:6,cellL:109,ah:600},{model:'7PzB700',cells:7,cellL:125,ah:700},
+    {model:'8PzB800',cells:8,cellL:141,ah:800},{model:'9PzB900',cells:9,cellL:157,ah:900},
+    {model:'10PzB1000',cells:10,cellL:173,ah:1000}
+  ]},
+
+  // ===== AOKLY DIN PzS gr1 (H=363, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:363,models:[
+    {model:'2PzS120',cells:2,cellL:47,ah:120},{model:'3PzS180',cells:3,cellL:65,ah:180},
+    {model:'4PzS240',cells:4,cellL:83,ah:240},{model:'5PzS300',cells:5,cellL:101,ah:300},
+    {model:'6PzS360',cells:6,cellL:119,ah:360},{model:'7PzS420',cells:7,cellL:137,ah:420},
+    {model:'8PzS480',cells:8,cellL:155,ah:480},{model:'9PzS540',cells:9,cellL:173,ah:540},
+    {model:'10PzS600',cells:10,cellL:191,ah:600}
+  ]},
+  // ===== AOKLY DIN PzS gr2 (H=410, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:410,models:[
+    {model:'2PzS140',cells:2,cellL:47,ah:140},{model:'3PzS210',cells:3,cellL:65,ah:210},
+    {model:'4PzS280',cells:4,cellL:83,ah:280},{model:'5PzS350',cells:5,cellL:101,ah:350},
+    {model:'6PzS420',cells:6,cellL:119,ah:420},{model:'7PzS490',cells:7,cellL:137,ah:490},
+    {model:'8PzS560',cells:8,cellL:155,ah:560},{model:'9PzS630',cells:9,cellL:173,ah:630},
+    {model:'10PzS700',cells:10,cellL:191,ah:700}
+  ]},
+  // ===== AOKLY DIN PzS gr3 (H=442, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:442,models:[
+    {model:'2PzS160',cells:2,cellL:47,ah:160},{model:'3PzS240',cells:3,cellL:65,ah:240},
+    {model:'4PzS320',cells:4,cellL:83,ah:320},{model:'5PzS400',cells:5,cellL:101,ah:400},
+    {model:'6PzS480',cells:6,cellL:119,ah:480},{model:'7PzS560',cells:7,cellL:137,ah:560},
+    {model:'8PzS640',cells:8,cellL:155,ah:640},{model:'9PzS720',cells:9,cellL:173,ah:720},
+    {model:'10PzS800',cells:10,cellL:191,ah:800}
+  ]},
+  // ===== AOKLY DIN PzS gr4 (H=495, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:495,models:[
+    {model:'2PzS180',cells:2,cellL:47,ah:180},{model:'3PzS270',cells:3,cellL:65,ah:270},
+    {model:'4PzS360',cells:4,cellL:83,ah:360},{model:'5PzS450',cells:5,cellL:101,ah:450},
+    {model:'6PzS540',cells:6,cellL:119,ah:540},{model:'7PzS630',cells:7,cellL:137,ah:630},
+    {model:'8PzS720',cells:8,cellL:155,ah:720},{model:'9PzS810',cells:9,cellL:173,ah:810},
+    {model:'10PzS900',cells:10,cellL:191,ah:900}
+  ]},
+  // ===== AOKLY DIN PzS gr5 (H=538, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:538,models:[
+    {model:'2PzS200',cells:2,cellL:47,ah:200},{model:'3PzS300',cells:3,cellL:65,ah:300},
+    {model:'4PzS400',cells:4,cellL:83,ah:400},{model:'5PzS500',cells:5,cellL:101,ah:500},
+    {model:'6PzS600',cells:6,cellL:119,ah:600},{model:'7PzS700',cells:7,cellL:137,ah:700},
+    {model:'8PzS800',cells:8,cellL:155,ah:800},{model:'9PzS900',cells:9,cellL:173,ah:900},
+    {model:'10PzS1000',cells:10,cellL:191,ah:1000}
+  ]},
+  // ===== AOKLY DIN PzS gr6 (H=575, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:575,models:[
+    {model:'2PzS230',cells:2,cellL:47,ah:230},{model:'3PzS345',cells:3,cellL:65,ah:345},
+    {model:'4PzS460',cells:4,cellL:83,ah:460},{model:'5PzS575',cells:5,cellL:101,ah:575},
+    {model:'6PzS690',cells:6,cellL:119,ah:690},{model:'7PzS805',cells:7,cellL:137,ah:805},
+    {model:'8PzS920',cells:8,cellL:155,ah:920},{model:'9PzS1035',cells:9,cellL:173,ah:1035},
+    {model:'10PzS1150',cells:10,cellL:191,ah:1150}
+  ]},
+  // ===== AOKLY DIN PzS gr7 (H=605, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:605,models:[
+    {model:'2PzS240',cells:2,cellL:47,ah:240},{model:'3PzS360',cells:3,cellL:65,ah:360},
+    {model:'4PzS480',cells:4,cellL:83,ah:480},{model:'5PzS600',cells:5,cellL:101,ah:600},
+    {model:'6PzS720',cells:6,cellL:119,ah:720},{model:'7PzS840',cells:7,cellL:137,ah:840},
+    {model:'8PzS960',cells:8,cellL:155,ah:960},{model:'9PzS1080',cells:9,cellL:173,ah:1080},
+    {model:'10PzS1200',cells:10,cellL:191,ah:1200}
+  ]},
+  // ===== AOKLY DIN PzS gr8 (H=605, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:605,models:[
+    {model:'2PzS250',cells:2,cellL:47,ah:250},{model:'3PzS375',cells:3,cellL:65,ah:375},
+    {model:'4PzS500',cells:4,cellL:83,ah:500},{model:'5PzS625',cells:5,cellL:101,ah:625},
+    {model:'6PzS750',cells:6,cellL:119,ah:750},{model:'7PzS875',cells:7,cellL:137,ah:875},
+    {model:'8PzS1000',cells:8,cellL:155,ah:1000},{model:'9PzS1125',cells:9,cellL:173,ah:1125},
+    {model:'10PzS1250',cells:10,cellL:191,ah:1250}
+  ]},
+  // ===== AOKLY DIN PzS gr9 (H=708, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:708,models:[
+    {model:'2PzS280',cells:2,cellL:47,ah:280},{model:'3PzS420',cells:3,cellL:65,ah:420},
+    {model:'4PzS560',cells:4,cellL:83,ah:560},{model:'5PzS700',cells:5,cellL:101,ah:700},
+    {model:'6PzS840',cells:6,cellL:119,ah:840},{model:'7PzS980',cells:7,cellL:137,ah:980},
+    {model:'8PzS1120',cells:8,cellL:155,ah:1120},{model:'9PzS1260',cells:9,cellL:173,ah:1260},
+    {model:'10PzS1400',cells:10,cellL:191,ah:1400}
+  ]},
+  // ===== AOKLY DIN PzS gr10 (H=733, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:733,models:[
+    {model:'2PzS300',cells:2,cellL:47,ah:300},{model:'3PzS450',cells:3,cellL:65,ah:450},
+    {model:'4PzS600',cells:4,cellL:83,ah:600},{model:'5PzS750',cells:5,cellL:101,ah:750},
+    {model:'6PzS900',cells:6,cellL:119,ah:900},{model:'7PzS1050',cells:7,cellL:137,ah:1050},
+    {model:'8PzS1200',cells:8,cellL:155,ah:1200},{model:'9PzS1350',cells:9,cellL:173,ah:1350},
+    {model:'10PzS1500',cells:10,cellL:191,ah:1500}
+  ]},
+  // ===== AOKLY DIN PzS gr11 (H=740, W=198) =====
+  {brand:'AOKLY',type:'PzS',plateAh:0,cellW:198,totalH:740,models:[
+    {model:'2PzS310',cells:2,cellL:47,ah:310},{model:'3PzS465',cells:3,cellL:65,ah:465},
+    {model:'4PzS620',cells:4,cellL:83,ah:620},{model:'5PzS775',cells:5,cellL:101,ah:775},
+    {model:'6PzS930',cells:6,cellL:119,ah:930},{model:'7PzS1085',cells:7,cellL:137,ah:1085},
+    {model:'8PzS1240',cells:8,cellL:155,ah:1240},{model:'9PzS1395',cells:9,cellL:173,ah:1395},
+    {model:'10PzS1550',cells:10,cellL:191,ah:1550}
+  ]},
+  // ===== AOKLY BS PzB gr1 (H=413, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:413,models:[
+    {model:'2PzB100',cells:2,cellL:45,ah:100},{model:'3PzB150',cells:3,cellL:61,ah:150},
+    {model:'4PzB200',cells:4,cellL:77,ah:200},{model:'5PzB250',cells:5,cellL:93,ah:250},
+    {model:'6PzB300',cells:6,cellL:109,ah:300},{model:'7PzB350',cells:7,cellL:125,ah:350},
+    {model:'8PzB400',cells:8,cellL:141,ah:400},{model:'9PzB450',cells:9,cellL:157,ah:450},
+    {model:'10PzB500',cells:10,cellL:173,ah:500}
+  ]},
+  // ===== AOKLY BS PzB gr2 (H=423, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:423,models:[
+    {model:'2PzB110',cells:2,cellL:45,ah:110},{model:'3PzB165',cells:3,cellL:61,ah:165},
+    {model:'4PzB220',cells:4,cellL:77,ah:220},{model:'5PzB275',cells:5,cellL:93,ah:275},
+    {model:'6PzB330',cells:6,cellL:109,ah:330},{model:'7PzB385',cells:7,cellL:125,ah:385},
+    {model:'8PzB440',cells:8,cellL:141,ah:440},{model:'9PzB495',cells:9,cellL:157,ah:495},
+    {model:'10PzB550',cells:10,cellL:173,ah:550}
+  ]},
+  // ===== AOKLY BS PzB gr3 (H=458, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:458,models:[
+    {model:'2PzB120',cells:2,cellL:45,ah:120},{model:'3PzB180',cells:3,cellL:61,ah:180},
+    {model:'4PzB240',cells:4,cellL:77,ah:240},{model:'5PzB300',cells:5,cellL:93,ah:300},
+    {model:'6PzB360',cells:6,cellL:109,ah:360},{model:'7PzB420',cells:7,cellL:125,ah:420},
+    {model:'8PzB480',cells:8,cellL:141,ah:480},{model:'9PzB540',cells:9,cellL:157,ah:540},
+    {model:'10PzB600',cells:10,cellL:173,ah:600}
+  ]},
+  // ===== AOKLY BS PzB gr4 (H=478, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:478,models:[
+    {model:'2PzB130',cells:2,cellL:45,ah:130},{model:'3PzB195',cells:3,cellL:61,ah:195},
+    {model:'4PzB260',cells:4,cellL:77,ah:260},{model:'5PzB325',cells:5,cellL:93,ah:325},
+    {model:'6PzB390',cells:6,cellL:109,ah:390},{model:'7PzB455',cells:7,cellL:125,ah:455},
+    {model:'8PzB520',cells:8,cellL:141,ah:520},{model:'9PzB585',cells:9,cellL:157,ah:585},
+    {model:'10PzB650',cells:10,cellL:173,ah:650}
+  ]},
+  // ===== AOKLY BS PzB gr5 (H=518, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:518,models:[
+    {model:'2PzB140',cells:2,cellL:45,ah:140},{model:'3PzB210',cells:3,cellL:61,ah:210},
+    {model:'4PzB280',cells:4,cellL:77,ah:280},{model:'5PzB350',cells:5,cellL:93,ah:350},
+    {model:'6PzB420',cells:6,cellL:109,ah:420},{model:'7PzB490',cells:7,cellL:125,ah:490},
+    {model:'8PzB560',cells:8,cellL:141,ah:560},{model:'9PzB630',cells:9,cellL:157,ah:630},
+    {model:'10PzB700',cells:10,cellL:173,ah:700}
+  ]},
+  // ===== AOKLY BS PzB gr6 (H=533, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:533,models:[
+    {model:'2PzB150',cells:2,cellL:45,ah:150},{model:'3PzB225',cells:3,cellL:61,ah:225},
+    {model:'4PzB300',cells:4,cellL:77,ah:300},{model:'5PzB375',cells:5,cellL:93,ah:375},
+    {model:'6PzB450',cells:6,cellL:109,ah:450},{model:'7PzB525',cells:7,cellL:125,ah:525},
+    {model:'8PzB600',cells:8,cellL:141,ah:600},{model:'9PzB675',cells:9,cellL:157,ah:675},
+    {model:'10PzB750',cells:10,cellL:173,ah:750}
+  ]},
+  // ===== AOKLY BS PzB gr7 (H=543, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:543,models:[
+    {model:'2PzB160',cells:2,cellL:45,ah:160},{model:'3PzB240',cells:3,cellL:61,ah:240},
+    {model:'4PzB320',cells:4,cellL:77,ah:320},{model:'5PzB400',cells:5,cellL:93,ah:400},
+    {model:'6PzB480',cells:6,cellL:109,ah:480},{model:'7PzB560',cells:7,cellL:125,ah:560},
+    {model:'8PzB640',cells:8,cellL:141,ah:640},{model:'9PzB720',cells:9,cellL:157,ah:720},
+    {model:'10PzB800',cells:10,cellL:173,ah:800}
+  ]},
+  // ===== AOKLY BS PzB gr8 (H=543, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:543,models:[
+    {model:'2PzB170',cells:2,cellL:45,ah:170},{model:'3PzB255',cells:3,cellL:61,ah:255},
+    {model:'4PzB340',cells:4,cellL:77,ah:340},{model:'5PzB425',cells:5,cellL:93,ah:425},
+    {model:'6PzB510',cells:6,cellL:109,ah:510},{model:'7PzB595',cells:7,cellL:125,ah:595},
+    {model:'8PzB680',cells:8,cellL:141,ah:680},{model:'9PzB765',cells:9,cellL:157,ah:765},
+    {model:'10PzB850',cells:10,cellL:173,ah:850}
+  ]},
+  // ===== AOKLY BS PzB gr9 (H=608, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:608,models:[
+    {model:'2PzB180',cells:2,cellL:45,ah:180},{model:'3PzB270',cells:3,cellL:61,ah:270},
+    {model:'4PzB360',cells:4,cellL:77,ah:360},{model:'5PzB450',cells:5,cellL:93,ah:450},
+    {model:'6PzB540',cells:6,cellL:109,ah:540},{model:'7PzB630',cells:7,cellL:125,ah:630},
+    {model:'8PzB720',cells:8,cellL:141,ah:720},{model:'9PzB810',cells:9,cellL:157,ah:810},
+    {model:'10PzB900',cells:10,cellL:173,ah:900}
+  ]},
+  // ===== AOKLY BS PzB gr10 (H=628, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:628,models:[
+    {model:'2PzB190',cells:2,cellL:45,ah:190},{model:'3PzB285',cells:3,cellL:61,ah:285},
+    {model:'4PzB380',cells:4,cellL:77,ah:380},{model:'5PzB475',cells:5,cellL:93,ah:475},
+    {model:'6PzB570',cells:6,cellL:109,ah:570},{model:'7PzB665',cells:7,cellL:125,ah:665},
+    {model:'8PzB760',cells:8,cellL:141,ah:760},{model:'9PzB855',cells:9,cellL:157,ah:855},
+    {model:'10PzB950',cells:10,cellL:173,ah:950}
+  ]},
+  // ===== AOKLY BS PzB gr11 (H=698, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:698,models:[
+    {model:'2PzB200',cells:2,cellL:45,ah:200},{model:'3PzB300',cells:3,cellL:61,ah:300},
+    {model:'4PzB400',cells:4,cellL:77,ah:400},{model:'5PzB500',cells:5,cellL:93,ah:500},
+    {model:'6PzB600',cells:6,cellL:109,ah:600},{model:'7PzB700',cells:7,cellL:125,ah:700},
+    {model:'8PzB800',cells:8,cellL:141,ah:800},{model:'9PzB900',cells:9,cellL:157,ah:900},
+    {model:'10PzB1000',cells:10,cellL:173,ah:1000}
+  ]},
+  // ===== AOKLY BS PzB gr12 (H=727, W=158) =====
+  {brand:'AOKLY',type:'PzB',plateAh:0,cellW:158,totalH:727,models:[
+    {model:'2PzB210',cells:2,cellL:45,ah:210},{model:'3PzB315',cells:3,cellL:61,ah:315},
+    {model:'4PzB420',cells:4,cellL:77,ah:420},{model:'5PzB525',cells:5,cellL:93,ah:525},
+    {model:'6PzB630',cells:6,cellL:109,ah:630},{model:'7PzB735',cells:7,cellL:125,ah:735},
+    {model:'8PzB840',cells:8,cellL:141,ah:840},{model:'9PzB945',cells:9,cellL:157,ah:945},
+    {model:'10PzB1050',cells:10,cellL:173,ah:1050}
+  ]}
+];
+
+// ===== LEOCH Li-ion va AGM+Gel spetsifikatsiyalari =====
+var LEOCH_SPECS = [
+  // Li-ion 24V
+  {brand:'LEOCH',type:'Li-ion',volt:24,ah:200,L:550,W:190,H:340},
+  {brand:'LEOCH',type:'Li-ion',volt:24,ah:280,L:600,W:200,H:540},
+  // Li-ion 48V
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:150,L:540,W:360,H:250},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:360,L:600,W:580,H:342},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:400,L:822,W:345,H:535},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:460,L:795,W:495,H:370},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:500,L:822,W:425,H:615},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:560,L:915,W:510,H:525},
+  {brand:'LEOCH',type:'Li-ion',volt:48,ah:628,L:870,W:530,H:650},
+  // Li-ion 80V
+  {brand:'LEOCH',type:'Li-ion',volt:80,ah:205,L:731,W:510,H:326},
+  {brand:'LEOCH',type:'Li-ion',volt:80,ah:280,L:731,W:510,H:326},
+  {brand:'LEOCH',type:'Li-ion',volt:80,ah:420,L:795,W:690,H:545},
+  {brand:'LEOCH',type:'Li-ion',volt:80,ah:460,L:995,W:605,H:545},
+  // AGM+Gel 12V
+  {brand:'LEOCH',type:'AGM+Gel',volt:12,ah:120,L:330,W:173,H:220,model:'LDC12-120'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:12,ah:100,L:345,W:170,H:235,model:'LDC12-100'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:12,ah:76, L:260,W:168,H:176,model:'LDC12-76'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:12,ah:63, L:224,W:135,H:177,model:'LDC12-63'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:12,ah:55, L:223,W:123,H:175,model:'LDC12-55'},
+  // AGM+Gel 6V
+  {brand:'LEOCH',type:'AGM+Gel',volt:6,ah:268,L:260,W:180,H:268,model:'LDC6-265-GC2'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:6,ah:245,L:243,W:187,H:275,model:'LDC6-245'},
+  // AGM+Gel 8V
+  {brand:'LEOCH',type:'AGM+Gel',volt:8,ah:188,L:262,W:180,H:279,model:'LDC8-188'},
+  {brand:'LEOCH',type:'AGM+Gel',volt:8,ah:165,L:260,W:180,H:274,model:'LDC8-165-GC8'},
+];
+var STD_VOLTS=[12,24,36,48,60,72,80,96];
+function ahRange(){var c=num(F.ah);if(!(c>0)||F.ahMode==='all')return null;if(F.ahMode==='exact')return [c,c];var p=num(F.ahPct)>0?Math.min(num(F.ahPct),100):20;return [Math.round(c*(1-p/100)),Math.round(c*(1+p/100))];}
+function packCells(L,W,cL,cW,n){
+  var best=null;
+  function take(o,usedL,usedW){if(usedL>L||usedW>W)return;var a=usedL*usedW;if(!best||a<best.area)best={o:o,usedL:usedL,usedW:usedW,area:a};}
+  [['A',cL,cW],['B',cW,cL]].forEach(function(x){
+    var uL=x[1],uW=x[2],cols=Math.floor(L/uL),rows=Math.floor(W/uW);
+    if(cols<1||rows<1||cols*rows<n)return;
+    var c=Math.min(cols,n),r=Math.ceil(n/c);take(x[0],c*uL,r*uW);
+  });
+  [['E',cL,cW],['F',cW,cL]].forEach(function(x){
+    var uL=x[1],uW=x[2],cols=Math.floor(L/uL),rows=Math.floor(W/uW);
+    if(cols<1||rows<1)return;
+    var placed=Math.min(cols*rows,n);if(placed>=n)return;
+    var cr=Math.floor((L-cols*uL)/uW),rr=Math.floor(W/uL);
+    var extra=Math.min(cr*rr,n-placed);if(placed+extra<n)return;
+    take('H'+x[0],cols*uL+Math.ceil(extra/rr)*uW,Math.max(rows*uW,rr*uL));
+  });
+  return best;
+}
+function specSearch(L,W,H,listings){
+  var out=[],rg=ahRange(),V=num(F.volt),vs=V>0?[V]:STD_VOLTS;
+  AKB_SPECS.forEach(function(sp){sp.models.forEach(function(m){
+    if(rg&&(m.ah<rg[0]||m.ah>rg[1]))return;
+    if(sp.totalH>H+5)return;
+    vs.forEach(function(v){
+      if(v%2)return;var n=v/2,pk=packCells(L,W,m.cellL,sp.cellW,n);if(!pk)return;
+      out.push({kind:'lead',brand:sp.brand,type:sp.type,model:m.model,volt:v,ah:m.ah,n:n,uH:sp.totalH,usedL:pk.usedL,usedW:pk.usedW,o:pk.o});
+    });
+  });});
+  var TOL=5;
+  LEOCH_SPECS.forEach(function(s2){
+    var need=1;if(V>0&&s2.volt!==V){if(V%s2.volt!==0)return;need=V/s2.volt;}
+    if(rg&&(s2.ah<rg[0]||s2.ah>rg[1]))return;
+    if(s2.H>H+TOL)return;
+    var best=null;
+    [[s2.L,s2.W],[s2.W,s2.L]].forEach(function(o){
+      if(best||o[0]>L+TOL||o[1]>W+TOL)return;
+      var cols=Math.floor((L+TOL)/o[0]),rows=Math.floor((W+TOL)/o[1]);
+      if(cols*rows<need)return;
+      var uc=Math.min(Math.ceil(need/rows),cols),ur=Math.ceil(need/uc);
+      best={usedL:uc*o[0],usedW:ur*o[1]};
+    });
+    if(!best)return;
+    out.push({kind:'leoch',brand:'LEOCH',type:s2.type,model:s2.model||(s2.volt+'V-'+s2.ah+'Ah'),volt:s2.volt*need,unitV:s2.volt,needed:need,ah:s2.ah,uH:s2.H,usedL:best.usedL,usedW:best.usedW});
+  });
+  var cover={};(listings||[]).forEach(function(l){cover[Number(l.voltage_v)+'_'+Number(l.capacity_ah)]=1;});
+  out=out.filter(function(r){return !cover[r.volt+'_'+r.ah];});
+  var c=num(F.ah);
+  out.sort(function(a,b){return c>0?(Math.abs(a.ah-c)-Math.abs(b.ah-c))||(a.volt-b.volt):(a.volt-b.volt)||(b.ah-a.ah);});
+  return out;
+}
+function poItem(r){return r.kind==='lead'?(r.brand+' '+r.model+' ('+r.n+' × 2 V, '+r.type+')'):('LEOCH '+r.model+' ('+r.type+(r.needed>1?', '+r.needed+' × '+r.unitV+' V':'')+')');}
+function poCard(r,i){
+  var meta=r.kind==='lead'?t('cells_txt',{n:r.n})+' · '+r.type:t('units_txt',{n:r.needed,v:r.unitV})+' · '+r.type;
+  return '<div class="card po"><div class="plate"><div class="v">'+esc(r.volt)+'<small>V</small></div><div class="d"><span><b>'+esc(r.ah)+' Ah</b> · '+esc(r.brand)+'</span><span>'+esc(t('fits_in',{l:r.usedL,w:r.usedW}))+'</span></div></div>'+
+    '<div class="cb"><h3>'+esc(r.brand+' '+r.model)+'</h3><div class="meta">'+esc(meta)+' · H '+esc(r.uH)+' mm</div><div class="price req">'+esc(t('onreq'))+'</div>'+
+    '<button class="btn sm" style="margin-top:10px" data-act="preorder" data-i="'+i+'">'+esc(t('order_btn'))+'</button></div></div>';
+}
+function openPreorder(i){
+  var r=state.po[i];if(!r)return;
+  var def=t('po_msgdef');
+  $('#modalRoot').innerHTML='<div class="ov" data-act="ovclose"><div class="md" role="dialog" aria-modal="true" style="max-width:560px"><button class="x" data-act="close" aria-label="'+esc(t('close'))+'">×</button><div class="pad">'+
+   '<h2 style="font-size:28px;padding-right:40px">'+esc(t('po_title'))+'</h2>'+
+   '<table class="spec"><tr><td>'+esc(t('d_brand'))+'</td><td>'+esc(poItem(r))+'</td></tr><tr><td>'+esc(t('d_volt'))+' / '+esc(t('d_cap'))+'</td><td>'+esc(r.volt)+' V · '+esc(r.ah)+' Ah</td></tr><tr><td>'+esc(t('d_size'))+'</td><td>'+esc(r.usedL+' × '+r.usedW+' × '+r.uH)+' mm</td></tr><tr><td>'+esc(t('po_comp'))+'</td><td>'+esc(num(F.L)+' × '+num(F.W)+' × '+num(F.H))+' mm</td></tr></table>'+
+   '<p style="color:var(--steel);margin:0 0 6px">'+esc(t('order_note2'))+'</p>'+
+   '<form class="ask" data-form="preorder" data-item="'+esc(poItem(r))+'" data-volt="'+esc(r.volt)+'" data-ah="'+esc(r.ah)+'">'+
+   '<div class="row two"><div><label class="f" for="p_name">'+esc(t('q_name'))+'</label><input class="in" id="p_name" name="name" required maxlength="120"></div><div><label class="f" for="p_email">'+esc(t('q_email'))+'</label><input class="in" id="p_email" name="email" type="email" required maxlength="160"></div></div>'+
+   '<div class="row two" style="margin-top:10px"><div><label class="f" for="p_phone">'+esc(t('q_phone'))+'</label><input class="in" id="p_phone" name="phone" maxlength="60"></div><div><label class="f" for="p_qty">'+esc(t('q_qty'))+'</label><input class="in" id="p_qty" name="qty" type="number" min="1" value="1"></div></div>'+
+   '<label class="f" for="p_msg" style="margin-top:10px">'+esc(t('q_msg'))+'</label><textarea class="in" id="p_msg" name="message" rows="3" maxlength="1500">'+esc(def)+'</textarea>'+
+   '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+   '<div style="margin-top:10px"><button class="btn" type="submit">'+esc(t('order_btn'))+'</button></div><div id="pmsg" role="status"></div></form></div></div></div>';
+  var f=$('#modalRoot input');if(f)f.focus();
+}
+function poRow(x){
+  return '<div class="inq"><b>'+esc(x.buyer_name)+'</b> · <a href="mailto:'+esc(x.buyer_email)+'">'+esc(x.buyer_email)+'</a>'+(x.buyer_phone?' · '+esc(x.buyer_phone):'')+
+   '<div class="meta">'+esc(x.item)+' · '+esc(x.volt)+' V · '+esc(x.ah)+' Ah · ×'+esc(x.qty)+' · '+esc(x.comp_l+'×'+x.comp_w+'×'+x.comp_h)+' mm · '+esc(new Date(x.created_at).toLocaleString())+'</div>'+
+   '<div style="margin-top:4px;white-space:pre-line">'+esc(x.message)+'</div><button class="btn sm danger" style="margin-top:6px" data-act="delP" data-id="'+esc(x.id)+'">'+esc(t('del'))+'</button></div>';
+}
 
 /* ============ UTIL ============ */
 function toast(msg){var r=$('#toastRoot');r.innerHTML='<div class="toast" role="status">'+esc(msg)+'</div>';setTimeout(function(){r.innerHTML='';},3200);}
@@ -373,16 +797,24 @@ function sizeMode(){return num(F.L)>0&&num(F.W)>0&&num(F.H)>0;}
 function fitOf(l){
   var L=num(F.L),W=num(F.W),H=num(F.H);
   if(!l.length_mm||!l.width_mm||!l.height_mm)return null;
-  var dl=L-l.length_mm,dw=W-l.width_mm,dh=H-l.height_mm;
-  var fits=dl>=0&&dw>=0&&dh>=0;
-  var snug=fits&&dl<=num(F.clr)&&dw<=num(F.clr);
-  return {fits:fits,snug:snug,dl:dl,dw:dw,dh:dh,waste:Math.max(dl,0)+Math.max(dw,0)+Math.max(dh,0)};
+  function one(a,b){
+    var dl=a-l.length_mm,dw=b-l.width_mm,dh=H-l.height_mm;
+    var fits=dl>=0&&dw>=0&&dh>=0;
+    var snug=fits&&dl<=num(F.clr)&&dw<=num(F.clr);
+    return {fits:fits,snug:snug,dl:dl,dw:dw,dh:dh,waste:Math.max(dl,0)+Math.max(dw,0)+Math.max(dh,0)};
+  }
+  // uzunlik/eni almashgan holatni ham tekshiramiz (xaridor ularni aralashtirib kiritishi mumkin)
+  var A=one(L,W),B=one(W,L);
+  if(A.fits&&!B.fits)return A;
+  if(B.fits&&!A.fits)return B;
+  if(A.fits&&B.fits)return (A.snug!==B.snug)?(A.snug?A:B):(A.waste<=B.waste?A:B);
+  return A;
 }
 function filtered(){
   var q=F.q.trim().toLowerCase();
   var out=state.listings.filter(function(l){
     if(num(F.volt)>0&&Number(l.voltage_v)!==num(F.volt))return false;
-    if(F.ah&&Number(l.capacity_ah)<num(F.ah))return false;
+    var rg=ahRange();if(rg&&(Number(l.capacity_ah)<rg[0]||Number(l.capacity_ah)>rg[1]))return false;
     if(F.type&&l.type!==F.type)return false;
     if(F.brand&&l.brand!==F.brand)return false;
     if(F.country&&l.country!==F.country)return false;
@@ -418,8 +850,10 @@ function renderHome(){
       '</div>'+
       '<div class="row two" style="margin-top:10px">'+
         '<div><label class="f" for="f_clr">'+esc(t('clr'))+'</label><div class="unit"><input class="in" id="f_clr" type="number" min="0" inputmode="numeric" value="'+esc(F.clr)+'"><span>mm</span></div></div>'+
-        '<div><label class="f" for="f_ah">'+esc(t('minah'))+'</label><div class="unit"><input class="in" id="f_ah" type="number" min="0" inputmode="numeric" value="'+esc(F.ah)+'"><span>Ah</span></div></div>'+
+        '<div><label class="f" for="f_ah">'+esc(t('d_cap'))+' (Ah)'+'</label><div class="unit"><input class="in" id="f_ah" type="number" min="0" inputmode="numeric" value="'+esc(F.ah)+'"><span>Ah</span></div></div>'+
       '</div>'+
+      '<div style="margin-top:10px"><label class="f">'+esc(t('volt'))+'</label><div class="vgrid" id="voltBtns">'+[0].concat(STD_VOLTS).map(function(v){return '<button type="button" class="vb'+(num(F.volt)===v?' on':'')+'" data-act="pickVolt" data-v="'+v+'">'+(v?v+' V':esc(t('all')))+'</button>';}).join('')+'</div></div>'+
+      '<div style="margin-top:10px"><div class="vgrid" id="ahBtns"><button type="button" class="vb'+(F.ahMode==='exact'?' on':'')+'" data-act="ahMode" data-v="exact">= '+esc(t('ahx'))+'</button><button type="button" class="vb'+(F.ahMode==='pct'?' on':'')+'" data-act="ahMode" data-v="pct">±</button><span class="unit" style="width:84px"><input class="in" id="f_pct" type="number" min="1" max="100" inputmode="numeric" value="'+esc(F.ahPct)+'"><span>%</span></span><button type="button" class="vb'+(F.ahMode==='all'?' on':'')+'" data-act="ahMode" data-v="all">'+esc(t('all'))+'</button></div></div>'+
       '<label class="chk"><input type="checkbox" id="f_loose"'+(F.loose?' checked':'')+'> '+esc(t('loose'))+'</label>'+
     '</div></div>'+
     '<div><div class="diagram"><div id="diagram"></div></div><div class="dnote" id="dnote"></div></div>'+
@@ -427,9 +861,7 @@ function renderHome(){
   '<section class="cat"><div class="wrap">'+
     '<aside class="side"><h2>'+esc(t('filters'))+'</h2>'+
       '<div class="field"><label class="f" for="f_q">'+esc(t('search'))+'</label><input class="in" id="f_q" type="search" placeholder="'+esc(t('searchph'))+'" value="'+esc(F.q)+'"></div>'+
-      '<div class="field"><label class="f" for="f_volt">'+esc(t('volt'))+'</label><div class="unit"><input class="in" id="f_volt" type="number" min="0" step="any" inputmode="decimal" list="voltList" placeholder="'+esc(t('any'))+'" value="'+esc(F.volt)+'"><span>V</span></div>'+
-        '<datalist id="voltList">'+uniq('voltage_v').sort(function(a,b){return a-b;}).map(function(v){return '<option value="'+esc(v)+'">';}).join('')+'</datalist></div>'+
-      '<div class="field"><label class="f" for="f_type">'+esc(t('type'))+'</label><select class="in" id="f_type"><option value="">'+esc(t('all'))+'</option>'+opts(TYPES,F.type,typeName)+'</select></div>'+
+            '<div class="field"><label class="f" for="f_type">'+esc(t('type'))+'</label><select class="in" id="f_type"><option value="">'+esc(t('all'))+'</option>'+opts(TYPES,F.type,typeName)+'</select></div>'+
       '<div class="field"><label class="f" for="f_brand">'+esc(t('brand'))+'</label><select class="in" id="f_brand"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('brand'),F.brand)+'</select></div>'+
       '<div class="field"><label class="f" for="f_country">'+esc(t('country'))+'</label><select class="in" id="f_country"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('country'),F.country)+'</select></div>'+
       '<div class="field"><label class="f" for="f_cond">'+esc(t('cond'))+'</label><select class="in" id="f_cond"><option value="">'+esc(t('all'))+'</option>'+opts(['new','used'],F.cond,function(v){return t('c_'+v);})+'</select></div>'+
@@ -448,9 +880,17 @@ function updateResults(){
   if(!state.loaded)return;
   var list=filtered();
   $('#cnt').textContent=t('count',{n:list.length});
-  if(!list.length){box.innerHTML='<div class="empty">'+esc(t('empty'))+'</div>';drawDiagram(list);return;}
-  var show=list.slice(0,state.shown);
-  box.innerHTML='<div class="grid">'+show.map(card).join('')+'</div>'+(list.length>state.shown?'<div class="more"><button class="btn dark" data-act="more">'+esc(t('more'))+'</button></div>':'');
+  var grid=function(arr,fn,more,act){return '<div class="grid">'+arr.map(fn).join('')+'</div>'+(more?'<div class="more"><button class="btn dark" data-act="'+act+'">'+esc(t('more'))+'</button></div>':'');};
+  var html='';
+  if(sizeMode()){
+    var po=specSearch(num(F.L),num(F.W),num(F.H),list);state.po=po;
+    html+='<h3 class="sech">'+esc(t('sec_stock'))+' ('+list.length+')</h3>'+(list.length?grid(list.slice(0,state.shown),card,list.length>state.shown,'more'):'<div class="empty">'+esc(t('none_stock'))+'</div>');
+    html+='<h3 class="sech">'+esc(t('sec_order'))+' ('+po.length+')</h3><p class="po-note">'+esc(t('order_note'))+'</p>'+(po.length?grid(po.slice(0,state.poShown).map(function(r,i){return poCard(r,i);}).map(function(h){return {h:h};}),function(o){return o.h;},po.length>state.poShown,'morePo'):'<div class="empty">'+esc(t('none_po'))+'</div>');
+  }else{
+    if(!list.length){box.innerHTML='<div class="empty">'+esc(t('empty'))+'</div>';drawDiagram(list);return;}
+    html=grid(list.slice(0,state.shown),card,list.length>state.shown,'more');
+  }
+  box.innerHTML=html;
   drawDiagram(list);
 }
 function card(l){
@@ -555,7 +995,7 @@ function renderDash(){
   var app=$('#app');
   if(!state.user){app.innerHTML='<section class="dash"><div class="wrap"><div class="empty">'+esc(t('sign_first'))+'<div style="margin-top:12px"><button class="btn" data-act="signin">'+esc(t('nav_signin'))+'</button></div></div></div></section>';openAuth();return;}
   var tabs=[['listings',t('my')],['new',state.editId?t('edit'):t('new')],['inquiries',t('inq')]];
-  if(state.user.is_admin)tabs.push(['review',t('review')]);
+  if(state.user.is_admin){tabs.push(['review',t('review')]);tabs.push(['preorders',t('tab_po')]);}
   app.innerHTML='<section class="dash"><div class="wrap"><h1 style="font-size:40px">'+esc(t('dash'))+'</h1><div class="muted" style="color:var(--steel)">'+esc(state.user.display_name||state.user.email)+'</div>'+
     '<div class="tabs" role="tablist">'+tabs.map(function(x){return '<button role="tab" aria-selected="'+(state.tab===x[0])+'" data-act="tab" data-v="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div>'+
     '<div class="panel" id="dpanel">'+esc(t('loading'))+'</div></div></section>';
@@ -563,6 +1003,7 @@ function renderDash(){
   if(p==='listings'){api.mine().then(function(rows){state.mine=rows;$('#dpanel').innerHTML=rows.length?rows.map(myRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_my'))+'</div>';}).catch(dashErr);}
   else if(p==='new'){$('#dpanel').innerHTML=listingForm();}
   else if(p==='inquiries'){api.inquiries().then(function(rows){state.inqs=rows;$('#dpanel').innerHTML=rows.length?rows.map(inqRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_inq'))+'</div>';}).catch(dashErr);}
+  else if(p==='preorders'){api.preorders().then(function(rows){$('#dpanel').innerHTML=rows.length?rows.map(poRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_po_admin'))+'</div>';}).catch(dashErr);}
   else if(p==='review'){api.pending().then(function(rows){state.pending=rows;$('#dpanel').innerHTML=rows.length?rows.map(reviewRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_rev'))+'</div>';}).catch(dashErr);}
 }
 function dashErr(){var p=$('#dpanel');if(p)p.innerHTML='<div class="err">'+esc(t('err'))+'</div>';}
@@ -640,9 +1081,14 @@ document.addEventListener('click',function(e){
   if(act==='ovclose'){if(e.target===a)closeModal();return;}
   e.preventDefault&&(['authSwitch'].indexOf(act)>=0)&&e.preventDefault();
   if(act==='close'){closeModal();return;}
+  if(act==='pickVolt'){F.volt=+a.getAttribute('data-v');a.parentNode.querySelectorAll('.vb').forEach(function(x){x.classList.remove('on');});a.classList.add('on');state.shown=24;state.poShown=24;updateResults();return;}
+  if(act==='ahMode'){F.ahMode=a.getAttribute('data-v');a.parentNode.querySelectorAll('.vb').forEach(function(x){x.classList.remove('on');});a.classList.add('on');state.shown=24;state.poShown=24;updateResults();return;}
+  if(act==='morePo'){state.poShown+=24;updateResults();return;}
+  if(act==='preorder'){openPreorder(+a.getAttribute('data-i'));return;}
+  if(act==='delP'){if(confirm(t('del_q')))api.delPreorder(a.getAttribute('data-id')).then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
   if(act==='lang'){lang=a.getAttribute('data-v');localStorage.setItem('fc_lang',lang);applyLang();return;}
   if(act==='more'){state.shown+=24;updateResults();return;}
-  if(act==='resetF'){F={L:'',W:'',H:'',clr:40,loose:false,volt:'',ah:'',type:'',brand:'',country:'',cond:'',q:''};state.shown=24;renderHome();return;}
+  if(act==='resetF'){F={L:'',W:'',H:'',clr:40,loose:false,volt:0,ah:'',ahMode:'pct',ahPct:20,type:'',brand:'',country:'',cond:'',q:''};state.shown=24;renderHome();return;}
   if(act==='thumb'){var b=$('#bigImg');b.innerHTML='<img src="'+a.getAttribute('data-u')+'" alt="">';document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-current','false');});a.setAttribute('aria-current','true');return;}
   if(act==='signin'){authMode='in';openAuth();return;}
   if(act==='authSwitch'){authMode=authMode==='in'?'up':'in';openAuth();return;}
@@ -661,8 +1107,8 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('input',function(e){
   var id=e.target.id||'';
-  var map={f_L:'L',f_W:'W',f_H:'H',f_clr:'clr',f_ah:'ah',f_q:'q',f_volt:'volt'};
-  if(map[id]){F[map[id]]=e.target.value;state.shown=24;updateResults();}
+  var map={f_L:'L',f_W:'W',f_H:'H',f_clr:'clr',f_ah:'ah',f_q:'q',f_pct:'ahPct'};
+  if(map[id]){F[map[id]]=e.target.value;state.shown=24;state.poShown=24;if(id==='f_pct'&&F.ahMode!=='pct'){F.ahMode='pct';var ab=$('#ahBtns');if(ab)ab.querySelectorAll('.vb').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')==='pct');});}updateResults();}
 });
 document.addEventListener('change',function(e){
   var id=e.target.id||'';
@@ -687,6 +1133,14 @@ document.addEventListener('submit',function(e){
     var m=$('#qmsg');
     if(!row.buyer_name||!row.buyer_email||!row.message){m.innerHTML='<div class="err">'+esc(t('q_err'))+'</div>';return;}
     api.sendInquiry(row).then(function(){m.innerHTML='<div class="ok">'+esc(t('q_ok'))+'</div>';f.querySelector('button[type=submit]').disabled=true;}).catch(function(){m.innerHTML='<div class="err">'+esc(t('q_err'))+'</div>';});
+    return;
+  }
+  if(kind==='preorder'){
+    if(fd.get('website')){return;}
+    var prow={item:f.getAttribute('data-item'),volt:num(f.getAttribute('data-volt')),ah:num(f.getAttribute('data-ah')),comp_l:Math.round(num(F.L)),comp_w:Math.round(num(F.W)),comp_h:Math.round(num(F.H)),buyer_name:String(fd.get('name')||'').trim(),buyer_email:String(fd.get('email')||'').trim(),buyer_phone:String(fd.get('phone')||'').trim(),qty:parseInt(fd.get('qty'),10)||1,message:String(fd.get('message')||'').trim()};
+    var pm=$('#pmsg');
+    if(!prow.buyer_name||!prow.buyer_email||!prow.message){pm.innerHTML='<div class="err">'+esc(t('po_err'))+'</div>';return;}
+    api.sendPreorder(prow).then(function(){pm.innerHTML='<div class="ok">'+esc(t('po_sent'))+'</div>';f.querySelector('button[type=submit]').disabled=true;}).catch(function(){pm.innerHTML='<div class="err">'+esc(t('err'))+'</div>';});
     return;
   }
   if(kind==='auth'){
