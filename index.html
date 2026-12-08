@@ -234,7 +234,8 @@ en:{
  wh_add:'Add product', wh_name:'Product', wh_brand:'Brand', wh_price:'Price', wh_cur:'Currency', wh_unit:'pcs', wh_qty:'In stock', wh_save:'Save', wh_none:'No products yet. Add your first product, then record a receipt.', wh_total:'{n} products · {q} units in stock',
  wh_in:'Receive', wh_out:'Issue', wh_party:'Supplier / customer', wh_note:'Note', wh_date:'Date', wh_nomoves:'No movements yet.', wh_badqty:'Enter a quantity above zero.', wh_short:'Not enough stock for this issue.',
  wh_email:'Staff email (must already have an account)', wh_addm:'Add', wh_nouser:'No account with this email. Ask them to register first.', wh_lastdir:'A company must keep at least one director.', wh_you:'you',
- wh_perm:'Director: everything, including staff. Warehouse: products, receipts and issues. Sales: view stock.'
+ wh_perm:'Director: everything, including staff. Warehouse: products, receipts and issues. Sales: view stock.',
+ cb_note:'{n} × {v} V in series', cb_short:'only {q} in stock, {n} needed'
 },
 ru:{
  tagline:'Тяговые батареи, которые подходят', footer:'ForkliftCell связывает владельцев погрузчиков с продавцами батарей. Каждое объявление проходит проверку перед публикацией.',
@@ -270,7 +271,8 @@ ru:{
  wh_add:'Добавить товар', wh_name:'Товар', wh_brand:'Бренд', wh_price:'Цена', wh_cur:'Валюта', wh_unit:'шт', wh_qty:'Остаток', wh_save:'Сохранить', wh_none:'Товаров пока нет. Добавьте товар, затем оформите приход.', wh_total:'{n} товаров · {q} ед. на складе',
  wh_in:'Приход', wh_out:'Расход', wh_party:'Поставщик / клиент', wh_note:'Примечание', wh_date:'Дата', wh_nomoves:'Движений пока нет.', wh_badqty:'Укажите количество больше нуля.', wh_short:'Недостаточно товара на складе.',
  wh_email:'Email сотрудника (аккаунт должен существовать)', wh_addm:'Добавить', wh_nouser:'Аккаунта с таким email нет. Пусть сначала зарегистрируется.', wh_lastdir:'В компании должен остаться хотя бы один директор.', wh_you:'вы',
- wh_perm:'Директор: всё, включая сотрудников. Склад: товары, приход и расход. Продажи: просмотр остатков.'
+ wh_perm:'Директор: всё, включая сотрудников. Склад: товары, приход и расход. Продажи: просмотр остатков.',
+ cb_note:'{n} × {v} В последовательно', cb_short:'в наличии только {q}, нужно {n}'
 },
 uz:{
  tagline:'Mos keladigan tyagoviy akkumulyatorlar', footer:'ForkliftCell forklift egalarini akkumulyator sotuvchilari bilan bog\u2018laydi. Har bir e\u2019lon e\u2019lon qilinishdan oldin tekshiriladi.',
@@ -306,7 +308,8 @@ uz:{
  wh_add:'Tovar qo\u2018shish', wh_name:'Tovar', wh_brand:'Brend', wh_price:'Narx', wh_cur:'Valyuta', wh_unit:'dona', wh_qty:'Qoldiq', wh_save:'Saqlash', wh_none:'Hozircha tovar yo\u2018q. Avval tovar qo\u2018shing, keyin kirim qiling.', wh_total:'{n} xil tovar · omborda {q} birlik',
  wh_in:'Kirim', wh_out:'Chiqim', wh_party:'Yetkazuvchi / mijoz', wh_note:'Izoh', wh_date:'Sana', wh_nomoves:'Harakatlar hali yo\u2018q.', wh_badqty:'Miqdorni noldan katta kiriting.', wh_short:'Omborda tovar yetarli emas.',
  wh_email:'Xodim emaili (hisobi bo\u2018lishi kerak)', wh_addm:'Qo\u2018shish', wh_nouser:'Bu email bilan hisob yo\u2018q. Avval ro\u2018yxatdan o\u2018tsin.', wh_lastdir:'Kompaniyada kamida bitta direktor qolishi kerak.', wh_you:'siz',
- wh_perm:'Direktor: hammasi, xodimlar ham. Sklad: tovar, kirim va chiqim. Sotuv bo\u2018limi: qoldiqni ko\u2018rish.'
+ wh_perm:'Direktor: hammasi, xodimlar ham. Sklad: tovar, kirim va chiqim. Sotuv bo\u2018limi: qoldiqni ko\u2018rish.',
+ cb_note:'{n} ta × {v} V ketma-ket', cb_short:'omborda faqat {q} ta, {n} ta kerak'
 }};
 var lang=localStorage.getItem('fc_lang')||((navigator.language||'en').slice(0,2));
 if(!I18N[lang])lang='en';
@@ -955,6 +958,28 @@ function fitOf(l){
   if(A.fits&&B.fits)return (A.snug!==B.snug)?(A.snug?A:B):(A.waste<=B.waste?A:B);
   return A;
 }
+function comboList(){
+  var L=num(F.L),W=num(F.W),H=num(F.H),V=num(F.volt),rg=ahRange(),q=F.q.trim().toLowerCase(),res=[];
+  state.listings.forEach(function(l){
+    var uv=Number(l.voltage_v);if(!(uv>0)||!l.length_mm||!l.width_mm||!l.height_mm)return;
+    if(F.type&&l.type!==F.type)return;if(F.brand&&l.brand!==F.brand)return;if(F.country&&l.country!==F.country)return;if(F.cond&&l.condition!==F.cond)return;
+    if(q&&(l.title+' '+(l.brand||'')+' '+(l.seller_name||'')).toLowerCase().indexOf(q)<0)return;
+    var ah=Number(l.capacity_ah);if(rg&&(ah<rg[0]||ah>rg[1]))return;
+    if(Number(l.height_mm)>H)return;
+    var targets=V>0?((uv<V&&V%uv===0)?[V]:[]):(uv===2?STD_VOLTS.filter(function(v){return v>2;}):[]);
+    targets.forEach(function(tv){
+      var n=tv/uv,sw=false,pk=packCells(L,W,l.length_mm,l.width_mm,n);
+      if(!pk){pk=packCells(W,L,l.length_mm,l.width_mm,n);sw=true;}
+      if(!pk)return;
+      var c=Object.assign({},l),dl=(sw?W:L)-pk.usedL,dw=(sw?L:W)-pk.usedW,dh=H-Number(l.height_mm);
+      c.voltage_v=tv;c.length_mm=pk.usedL;c.width_mm=pk.usedW;
+      c._combo={n:n,unitV:uv,qty:Number(l.qty)||0,short:(Number(l.qty)||0)<n};
+      c._fit={fits:true,snug:true,dl:dl,dw:dw,dh:dh,waste:dl+dw+dh};
+      res.push(c);
+    });
+  });
+  return res;
+}
 function filtered(){
   var q=F.q.trim().toLowerCase();
   var out=state.listings.filter(function(l){
@@ -972,6 +997,7 @@ function filtered(){
       if(!l._fit||!l._fit.fits)return false;
       return F.loose?true:l._fit.snug;
     });
+    out=out.concat(comboList());
     out.sort(function(a,b){return a._fit.waste-b._fit.waste;});
   }else{
     out.forEach(function(l){l._fit=null;});
@@ -1046,7 +1072,7 @@ function card(l){
   return '<a class="card" href="#/listing/'+esc(l.id)+'">'+
     '<div class="pic">'+img(l)+fit+'</div>'+
     '<div class="plate"><div class="v">'+esc(l.voltage_v)+'<small>V</small></div><div class="d"><span><b>'+esc(l.capacity_ah)+' Ah</b> · '+esc(typeName(l.type))+'</span><span>'+dims+'</span></div></div>'+
-    '<div class="cb"><h3>'+esc(l.title)+'</h3><div class="meta">'+esc(l.seller_name||'')+(l.country?' · '+esc(l.country):'')+'</div><div class="meta">'+esc(t('stock',{n:l.qty||0}))+' · '+esc(t('c_'+(l.condition||'new')))+'</div>'+price+'</div></a>';
+    '<div class="cb"><h3>'+esc(l.title)+'</h3><div class="meta">'+esc(l.seller_name||'')+(l.country?' · '+esc(l.country):'')+'</div>'+(l._combo?'<div class="meta"><b>'+esc(t('cb_note',{n:l._combo.n,v:l._combo.unitV}))+'</b>'+(l._combo.short?' · '+esc(t('cb_short',{q:l._combo.qty,n:l._combo.n})):'')+'</div>':'')+'<div class="meta">'+esc(t('stock',{n:l.qty||0}))+' · '+esc(t('c_'+(l.condition||'new')))+'</div>'+price+'</div></a>';
 }
 function drawDiagram(list){
   var el=$('#diagram'),note=$('#dnote'); if(!el)return;
