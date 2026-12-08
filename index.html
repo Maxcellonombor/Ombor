@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForkliftCell — traction batteries that fit</title>
+<meta name="description" content="Find a forklift traction battery by compartment size. Listings from battery sellers worldwide.">
+<meta name="theme-color" content="#12202B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12202B; --ink2:#1D3142; --steel:#4A6275; --line:#CAD4DB; --paper:#EEF1F3; --card:#fff;
+  --blue:#0E4C75; --blue2:#1A6FA3; --yellow:#F5B800; --yellow2:#FFD54A;
+  --ok:#1F7A4D; --warn:#A85A08; --bad:#B3261E;
+  --head:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:.2px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{background:var(--ink);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;font-size:26px;letter-spacing:.3px}
+.logo small{display:none;font-family:var(--body);font-weight:400;font-size:13px;color:#9FB3C3;margin-left:6px}
+.sp{flex:1}
+.lang{display:flex;border:1px solid #3a5266;border-radius:6px;overflow:hidden}
+.lang button{background:none;border:0;color:#B7C7D3;padding:6px 10px;cursor:pointer;font-weight:600;font-size:13px}
+.lang button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;background:var(--yellow);color:var(--ink)}
+.btn:hover{background:var(--yellow2)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--ink2)}
+.btn.sm{padding:6px 11px;font-size:14px}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.tape{height:6px;background:repeating-linear-gradient(-45deg,var(--yellow) 0 12px,var(--ink) 12px 24px)}
+.demo{background:#FFF3CC;color:#5b4300;font-size:14px;padding:7px 0;text-align:center;border-bottom:1px solid #EBD58A}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#fff 0,var(--paper) 100%);padding:34px 0 26px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:700;color:var(--ink)}
+.hero p.sub{max-width:52ch;color:var(--steel);margin:12px 0 20px;font-size:17px}
+.finder{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row.two{grid-template-columns:repeat(2,1fr)}
+.row.four{grid-template-columns:repeat(4,1fr)}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--steel);margin-bottom:4px}
+.in{width:100%;border:1px solid #B5C2CC;border-radius:6px;padding:9px 10px;background:#fff;min-height:42px}
+.in:focus{border-color:var(--blue2)}
+.unit{position:relative}
+.unit .in{padding-right:34px}
+.unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--steel);pointer-events:none}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--steel);margin-top:10px}
+.diagram{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;background-image:linear-gradient(#E6EEF3 1px,transparent 1px),linear-gradient(90deg,#E6EEF3 1px,transparent 1px);background-size:24px 24px}
+.diagram svg{display:block;width:100%;height:auto}
+.dnote{font-size:14px;color:var(--steel);text-align:center;margin:6px 0 2px;min-height:21px}
+
+/* catalog */
+.cat{padding:26px 0 50px}
+.cat .wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+.side{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;position:sticky;top:12px}
+.side h2{font-size:22px;margin-bottom:10px}
+.side .field{margin-bottom:11px}
+.bar{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar h2{font-size:28px}
+.bar .muted{color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--blue2);box-shadow:0 2px 0 var(--blue2)}
+.pic{aspect-ratio:4/3;background:#DCE4EA;position:relative;display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.fit{position:absolute;left:8px;top:8px;background:var(--ok);color:#fff;border-radius:4px;padding:3px 8px;font-size:13px;font-weight:700}
+.fit.snug{background:var(--ok)}
+.plate{background:var(--ink);color:#fff;display:flex;align-items:stretch}
+.plate .v{padding:8px 12px;border-right:1px solid #2f4659;font-family:var(--head);font-weight:700;font-size:32px;line-height:1;color:var(--yellow);display:flex;align-items:baseline;gap:3px}
+.plate .v small{font-size:15px;color:#fff;font-weight:600}
+.plate .d{padding:8px 12px;font-size:13px;line-height:1.35;color:#C9D6DF;display:flex;flex-direction:column;justify-content:center}
+.plate .d b{color:#fff;font-weight:600}
+.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.cb h3{font-size:20px;font-weight:600}
+.meta{font-size:14px;color:var(--steel)}
+.price{margin-top:auto;font-weight:700;font-size:17px}
+.price.req{font-weight:600;color:var(--steel);font-size:15px}
+.more{display:flex;justify-content:center;margin-top:22px}
+.empty{background:var(--card);border:1px dashed #9FB0BD;border-radius:8px;padding:30px;text-align:center;color:var(--steel)}
+footer{background:var(--ink);color:#9FB3C3;padding:24px 0;font-size:14px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,20,28,.66);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px;z-index:50}
+.md{background:#fff;border-radius:10px;max-width:880px;width:100%;position:relative}
+.md.sm{max-width:440px}
+.md .x{position:absolute;right:10px;top:10px;background:#fff;border:1px solid var(--line);border-radius:6px;width:36px;height:36px;cursor:pointer;font-size:20px;line-height:1;z-index:2}
+.md .pad{padding:22px}
+.det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.gal{background:#DCE4EA;border-radius:10px 0 0 10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.gal .big{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#C8D3DB;border-radius:6px;overflow:hidden}
+.gal .big img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs button{border:2px solid transparent;padding:0;background:none;border-radius:5px;width:58px;height:46px;overflow:hidden;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--blue2)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+table.spec{width:100%;border-collapse:collapse;margin:12px 0}
+table.spec td{padding:6px 0;border-bottom:1px solid #E3E9ED;font-size:15px;vertical-align:top}
+table.spec td:first-child{color:var(--steel);width:42%}
+.ask{background:var(--paper);border-radius:8px;padding:14px;margin-top:14px}
+.ask h3{font-size:22px;margin-bottom:8px}
+.ok{color:var(--ok);font-weight:600}
+.err{color:var(--bad);font-weight:600;font-size:14px;margin-top:8px}
+.hp{position:absolute;left:-9999px}
+
+/* dashboard */
+.dash{padding:26px 0 50px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 14px;font-weight:700;cursor:pointer;color:var(--steel);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--yellow)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px}
+.li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #E3E9ED;align-items:center;flex-wrap:wrap}
+.li:last-child{border-bottom:0}
+.li img,.li .ph{width:72px;height:54px;object-fit:cover;border-radius:5px;background:#DCE4EA;flex:none}
+.li .t{flex:1;min-width:180px}
+.li .t b{display:block}
+.badge{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:700}
+.badge.pending{background:#FFF0C2;color:#7a5400}
+.badge.approved{background:#D8F0E3;color:var(--ok)}
+.badge.rejected{background:#FADBD8;color:var(--bad)}
+.badge.hidden{background:#E4E9ED;color:var(--steel)}
+.form .row,.form .row.two,.form .row.four{margin-bottom:12px}
+.thumbsE{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.thumbsE div{position:relative;width:84px;height:64px}
+.thumbsE img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.thumbsE button{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--bad);color:#fff;cursor:pointer;line-height:1}
+.inq{padding:12px 0;border-bottom:1px solid #E3E9ED}
+.inq:last-child{border-bottom:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:90;font-weight:600}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .cat .wrap{grid-template-columns:1fr}
+  .side{position:static}
+  .det{grid-template-columns:1fr}
+  .gal{border-radius:10px 10px 0 0}
+}
+@media (max-width:520px){
+  .row.four{grid-template-columns:repeat(2,1fr)}
+  .logo{font-size:23px}
+  .top .wrap{gap:8px}
+  .btn.hide-s{display:none}
+}
+@media (min-width:760px){.logo small{display:inline}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#/" aria-label="ForkliftCell">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="9" width="28" height="19" rx="3" fill="#F5B800"/><rect x="8" y="5" width="6" height="5" fill="#F5B800"/><rect x="20" y="5" width="6" height="5" fill="#F5B800"/><path d="M11 18.5h6M14 15.5v6" stroke="#12202B" stroke-width="2.4" stroke-linecap="round"/><path d="M21 18.5h5" stroke="#12202B" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>ForkliftCell</span><small data-i="tagline"></small>
+    </a>
+    <div class="sp"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-act="lang" data-v="en">EN</button><button data-act="lang" data-v="ru">RU</button><button data-act="lang" data-v="uz">UZ</button>
+    </div>
+    <span id="navAuth"></span>
+  </div>
+  <div class="tape"></div>
+</header>
+<div id="demoBar" class="demo" hidden></div>
+<main id="app"></main>
+<footer><div class="wrap" data-i="footer"></div></footer>
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ CONFIG ============ */
+var CFG={
+  SUPABASE_URL:'https://cownezveoyzdeiguyakn.supabase.co',
+  SUPABASE_ANON_KEY:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNvd25lenZlb3l6ZGVpZ3V5YWtuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MDQzNTAsImV4cCI6MjExMjI4MDM1MH0.h5rrUvO3iDGkhWZIa2a1jFRraGZt1ZVBrUQKY2ZZKVA'
+};
+var DEMO = CFG.SUPABASE_URL.indexOf('PASTE')===0 || CFG.SUPABASE_ANON_KEY.indexOf('PASTE')===0;
+var BUCKET='listing-images';
+
+/* ============ I18N ============ */
+var I18N={
+en:{
+ tagline:'Traction batteries that fit', footer:'ForkliftCell connects forklift owners with battery sellers. Every listing is reviewed before it goes live.',
+ nav_sell:'Sell batteries', nav_signin:'Sign in', nav_signout:'Sign out', nav_dash:'My account',
+ demo:'Demo mode: you are looking at sample data. Connect Supabase to go live.',
+ h1:'Find the battery that fits your forklift',
+ sub:'Enter the battery compartment size in millimetres. We list traction batteries from sellers worldwide that fit inside it.',
+ len:'Length', wid:'Width', hei:'Height', clr:'Max spare space', volt:'Voltage', minah:'Min capacity', any:'Any', all:'All',
+ loose:'Also show batteries that leave more room', reset:'Clear all',
+ dhint:'Type the compartment size and it is drawn here.', dfit:'{n} batteries fit this compartment', dnone:'Nothing fits yet. Allow more spare space.',
+ filters:'Filters', type:'Type', brand:'Brand', country:'Country', cond:'Condition', search:'Search', searchph:'Model, brand, seller',
+ count:'{n} batteries', fits:'Fits, {mm} mm spare', nodim:'Size not listed', stock:'{n} in stock', onreq:'Price on request',
+ more:'Show more', empty:'No batteries match. Allow more spare space or clear a filter.', loading:'Loading…',
+ t_lead:'Lead-acid (flooded)', t_agm:'AGM', t_gel:'Gel', t_li:'Lithium-ion (LiFePO4)', c_new:'New', c_used:'Used',
+ d_type:'Type', d_brand:'Brand', d_volt:'Voltage', d_cap:'Capacity', d_size:'Size L×W×H', d_wt:'Weight', d_cond:'Condition', d_country:'Country', d_seller:'Seller', d_qty:'In stock', d_price:'Price',
+ ask:'Ask the seller', q_name:'Your name', q_email:'Email', q_phone:'Phone or WhatsApp', q_msg:'Message', q_qty:'Quantity', q_send:'Send inquiry',
+ q_ok:'Inquiry sent. The seller will reply to your email.', q_err:'Could not send. Check the fields and try again.', q_msgdef:'Hello, is this battery still available? Please send price and delivery terms.',
+ auth_in:'Sign in', auth_up:'Create seller account', email:'Email', pass:'Password', name:'Your name', company:'Company', phone:'Phone',
+ go_in:'Sign in', go_up:'Create account', to_up:'No account? Create one', to_in:'Have an account? Sign in', demo_go:'Continue in demo mode',
+ confirm:'Account created. Check your email to confirm it, then sign in.', bad_login:'Wrong email or password.', need_fields:'Fill in all required fields.', pass_short:'Password must be at least 8 characters.',
+ dash:'My account', my:'My listings', new:'New listing', edit:'Edit listing', inq:'Inquiries', review:'Review',
+ st_pending:'In review', st_approved:'Live', st_rejected:'Rejected', st_hidden:'Hidden',
+ f_title:'Title', f_titleph:'e.g. 48 V 560 Ah traction battery', f_price:'Price (optional)', f_cur:'Currency', f_qty:'Quantity in stock', f_wt:'Weight (kg)', f_desc:'Description', f_photos:'Photos (up to 6)', f_addph:'Add photos',
+ save:'Save listing', saved:'Saved. New and edited listings go live after review.', del:'Delete', del_q:'Delete this listing?', editb:'Edit', hide:'Hide', show:'Submit for review',
+ none_my:'You have no listings yet. Add your first battery.', none_inq:'No inquiries yet.', none_rev:'Nothing waiting for review.', approve:'Approve', reject:'Reject',
+ need_dims:'Enter length, width and height: buyers search by size.', sign_first:'Sign in to sell batteries.', from:'From', back:'Back', close:'Close', uploading:'Uploading…', err:'Something went wrong. Try again.'
+},
+ru:{
+ tagline:'Тяговые батареи, которые подходят', footer:'ForkliftCell связывает владельцев погрузчиков с продавцами батарей. Каждое объявление проходит проверку перед публикацией.',
+ nav_sell:'Продать батареи', nav_signin:'Войти', nav_signout:'Выйти', nav_dash:'Кабинет',
+ demo:'Демо-режим: показаны примерные данные. Подключите Supabase, чтобы запустить сайт.',
+ h1:'Найдите батарею, которая встанет в ваш погрузчик',
+ sub:'Введите размер отсека для батареи в миллиметрах. Мы покажем тяговые батареи от продавцов со всего мира, которые в него встанут.',
+ len:'Длина', wid:'Ширина', hei:'Высота', clr:'Макс. зазор', volt:'Напряжение', minah:'Мин. ёмкость', any:'Любое', all:'Все',
+ loose:'Показать и батареи с большим зазором', reset:'Сбросить всё',
+ dhint:'Введите размер отсека, и он нарисуется здесь.', dfit:'Подходит батарей: {n}', dnone:'Пока ничего не подходит. Разрешите больший зазор.',
+ filters:'Фильтры', type:'Тип', brand:'Бренд', country:'Страна', cond:'Состояние', search:'Поиск', searchph:'Модель, бренд, продавец',
+ count:'Батарей: {n}', fits:'Встаёт, зазор {mm} мм', nodim:'Размер не указан', stock:'В наличии: {n}', onreq:'Цена по запросу',
+ more:'Показать ещё', empty:'Ничего не найдено. Разрешите больший зазор или сбросьте фильтр.', loading:'Загрузка…',
+ t_lead:'Свинцово-кислотная (залитая)', t_agm:'AGM', t_gel:'Гель', t_li:'Литий-ионная (LiFePO4)', c_new:'Новая', c_used:'Б/у',
+ d_type:'Тип', d_brand:'Бренд', d_volt:'Напряжение', d_cap:'Ёмкость', d_size:'Размер Д×Ш×В', d_wt:'Вес', d_cond:'Состояние', d_country:'Страна', d_seller:'Продавец', d_qty:'В наличии', d_price:'Цена',
+ ask:'Написать продавцу', q_name:'Ваше имя', q_email:'Email', q_phone:'Телефон или WhatsApp', q_msg:'Сообщение', q_qty:'Количество', q_send:'Отправить запрос',
+ q_ok:'Запрос отправлен. Продавец ответит на ваш email.', q_err:'Не удалось отправить. Проверьте поля и повторите.', q_msgdef:'Здравствуйте, эта батарея ещё доступна? Пришлите цену и условия доставки.',
+ auth_in:'Вход', auth_up:'Создать аккаунт продавца', email:'Email', pass:'Пароль', name:'Ваше имя', company:'Компания', phone:'Телефон',
+ go_in:'Войти', go_up:'Создать аккаунт', to_up:'Нет аккаунта? Создать', to_in:'Уже есть аккаунт? Войти', demo_go:'Продолжить в демо-режиме',
+ confirm:'Аккаунт создан. Подтвердите его по письму на почте, затем войдите.', bad_login:'Неверный email или пароль.', need_fields:'Заполните все обязательные поля.', pass_short:'Пароль должен быть не короче 8 символов.',
+ dash:'Кабинет', my:'Мои объявления', new:'Новое объявление', edit:'Редактирование', inq:'Запросы', review:'Модерация',
+ st_pending:'На проверке', st_approved:'Опубликовано', st_rejected:'Отклонено', st_hidden:'Скрыто',
+ f_title:'Название', f_titleph:'например: тяговая батарея 48 В 560 Ач', f_price:'Цена (необязательно)', f_cur:'Валюта', f_qty:'Количество в наличии', f_wt:'Вес (кг)', f_desc:'Описание', f_photos:'Фото (до 6)', f_addph:'Добавить фото',
+ save:'Сохранить объявление', saved:'Сохранено. Новые и изменённые объявления публикуются после проверки.', del:'Удалить', del_q:'Удалить это объявление?', editb:'Изменить', hide:'Скрыть', show:'Отправить на проверку',
+ none_my:'У вас пока нет объявлений. Добавьте первую батарею.', none_inq:'Запросов пока нет.', none_rev:'Нет объявлений на проверке.', approve:'Одобрить', reject:'Отклонить',
+ need_dims:'Укажите длину, ширину и высоту: покупатели ищут по размеру.', sign_first:'Войдите, чтобы продавать батареи.', from:'От', back:'Назад', close:'Закрыть', uploading:'Загрузка…', err:'Что-то пошло не так. Повторите.'
+},
+uz:{
+ tagline:'Mos keladigan tyagoviy akkumulyatorlar', footer:'ForkliftCell forklift egalarini akkumulyator sotuvchilari bilan bog\u2018laydi. Har bir e\u2019lon e\u2019lon qilinishdan oldin tekshiriladi.',
+ nav_sell:'Akkumulyator sotish', nav_signin:'Kirish', nav_signout:'Chiqish', nav_dash:'Kabinet',
+ demo:'Demo rejim: namunaviy ma\u2019lumotlar ko\u2019rsatilmoqda. Saytni ishga tushirish uchun Supabase\u2019ni ulang.',
+ h1:'Forkliftingizga mos akkumulyatorni toping',
+ sub:'Akkumulyator o\u2018rni o\u2018lchamini millimetrda kiriting. Unga sig\u2018adigan tyagoviy akkumulyatorlarni dunyo bo\u2018ylab sotuvchilardan ko\u2018rsatamiz.',
+ len:'Uzunlik', wid:'Eni', hei:'Balandlik', clr:'Eng ko\u2018p bo\u2018sh joy', volt:'Kuchlanish', minah:'Eng kam sig\u2018im', any:'Istalgan', all:'Hammasi',
+ loose:'Bo\u2018sh joyi kattaroq akkumulyatorlarni ham ko\u2018rsatish', reset:'Hammasini tozalash',
+ dhint:'O\u2018rin o\u2018lchamini kiriting, u shu yerda chiziladi.', dfit:'Mos keladigan akkumulyatorlar: {n}', dnone:'Hozircha hech narsa sig\u2018maydi. Bo\u2018sh joyni oshiring.',
+ filters:'Filtrlar', type:'Turi', brand:'Brend', country:'Mamlakat', cond:'Holati', search:'Qidirish', searchph:'Model, brend, sotuvchi',
+ count:'{n} ta akkumulyator', fits:'Sig\u2018adi, {mm} mm bo\u2018sh', nodim:'O\u2018lchami ko\u2018rsatilmagan', stock:'Omborda: {n}', onreq:'Narxi so\u2018rov bo\u2018yicha',
+ more:'Yana ko\u2018rsatish', empty:'Hech narsa topilmadi. Bo\u2018sh joyni oshiring yoki filtrni tozalang.', loading:'Yuklanmoqda…',
+ t_lead:'Qo\u2018rg\u2018oshin-kislotali (suyuq)', t_agm:'AGM', t_gel:'Gel', t_li:'Litiy-ionli (LiFePO4)', c_new:'Yangi', c_used:'Ishlatilgan',
+ d_type:'Turi', d_brand:'Brend', d_volt:'Kuchlanish', d_cap:'Sig\u2018im', d_size:'O\u2018lcham U×E×B', d_wt:'Og\u2018irligi', d_cond:'Holati', d_country:'Mamlakat', d_seller:'Sotuvchi', d_qty:'Omborda', d_price:'Narxi',
+ ask:'Sotuvchiga yozish', q_name:'Ismingiz', q_email:'Email', q_phone:'Telefon yoki WhatsApp', q_msg:'Xabar', q_qty:'Soni', q_send:'So\u2018rov yuborish',
+ q_ok:'So\u2018rov yuborildi. Sotuvchi emailingizga javob beradi.', q_err:'Yuborib bo\u2018lmadi. Maydonlarni tekshirib, qayta urinib ko\u2018ring.', q_msgdef:'Salom, bu akkumulyator hali sotuvdami? Narxi va yetkazib berish shartlarini yuboring.',
+ auth_in:'Kirish', auth_up:'Sotuvchi hisobini yaratish', email:'Email', pass:'Parol', name:'Ismingiz', company:'Kompaniya', phone:'Telefon',
+ go_in:'Kirish', go_up:'Hisob yaratish', to_up:'Hisobingiz yo\u2018qmi? Yarating', to_in:'Hisobingiz bormi? Kiring', demo_go:'Demo rejimda davom etish',
+ confirm:'Hisob yaratildi. Emailingizdagi xat orqali tasdiqlang, so\u2018ng kiring.', bad_login:'Email yoki parol noto\u2018g\u2018ri.', need_fields:'Barcha majburiy maydonlarni to\u2018ldiring.', pass_short:'Parol kamida 8 belgidan iborat bo\u2018lsin.',
+ dash:'Kabinet', my:'Mening e\u2019lonlarim', new:'Yangi e\u2019lon', edit:'E\u2019lonni tahrirlash', inq:'So\u2018rovlar', review:'Tekshiruv',
+ st_pending:'Tekshiruvda', st_approved:'E\u2019lon qilingan', st_rejected:'Rad etilgan', st_hidden:'Yashirilgan',
+ f_title:'Sarlavha', f_titleph:'masalan: 48 V 560 Ah tyagoviy akkumulyator', f_price:'Narxi (ixtiyoriy)', f_cur:'Valyuta', f_qty:'Omborda soni', f_wt:'Og\u2018irligi (kg)', f_desc:'Tavsif', f_photos:'Rasmlar (6 tagacha)', f_addph:'Rasm qo\u2018shish',
+ save:'E\u2019lonni saqlash', saved:'Saqlandi. Yangi va o\u2018zgartirilgan e\u2019lonlar tekshiruvdan so\u2018ng chiqadi.', del:'O\u2018chirish', del_q:'Bu e\u2019lonni o\u2018chirasizmi?', editb:'Tahrirlash', hide:'Yashirish', show:'Tekshiruvga yuborish',
+ none_my:'Hozircha e\u2019lonlaringiz yo\u2018q. Birinchi akkumulyatoringizni qo\u2018shing.', none_inq:'Hozircha so\u2018rovlar yo\u2018q.', none_rev:'Tekshiruvni kutayotgan e\u2019lon yo\u2018q.', approve:'Tasdiqlash', reject:'Rad etish',
+ need_dims:'Uzunlik, en va balandlikni kiriting: xaridorlar o\u2018lcham bo\u2018yicha qidiradi.', sign_first:'Akkumulyator sotish uchun kiring.', from:'Dan', back:'Orqaga', close:'Yopish', uploading:'Yuklanmoqda…', err:'Xatolik yuz berdi. Qayta urinib ko\u2018ring.'
+}};
+var lang=localStorage.getItem('fc_lang')||((navigator.language||'en').slice(0,2));
+if(!I18N[lang])lang='en';
+function t(k,v){var s=(I18N[lang][k]!==undefined?I18N[lang][k]:(I18N.en[k]!==undefined?I18N.en[k]:k));if(v)for(var x in v)s=s.replace('{'+x+'}',v[x]);return s;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function $(s,r){return (r||document).querySelector(s);}
+var TYPES=['lead','agm','gel','li'];
+function typeName(x){return t('t_'+x);}
+
+/* ============ DATA LAYER ============ */
+var sb=null, api=null;
+
+function demoData(){
+  var S=function(o){o.id='demo-'+o.n;o.status='approved';o.seller_id='seed';o.created_at=new Date(Date.now()-o.n*86400000).toISOString();o.currency='USD';o.images=[];return o;};
+  return [
+   S({n:1,title:'48 V 560 Ah traction battery PzS',brand:'Demo Power',type:'lead',voltage_v:48,capacity_ah:560,length_mm:915,width_mm:510,height_mm:525,weight_kg:1020,qty:6,price:5900,condition:'new',country:'Turkey',seller_name:'Demo Battery Co',description:'Sample listing for the demo.'}),
+   S({n:2,title:'48 V 620 Ah PzS traction battery',brand:'Demo Power',type:'lead',voltage_v:48,capacity_ah:620,length_mm:970,width_mm:530,height_mm:620,weight_kg:1180,qty:3,price:null,condition:'new',country:'China',seller_name:'Demo Battery Co',description:'Sample listing for the demo.'}),
+   S({n:3,title:'80 V 460 Ah lithium LiFePO4 pack',brand:'Cellwise',type:'li',voltage_v:80,capacity_ah:460,length_mm:1330,width_mm:700,height_mm:700,weight_kg:900,qty:2,price:32000,condition:'new',country:'China',seller_name:'LithiumWorks',description:'Sample listing for the demo.'}),
+   S({n:4,title:'24 V 280 Ah lithium for pallet truck',brand:'Cellwise',type:'li',voltage_v:24,capacity_ah:280,length_mm:620,width_mm:300,height_mm:560,weight_kg:150,qty:12,price:3900,condition:'new',country:'China',seller_name:'LithiumWorks',description:'Sample listing for the demo.'}),
+   S({n:5,title:'48 V 700 Ah PzS for Hyundai 35B-X',brand:'Demo Power',type:'lead',voltage_v:48,capacity_ah:700,length_mm:985,width_mm:536,height_mm:745,weight_kg:1290,qty:4,price:6800,condition:'new',country:'Turkey',seller_name:'Demo Battery Co',description:'Sample listing for the demo.'}),
+   S({n:6,title:'36 V 775 Ah PzS reconditioned',brand:'Demo Power',type:'lead',voltage_v:36,capacity_ah:775,length_mm:1018,width_mm:625,height_mm:785,weight_kg:1100,qty:2,price:3100,condition:'used',country:'Germany',seller_name:'EuroCells',description:'Sample listing for the demo.'}),
+   S({n:7,title:'12 V 100 Ah AGM deep cycle',brand:'AGMax',type:'agm',voltage_v:12,capacity_ah:100,length_mm:330,width_mm:171,height_mm:215,weight_kg:30,qty:40,price:180,condition:'new',country:'China',seller_name:'AGMax Trading',description:'Sample listing for the demo.'}),
+   S({n:8,title:'80 V 420 Ah lithium for counterbalance truck',brand:'Cellwise',type:'li',voltage_v:80,capacity_ah:420,length_mm:1210,width_mm:640,height_mm:640,weight_kg:820,qty:1,price:null,condition:'new',country:'China',seller_name:'LithiumWorks',description:'Sample listing for the demo.'})
+  ];
+}
+
+function makeDemoApi(){
+  var store={listings:demoData(),inqs:[],user:null};
+  try{var u=localStorage.getItem('fc_demo_user');if(u)store.user=JSON.parse(u);}catch(e){}
+  var uid=function(){return 'demo-'+Math.random().toString(36).slice(2,9);};
+  return {
+    list:function(){return Promise.resolve(store.listings.filter(function(l){return l.status==='approved';}));},
+    get:function(id){return Promise.resolve(store.listings.filter(function(l){return l.id===id;})[0]||null);},
+    mine:function(){return Promise.resolve(store.listings.filter(function(l){return store.user&&l.seller_id===store.user.id;}));},
+    save:function(row,id){
+      if(id){store.listings.forEach(function(l){if(l.id===id)Object.assign(l,row);});return Promise.resolve();}
+      row.id=uid();row.created_at=new Date().toISOString();store.listings.unshift(row);return Promise.resolve();
+    },
+    remove:function(id){store.listings=store.listings.filter(function(l){return l.id!==id;});return Promise.resolve();},
+    inquiries:function(){return Promise.resolve(store.inqs.slice());},
+    sendInquiry:function(row){row.created_at=new Date().toISOString();var l=store.listings.filter(function(x){return x.id===row.listing_id;})[0];row.listing_title=l?l.title:'';store.inqs.unshift(row);return Promise.resolve();},
+    pending:function(){return Promise.resolve(store.listings.filter(function(l){return l.status==='pending';}));},
+    setStatus:function(id,st){store.listings.forEach(function(l){if(l.id===id)l.status=st;});return Promise.resolve();},
+    upload:function(blob){return new Promise(function(res){var r=new FileReader();r.onload=function(){res(r.result);};r.readAsDataURL(blob);});},
+    session:function(){return Promise.resolve(store.user);},
+    signIn:function(){return Promise.reject(new Error('demo'));},
+    signUp:function(){return Promise.reject(new Error('demo'));},
+    demoLogin:function(){store.user={id:'demo-user',email:'demo@forkliftcell.com',display_name:'Demo seller',company:'Demo Co',country:'Uzbekistan',phone:'',is_admin:true};localStorage.setItem('fc_demo_user',JSON.stringify(store.user));return Promise.resolve(store.user);},
+    signOut:function(){store.user=null;localStorage.removeItem('fc_demo_user');return Promise.resolve();}
+  };
+}
+
+function makeSbApi(){
+  function chk(r){if(r.error)throw r.error;return r.data;}
+  return {
+    list:function(){return sb.from('listings').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(1000).then(chk);},
+    get:function(id){return sb.from('listings').select('*').eq('id',id).maybeSingle().then(chk);},
+    mine:function(){return sb.from('listings').select('*').eq('seller_id',state.user.id).order('created_at',{ascending:false}).then(chk);},
+    save:function(row,id){return id?sb.from('listings').update(row).eq('id',id).then(chk):sb.from('listings').insert(row).then(chk);},
+    remove:function(id){return sb.from('listings').delete().eq('id',id).then(chk);},
+    inquiries:function(){return sb.from('inquiries').select('*, listings(title)').eq('seller_id',state.user.id).order('created_at',{ascending:false}).then(function(r){var d=chk(r)||[];return d.map(function(x){x.listing_title=x.listings?x.listings.title:'';return x;});});},
+    sendInquiry:function(row){return sb.from('inquiries').insert(row).then(chk);},
+    pending:function(){return sb.from('listings').select('*').eq('status','pending').order('created_at',{ascending:true}).then(chk);},
+    setStatus:function(id,st){return sb.from('listings').update({status:st}).eq('id',id).then(chk);},
+    upload:function(blob){
+      var path=state.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+      return sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:false}).then(function(r){
+        if(r.error)throw r.error;return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;});
+    },
+    session:function(){
+      return sb.auth.getSession().then(function(r){
+        var s=r.data&&r.data.session;if(!s)return null;
+        return sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle().then(function(p){
+          var pr=p.data||{};return {id:s.user.id,email:s.user.email,display_name:pr.display_name||'',company:pr.company||'',country:pr.country||'',phone:pr.phone||'',is_admin:!!pr.is_admin};
+        });
+      });
+    },
+    signIn:function(email,pass){return sb.auth.signInWithPassword({email:email,password:pass}).then(function(r){if(r.error)throw r.error;});},
+    signUp:function(email,pass,meta){return sb.auth.signUp({email:email,password:pass,options:{data:meta}}).then(function(r){if(r.error)throw r.error;return r.data;});},
+    signOut:function(){return sb.auth.signOut();}
+  };
+}
+
+/* ============ STATE ============ */
+var state={user:null,listings:[],loaded:false,shown:24,tab:'listings',editId:null,editImages:[],formDraft:null,pending:[],mine:[],inqs:[]};
+var F={L:'',W:'',H:'',clr:40,loose:false,volt:'',ah:'',type:'',brand:'',country:'',cond:'',q:''};
+
+/* ============ UTIL ============ */
+function toast(msg){var r=$('#toastRoot');r.innerHTML='<div class="toast" role="status">'+esc(msg)+'</div>';setTimeout(function(){r.innerHTML='';},3200);}
+function num(v){var n=parseFloat(v);return isFinite(n)?n:0;}
+function sizeMode(){return num(F.L)>0&&num(F.W)>0&&num(F.H)>0;}
+function fitOf(l){
+  var L=num(F.L),W=num(F.W),H=num(F.H);
+  if(!l.length_mm||!l.width_mm||!l.height_mm)return null;
+  var dl=L-l.length_mm,dw=W-l.width_mm,dh=H-l.height_mm;
+  var fits=dl>=0&&dw>=0&&dh>=0;
+  var snug=fits&&dl<=num(F.clr)&&dw<=num(F.clr);
+  return {fits:fits,snug:snug,dl:dl,dw:dw,dh:dh,waste:Math.max(dl,0)+Math.max(dw,0)+Math.max(dh,0)};
+}
+function filtered(){
+  var q=F.q.trim().toLowerCase();
+  var out=state.listings.filter(function(l){
+    if(F.volt&&Number(l.voltage_v)!==Number(F.volt))return false;
+    if(F.ah&&Number(l.capacity_ah)<num(F.ah))return false;
+    if(F.type&&l.type!==F.type)return false;
+    if(F.brand&&l.brand!==F.brand)return false;
+    if(F.country&&l.country!==F.country)return false;
+    if(F.cond&&l.condition!==F.cond)return false;
+    if(q&&(l.title+' '+(l.brand||'')+' '+(l.seller_name||'')).toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+  if(sizeMode()){
+    out=out.map(function(l){l._fit=fitOf(l);return l;}).filter(function(l){
+      if(!l._fit||!l._fit.fits)return false;
+      return F.loose?true:l._fit.snug;
+    });
+    out.sort(function(a,b){return a._fit.waste-b._fit.waste;});
+  }else{
+    out.forEach(function(l){l._fit=null;});
+  }
+  return out;
+}
+function uniq(key){var m={};state.listings.forEach(function(l){if(l[key])m[l[key]]=1;});return Object.keys(m).sort();}
+function opts(arr,sel,labelFn){return arr.map(function(v){return '<option value="'+esc(v)+'"'+(String(sel)===String(v)?' selected':'')+'>'+esc(labelFn?labelFn(v):v)+'</option>';}).join('');}
+function img(l){return l.images&&l.images[0]?'<img src="'+esc(l.images[0])+'" alt="" loading="lazy">':placeholderSvg();}
+function placeholderSvg(){return '<svg viewBox="0 0 120 80" width="46%" aria-hidden="true"><rect x="12" y="22" width="96" height="48" rx="6" fill="#B9C7D1"/><rect x="26" y="14" width="18" height="10" fill="#B9C7D1"/><rect x="76" y="14" width="18" height="10" fill="#B9C7D1"/><path d="M34 46h22M45 35v22M72 46h20" stroke="#8da1af" stroke-width="5" stroke-linecap="round"/></svg>';}
+
+/* ============ HOME ============ */
+function renderHome(){
+  var app=$('#app');
+  app.innerHTML=
+  '<section class="hero"><div class="wrap">'+
+    '<div><h1>'+esc(t('h1'))+'</h1><p class="sub">'+esc(t('sub'))+'</p>'+
+    '<div class="finder">'+
+      '<div class="row">'+
+        dimField('L',t('len'))+dimField('W',t('wid'))+dimField('H',t('hei'))+
+      '</div>'+
+      '<div class="row two" style="margin-top:10px">'+
+        '<div><label class="f" for="f_clr">'+esc(t('clr'))+'</label><div class="unit"><input class="in" id="f_clr" type="number" min="0" inputmode="numeric" value="'+esc(F.clr)+'"><span>mm</span></div></div>'+
+        '<div><label class="f" for="f_ah">'+esc(t('minah'))+'</label><div class="unit"><input class="in" id="f_ah" type="number" min="0" inputmode="numeric" value="'+esc(F.ah)+'"><span>Ah</span></div></div>'+
+      '</div>'+
+      '<label class="chk"><input type="checkbox" id="f_loose"'+(F.loose?' checked':'')+'> '+esc(t('loose'))+'</label>'+
+    '</div></div>'+
+    '<div><div class="diagram"><div id="diagram"></div></div><div class="dnote" id="dnote"></div></div>'+
+  '</div></section>'+
+  '<section class="cat"><div class="wrap">'+
+    '<aside class="side"><h2>'+esc(t('filters'))+'</h2>'+
+      '<div class="field"><label class="f" for="f_q">'+esc(t('search'))+'</label><input class="in" id="f_q" type="search" placeholder="'+esc(t('searchph'))+'" value="'+esc(F.q)+'"></div>'+
+      '<div class="field"><label class="f" for="f_volt">'+esc(t('volt'))+'</label><select class="in" id="f_volt"><option value="">'+esc(t('any'))+'</option>'+opts(uniq('voltage_v').sort(function(a,b){return a-b;}),F.volt,function(v){return v+' V';})+'</select></div>'+
+      '<div class="field"><label class="f" for="f_type">'+esc(t('type'))+'</label><select class="in" id="f_type"><option value="">'+esc(t('all'))+'</option>'+opts(TYPES,F.type,typeName)+'</select></div>'+
+      '<div class="field"><label class="f" for="f_brand">'+esc(t('brand'))+'</label><select class="in" id="f_brand"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('brand'),F.brand)+'</select></div>'+
+      '<div class="field"><label class="f" for="f_country">'+esc(t('country'))+'</label><select class="in" id="f_country"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('country'),F.country)+'</select></div>'+
+      '<div class="field"><label class="f" for="f_cond">'+esc(t('cond'))+'</label><select class="in" id="f_cond"><option value="">'+esc(t('all'))+'</option>'+opts(['new','used'],F.cond,function(v){return t('c_'+v);})+'</select></div>'+
+      '<button class="btn dark sm" data-act="resetF" style="width:100%">'+esc(t('reset'))+'</button>'+
+    '</aside>'+
+    '<div><div class="bar"><h2 id="cnt"></h2></div><div id="results"></div></div>'+
+  '</div></section>';
+  if(!state.loaded){$('#results').innerHTML='<div class="empty">'+esc(t('loading'))+'</div>';}
+  updateResults();
+}
+function dimField(k,label){
+  return '<div><label class="f" for="f_'+k+'">'+esc(label)+'</label><div class="unit"><input class="in" id="f_'+k+'" type="number" min="0" inputmode="numeric" value="'+esc(F[k])+'" placeholder="'+(k==='L'?'985':k==='W'?'536':'745')+'"><span>mm</span></div></div>';
+}
+function updateResults(){
+  var box=$('#results'); if(!box)return;
+  if(!state.loaded)return;
+  var list=filtered();
+  $('#cnt').textContent=t('count',{n:list.length});
+  if(!list.length){box.innerHTML='<div class="empty">'+esc(t('empty'))+'</div>';drawDiagram(list);return;}
+  var show=list.slice(0,state.shown);
+  box.innerHTML='<div class="grid">'+show.map(card).join('')+'</div>'+(list.length>state.shown?'<div class="more"><button class="btn dark" data-act="more">'+esc(t('more'))+'</button></div>':'');
+  drawDiagram(list);
+}
+function card(l){
+  var fit='';
+  if(l._fit&&l._fit.fits){var mm=Math.max(0,Math.min(l._fit.dl,l._fit.dw));fit='<span class="fit">'+esc(t('fits',{mm:mm}))+'</span>';}
+  var dims=(l.length_mm&&l.width_mm&&l.height_mm)?'<b>'+l.length_mm+' × '+l.width_mm+' × '+l.height_mm+'</b> mm':esc(t('nodim'));
+  var price=l.price?'<div class="price">'+esc(l.currency||'USD')+' '+fmt(l.price)+'</div>':'<div class="price req">'+esc(t('onreq'))+'</div>';
+  return '<a class="card" href="#/listing/'+esc(l.id)+'">'+
+    '<div class="pic">'+img(l)+fit+'</div>'+
+    '<div class="plate"><div class="v">'+esc(l.voltage_v)+'<small>V</small></div><div class="d"><span><b>'+esc(l.capacity_ah)+' Ah</b> · '+esc(typeName(l.type))+'</span><span>'+dims+'</span></div></div>'+
+    '<div class="cb"><h3>'+esc(l.title)+'</h3><div class="meta">'+esc(l.seller_name||'')+(l.country?' · '+esc(l.country):'')+'</div><div class="meta">'+esc(t('stock',{n:l.qty||0}))+' · '+esc(t('c_'+(l.condition||'new')))+'</div>'+price+'</div></a>';
+}
+function drawDiagram(list){
+  var el=$('#diagram'),note=$('#dnote'); if(!el)return;
+  var L=num(F.L),W=num(F.W),H=num(F.H);
+  var vw=480,vh=290;
+  if(!(L>0&&W>0)){
+    el.innerHTML='<svg viewBox="0 0 '+vw+' '+vh+'" role="img" aria-label="'+esc(t('dhint'))+'"><rect x="80" y="70" width="320" height="140" rx="4" fill="none" stroke="#8DA5B5" stroke-width="2" stroke-dasharray="7 6"/><text x="240" y="147" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="30" fill="#8DA5B5">L × W × H</text></svg>';
+    note.textContent=t('dhint');return;
+  }
+  var sc=Math.min(340/L,170/W);var w=L*sc,h=W*sc;var x=(vw-w)/2,y=(vh-h)/2-8;
+  var best=(sizeMode()&&list&&list.length)?list[0]:null;
+  var s='<svg viewBox="0 0 '+vw+' '+vh+'" role="img" aria-label="'+esc(L+' x '+W+' x '+H+' mm')+'">';
+  s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#fff" stroke="#12202B" stroke-width="3"/>';
+  if(best&&best._fit&&best._fit.fits){
+    var bw=best.length_mm*sc,bh=best.width_mm*sc;var bx=x+(w-bw)/2,by=y+(h-bh)/2;
+    s+='<rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" fill="#F5B800" fill-opacity=".85" stroke="#12202B" stroke-width="1.5"/>';
+    s+='<text x="'+(bx+bw/2)+'" y="'+(by+bh/2+8)+'" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="#12202B">'+esc(best.voltage_v)+' V · '+esc(best.capacity_ah)+' Ah</text>';
+  }
+  // dimension lines
+  s+='<g stroke="#0E4C75" stroke-width="1.5" fill="#0E4C75" font-family="Barlow Condensed,sans-serif" font-size="20" font-weight="600">';
+  s+='<line x1="'+x+'" y1="'+(y-14)+'" x2="'+(x+w)+'" y2="'+(y-14)+'"/><line x1="'+x+'" y1="'+(y-20)+'" x2="'+x+'" y2="'+(y-8)+'"/><line x1="'+(x+w)+'" y1="'+(y-20)+'" x2="'+(x+w)+'" y2="'+(y-8)+'"/>';
+  s+='<text x="'+(x+w/2)+'" y="'+(y-20)+'" text-anchor="middle" stroke="none">'+esc(L)+' mm</text>';
+  s+='<line x1="'+(x+w+14)+'" y1="'+y+'" x2="'+(x+w+14)+'" y2="'+(y+h)+'"/><line x1="'+(x+w+8)+'" y1="'+y+'" x2="'+(x+w+20)+'" y2="'+y+'"/><line x1="'+(x+w+8)+'" y1="'+(y+h)+'" x2="'+(x+w+20)+'" y2="'+(y+h)+'"/>';
+  s+='<text x="'+(x+w+26)+'" y="'+(y+h/2+7)+'" stroke="none">'+esc(W)+'</text>';
+  if(H>0)s+='<text x="'+(vw/2)+'" y="'+(vh-8)+'" text-anchor="middle" stroke="none">'+esc(t('hei'))+' '+esc(H)+' mm</text>';
+  s+='</g></svg>';
+  el.innerHTML=s;
+  note.textContent=sizeMode()?(list&&list.length?t('dfit',{n:list.length}):t('dnone')):'';
+}
+
+/* ============ DETAIL ============ */
+function openDetail(id){
+  var root=$('#modalRoot');
+  root.innerHTML='<div class="ov" data-act="ovclose"><div class="md"><div class="pad">'+esc(t('loading'))+'</div></div></div>';
+  var local=state.listings.filter(function(x){return x.id===id;})[0];
+  (local?Promise.resolve(local):api.get(id)).then(function(l){
+    if(!l){root.innerHTML='';location.hash='#/';return;}
+    var imgs=(l.images&&l.images.length)?l.images:[];
+    var dims=(l.length_mm&&l.width_mm&&l.height_mm)?l.length_mm+' × '+l.width_mm+' × '+l.height_mm+' mm':'—';
+    var rows=[
+      [t('d_type'),typeName(l.type)],[t('d_brand'),l.brand||'—'],[t('d_volt'),l.voltage_v+' V'],[t('d_cap'),l.capacity_ah+' Ah'],
+      [t('d_size'),dims],[t('d_wt'),l.weight_kg?l.weight_kg+' kg':'—'],[t('d_cond'),t('c_'+(l.condition||'new'))],
+      [t('d_country'),l.country||'—'],[t('d_seller'),l.seller_name||'—'],[t('d_qty'),l.qty||0],
+      [t('d_price'),l.price?(l.currency||'USD')+' '+fmt(l.price):t('onreq')]
+    ];
+    root.innerHTML='<div class="ov" data-act="ovclose"><div class="md" role="dialog" aria-modal="true" aria-label="'+esc(l.title)+'">'+
+      '<button class="x" data-act="close" aria-label="'+esc(t('close'))+'">×</button>'+
+      '<div class="det"><div class="gal"><div class="big" id="bigImg">'+(imgs[0]?'<img src="'+esc(imgs[0])+'" alt="">':placeholderSvg())+'</div>'+
+        (imgs.length>1?'<div class="thumbs">'+imgs.map(function(u,i){return '<button data-act="thumb" data-u="'+esc(u)+'" aria-current="'+(i===0)+'"><img src="'+esc(u)+'" alt=""></button>';}).join('')+'</div>':'')+
+      '</div><div class="pad"><h2 style="font-size:30px;padding-right:40px">'+esc(l.title)+'</h2>'+
+        '<table class="spec">'+rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>'+
+        (l.description?'<p style="margin:0;color:var(--steel);white-space:pre-line">'+esc(l.description)+'</p>':'')+
+        '<form class="ask" data-form="inquiry" data-id="'+esc(l.id)+'" data-seller="'+esc(l.seller_id)+'"><h3>'+esc(t('ask'))+'</h3>'+
+          '<div class="row two"><div><label class="f" for="q_name">'+esc(t('q_name'))+'</label><input class="in" id="q_name" name="name" required maxlength="120"></div>'+
+          '<div><label class="f" for="q_email">'+esc(t('q_email'))+'</label><input class="in" id="q_email" name="email" type="email" required maxlength="160"></div></div>'+
+          '<div class="row two" style="margin-top:10px"><div><label class="f" for="q_phone">'+esc(t('q_phone'))+'</label><input class="in" id="q_phone" name="phone" maxlength="60"></div>'+
+          '<div><label class="f" for="q_qty">'+esc(t('q_qty'))+'</label><input class="in" id="q_qty" name="qty" type="number" min="1" value="1"></div></div>'+
+          '<label class="f" for="q_msg" style="margin-top:10px">'+esc(t('q_msg'))+'</label><textarea class="in" id="q_msg" name="message" rows="3" maxlength="1500">'+esc(t('q_msgdef'))+'</textarea>'+
+          '<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+          '<div style="margin-top:10px"><button class="btn" type="submit">'+esc(t('q_send'))+'</button></div><div id="qmsg" role="status"></div>'+
+        '</form></div></div></div></div>';
+    var f=$('#modalRoot .x');if(f)f.focus();
+  }).catch(function(){root.innerHTML='';toast(t('err'));});
+}
+function closeModal(){$('#modalRoot').innerHTML='';if(location.hash.indexOf('#/listing/')===0)history.replaceState(null,'','#/');}
+
+/* ============ AUTH ============ */
+var authMode='in';
+function openAuth(){
+  var up=authMode==='up';
+  $('#modalRoot').innerHTML='<div class="ov" data-act="ovclose"><div class="md sm" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="'+esc(t('close'))+'">×</button><div class="pad">'+
+    '<h2 style="font-size:30px;margin-bottom:12px">'+esc(up?t('auth_up'):t('auth_in'))+'</h2>'+
+    '<form data-form="auth">'+
+      (up?'<label class="f" for="a_name">'+esc(t('name'))+'</label><input class="in" id="a_name" name="name" required maxlength="100"><div class="row two" style="margin-top:10px"><div><label class="f" for="a_co">'+esc(t('company'))+'</label><input class="in" id="a_co" name="company" maxlength="120"></div><div><label class="f" for="a_cty">'+esc(t('country'))+'</label><input class="in" id="a_cty" name="country" required maxlength="80"></div></div><label class="f" for="a_ph" style="margin-top:10px">'+esc(t('phone'))+'</label><input class="in" id="a_ph" name="phone" maxlength="60">':'')+
+      '<label class="f" for="a_em" style="margin-top:10px">'+esc(t('email'))+'</label><input class="in" id="a_em" name="email" type="email" required autocomplete="email">'+
+      '<label class="f" for="a_pw" style="margin-top:10px">'+esc(t('pass'))+'</label><input class="in" id="a_pw" name="password" type="password" required minlength="8" autocomplete="'+(up?'new-password':'current-password')+'">'+
+      '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">'+esc(up?t('go_up'):t('go_in'))+'</button>'+
+      (DEMO?'<button class="btn dark" type="button" data-act="demoLogin">'+esc(t('demo_go'))+'</button>':'')+'</div><div id="amsg" role="alert"></div>'+
+    '</form><p style="margin:14px 0 0"><a href="#" data-act="authSwitch">'+esc(up?t('to_in'):t('to_up'))+'</a></p></div></div></div>';
+  var f=$('#modalRoot input');if(f)f.focus();
+}
+function setUser(u){state.user=u;renderNav();}
+function renderNav(){
+  var n=$('#navAuth');
+  if(state.user){n.innerHTML='<a class="btn sm" href="#/sell">'+esc(t('nav_dash'))+'</a> <button class="btn sm ghost hide-s" data-act="signout">'+esc(t('nav_signout'))+'</button>';}
+  else{n.innerHTML='<a class="btn sm" href="#/sell">'+esc(t('nav_sell'))+'</a> <button class="btn sm ghost hide-s" data-act="signin">'+esc(t('nav_signin'))+'</button>';}
+}
+
+/* ============ DASHBOARD ============ */
+function renderDash(){
+  var app=$('#app');
+  if(!state.user){app.innerHTML='<section class="dash"><div class="wrap"><div class="empty">'+esc(t('sign_first'))+'<div style="margin-top:12px"><button class="btn" data-act="signin">'+esc(t('nav_signin'))+'</button></div></div></div></section>';openAuth();return;}
+  var tabs=[['listings',t('my')],['new',state.editId?t('edit'):t('new')],['inquiries',t('inq')]];
+  if(state.user.is_admin)tabs.push(['review',t('review')]);
+  app.innerHTML='<section class="dash"><div class="wrap"><h1 style="font-size:40px">'+esc(t('dash'))+'</h1><div class="muted" style="color:var(--steel)">'+esc(state.user.display_name||state.user.email)+'</div>'+
+    '<div class="tabs" role="tablist">'+tabs.map(function(x){return '<button role="tab" aria-selected="'+(state.tab===x[0])+'" data-act="tab" data-v="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div>'+
+    '<div class="panel" id="dpanel">'+esc(t('loading'))+'</div></div></section>';
+  var p=state.tab;
+  if(p==='listings'){api.mine().then(function(rows){state.mine=rows;$('#dpanel').innerHTML=rows.length?rows.map(myRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_my'))+'</div>';}).catch(dashErr);}
+  else if(p==='new'){$('#dpanel').innerHTML=listingForm();}
+  else if(p==='inquiries'){api.inquiries().then(function(rows){state.inqs=rows;$('#dpanel').innerHTML=rows.length?rows.map(inqRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_inq'))+'</div>';}).catch(dashErr);}
+  else if(p==='review'){api.pending().then(function(rows){state.pending=rows;$('#dpanel').innerHTML=rows.length?rows.map(reviewRow).join(''):'<div class="empty" style="border:0">'+esc(t('none_rev'))+'</div>';}).catch(dashErr);}
+}
+function dashErr(){var p=$('#dpanel');if(p)p.innerHTML='<div class="err">'+esc(t('err'))+'</div>';}
+function myRow(l){
+  return '<div class="li">'+(l.images&&l.images[0]?'<img src="'+esc(l.images[0])+'" alt="">':'<div class="ph"></div>')+
+   '<div class="t"><b>'+esc(l.title)+'</b><span class="meta">'+esc(l.voltage_v)+' V · '+esc(l.capacity_ah)+' Ah · '+esc(l.length_mm)+'×'+esc(l.width_mm)+'×'+esc(l.height_mm)+' mm · '+esc(t('stock',{n:l.qty||0}))+'</span></div>'+
+   '<span class="badge '+esc(l.status)+'">'+esc(t('st_'+l.status))+'</span>'+
+   '<button class="btn sm dark" data-act="edit" data-id="'+esc(l.id)+'">'+esc(t('editb'))+'</button>'+
+   (l.status==='approved'?'<button class="btn sm ghost" style="color:var(--steel)" data-act="hideL" data-id="'+esc(l.id)+'">'+esc(t('hide'))+'</button>':'')+
+   (l.status==='hidden'?'<button class="btn sm" data-act="reL" data-id="'+esc(l.id)+'">'+esc(t('show'))+'</button>':'')+
+   '<button class="btn sm danger" data-act="delL" data-id="'+esc(l.id)+'">'+esc(t('del'))+'</button></div>';
+}
+function inqRow(q){
+  return '<div class="inq"><b>'+esc(q.buyer_name)+'</b> · <a href="mailto:'+esc(q.buyer_email)+'">'+esc(q.buyer_email)+'</a>'+(q.buyer_phone?' · '+esc(q.buyer_phone):'')+
+   '<div class="meta">'+esc(q.listing_title||'')+(q.qty?' · ×'+esc(q.qty):'')+' · '+esc(new Date(q.created_at).toLocaleString())+'</div><div style="margin-top:4px;white-space:pre-line">'+esc(q.message)+'</div></div>';
+}
+function reviewRow(l){
+  return '<div class="li">'+(l.images&&l.images[0]?'<img src="'+esc(l.images[0])+'" alt="">':'<div class="ph"></div>')+
+   '<div class="t"><b>'+esc(l.title)+'</b><span class="meta">'+esc(l.seller_name||'')+' · '+esc(l.country||'')+' · '+esc(l.voltage_v)+' V · '+esc(l.capacity_ah)+' Ah · '+esc(l.length_mm)+'×'+esc(l.width_mm)+'×'+esc(l.height_mm)+' mm</span></div>'+
+   '<button class="btn sm" data-act="approve" data-id="'+esc(l.id)+'">'+esc(t('approve'))+'</button><button class="btn sm danger" data-act="rejectL" data-id="'+esc(l.id)+'">'+esc(t('reject'))+'</button></div>';
+}
+function listingForm(){
+  var l=state.formDraft||{};
+  var v=function(k,d){return esc(l[k]!==undefined&&l[k]!==null?l[k]:(d!==undefined?d:''));};
+  return '<form class="form" data-form="listing">'+
+   '<label class="f" for="l_title">'+esc(t('f_title'))+' *</label><input class="in" id="l_title" name="title" required maxlength="140" placeholder="'+esc(t('f_titleph'))+'" value="'+v('title')+'" style="margin-bottom:12px">'+
+   '<div class="row four"><div><label class="f" for="l_type">'+esc(t('type'))+' *</label><select class="in" id="l_type" name="type">'+opts(TYPES,l.type||'lead',typeName)+'</select></div>'+
+   '<div><label class="f" for="l_brand">'+esc(t('brand'))+'</label><input class="in" id="l_brand" name="brand" maxlength="80" value="'+v('brand')+'"></div>'+
+   '<div><label class="f" for="l_volt">'+esc(t('volt'))+' (V) *</label><input class="in" id="l_volt" name="voltage_v" type="number" min="1" step="any" required value="'+v('voltage_v')+'"></div>'+
+   '<div><label class="f" for="l_ah">'+esc(t('d_cap'))+' (Ah) *</label><input class="in" id="l_ah" name="capacity_ah" type="number" min="1" step="any" required value="'+v('capacity_ah')+'"></div></div>'+
+   '<div class="row four"><div><label class="f" for="l_L">'+esc(t('len'))+' (mm) *</label><input class="in" id="l_L" name="length_mm" type="number" min="1" required value="'+v('length_mm')+'"></div>'+
+   '<div><label class="f" for="l_W">'+esc(t('wid'))+' (mm) *</label><input class="in" id="l_W" name="width_mm" type="number" min="1" required value="'+v('width_mm')+'"></div>'+
+   '<div><label class="f" for="l_H">'+esc(t('hei'))+' (mm) *</label><input class="in" id="l_H" name="height_mm" type="number" min="1" required value="'+v('height_mm')+'"></div>'+
+   '<div><label class="f" for="l_wt">'+esc(t('f_wt'))+'</label><input class="in" id="l_wt" name="weight_kg" type="number" min="0" step="any" value="'+v('weight_kg')+'"></div></div>'+
+   '<div class="row four"><div><label class="f" for="l_qty">'+esc(t('f_qty'))+' *</label><input class="in" id="l_qty" name="qty" type="number" min="1" required value="'+v('qty',1)+'"></div>'+
+   '<div><label class="f" for="l_price">'+esc(t('f_price'))+'</label><input class="in" id="l_price" name="price" type="number" min="0" step="any" value="'+v('price')+'"></div>'+
+   '<div><label class="f" for="l_cur">'+esc(t('f_cur'))+'</label><select class="in" id="l_cur" name="currency">'+opts(['USD','EUR','RUB','UZS','CNY'],l.currency||'USD')+'</select></div>'+
+   '<div><label class="f" for="l_cond">'+esc(t('cond'))+'</label><select class="in" id="l_cond" name="condition">'+opts(['new','used'],l.condition||'new',function(x){return t('c_'+x);})+'</select></div></div>'+
+   '<div class="row two"><div><label class="f" for="l_cty">'+esc(t('country'))+' *</label><input class="in" id="l_cty" name="country" required maxlength="80" value="'+v('country',state.user.country||'')+'"></div><div></div></div>'+
+   '<label class="f" for="l_desc">'+esc(t('f_desc'))+'</label><textarea class="in" id="l_desc" name="description" rows="3" maxlength="2000" style="margin-bottom:12px">'+v('description')+'</textarea>'+
+   '<label class="f">'+esc(t('f_photos'))+'</label><input type="file" id="l_files" accept="image/*" multiple class="sr"><button type="button" class="btn dark sm" data-act="pickFiles">'+esc(t('f_addph'))+'</button> <span id="upmsg" class="meta"></span>'+
+   '<div class="thumbsE" id="thumbsE">'+thumbsHtml()+'</div>'+
+   '<div style="margin-top:18px"><button class="btn" type="submit">'+esc(t('save'))+'</button></div><div id="lmsg" role="status"></div></form>';
+}
+function thumbsHtml(){return state.editImages.map(function(u,i){return '<div><img src="'+esc(u)+'" alt=""><button type="button" data-act="rmImg" data-i="'+i+'" aria-label="remove">×</button></div>';}).join('');}
+
+function compress(file,max){
+  return new Promise(function(res,rej){
+    var r=new FileReader();
+    r.onerror=rej;
+    r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+      var s=Math.min(1,max/Math.max(im.width,im.height));var c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){b?res(b):rej(new Error('blob'));},'image/jpeg',0.82);};im.src=r.result;};
+    r.readAsDataURL(file);
+  });
+}
+
+/* ============ ROUTER ============ */
+function route(){
+  var h=location.hash||'#/';
+  if(h.indexOf('#/listing/')===0){
+    if(!$('#app').innerHTML.trim()||!$('#results'))renderHome();
+    openDetail(decodeURIComponent(h.slice(10)));
+    return;
+  }
+  $('#modalRoot').innerHTML='';
+  if(h.indexOf('#/sell')===0){renderDash();window.scrollTo(0,0);return;}
+  renderHome();
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-act]'); if(!a)return;
+  var act=a.getAttribute('data-act');
+  if(act==='ovclose'){if(e.target===a)closeModal();return;}
+  e.preventDefault&&(['authSwitch'].indexOf(act)>=0)&&e.preventDefault();
+  if(act==='close'){closeModal();return;}
+  if(act==='lang'){lang=a.getAttribute('data-v');localStorage.setItem('fc_lang',lang);applyLang();return;}
+  if(act==='more'){state.shown+=24;updateResults();return;}
+  if(act==='resetF'){F={L:'',W:'',H:'',clr:40,loose:false,volt:'',ah:'',type:'',brand:'',country:'',cond:'',q:''};state.shown=24;renderHome();return;}
+  if(act==='thumb'){var b=$('#bigImg');b.innerHTML='<img src="'+a.getAttribute('data-u')+'" alt="">';document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-current','false');});a.setAttribute('aria-current','true');return;}
+  if(act==='signin'){authMode='in';openAuth();return;}
+  if(act==='authSwitch'){authMode=authMode==='in'?'up':'in';openAuth();return;}
+  if(act==='demoLogin'){api.demoLogin().then(function(u){setUser(u);closeModal();if(location.hash.indexOf('#/sell')===0)renderDash();else location.hash='#/sell';});return;}
+  if(act==='signout'){api.signOut().then(function(){setUser(null);location.hash='#/';renderHome();});return;}
+  if(act==='tab'){state.tab=a.getAttribute('data-v');if(state.tab!=='new'){state.editId=null;state.editImages=[];state.formDraft=null;}renderDash();return;}
+  if(act==='pickFiles'){$('#l_files').click();return;}
+  if(act==='rmImg'){state.editImages.splice(+a.getAttribute('data-i'),1);$('#thumbsE').innerHTML=thumbsHtml();return;}
+  var id=a.getAttribute('data-id');
+  if(act==='edit'){var l=state.mine.filter(function(x){return x.id===id;})[0];if(!l)return;state.editId=id;state.editImages=(l.images||[]).slice();state.formDraft=l;state.tab='new';renderDash();return;}
+  if(act==='delL'){if(confirm(t('del_q')))api.remove(id).then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
+  if(act==='hideL'){api.save({status:'hidden'},id).then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
+  if(act==='reL'){api.save({status:'pending'},id).then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
+  if(act==='approve'){api.setStatus(id,'approved').then(function(){return refreshListings();}).then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
+  if(act==='rejectL'){api.setStatus(id,'rejected').then(function(){renderDash();}).catch(function(){toast(t('err'));});return;}
+});
+document.addEventListener('input',function(e){
+  var id=e.target.id||'';
+  var map={f_L:'L',f_W:'W',f_H:'H',f_clr:'clr',f_ah:'ah',f_q:'q'};
+  if(map[id]){F[map[id]]=e.target.value;state.shown=24;updateResults();}
+});
+document.addEventListener('change',function(e){
+  var id=e.target.id||'';
+  var map={f_volt:'volt',f_type:'type',f_brand:'brand',f_country:'country',f_cond:'cond'};
+  if(map[id]){F[map[id]]=e.target.value;state.shown=24;updateResults();return;}
+  if(id==='f_loose'){F.loose=e.target.checked;updateResults();return;}
+  if(id==='l_files'){
+    var files=Array.prototype.slice.call(e.target.files||[]);e.target.value='';
+    var room=6-state.editImages.length;files=files.slice(0,Math.max(0,room));
+    if(!files.length)return;
+    $('#upmsg').textContent=t('uploading');
+    files.reduce(function(p,f){return p.then(function(){return compress(f,1400).then(function(b){return api.upload(b);}).then(function(u){state.editImages.push(u);$('#thumbsE').innerHTML=thumbsHtml();});});},Promise.resolve())
+      .then(function(){$('#upmsg').textContent='';}).catch(function(){$('#upmsg').textContent=t('err');});
+  }
+});
+document.addEventListener('submit',function(e){
+  var f=e.target.closest('[data-form]'); if(!f)return; e.preventDefault();
+  var kind=f.getAttribute('data-form');var fd=new FormData(f);
+  if(kind==='inquiry'){
+    if(fd.get('website')){return;}
+    var row={listing_id:f.getAttribute('data-id'),seller_id:f.getAttribute('data-seller'),buyer_name:String(fd.get('name')||'').trim(),buyer_email:String(fd.get('email')||'').trim(),buyer_phone:String(fd.get('phone')||'').trim(),qty:parseInt(fd.get('qty'),10)||1,message:String(fd.get('message')||'').trim()};
+    var m=$('#qmsg');
+    if(!row.buyer_name||!row.buyer_email||!row.message){m.innerHTML='<div class="err">'+esc(t('q_err'))+'</div>';return;}
+    api.sendInquiry(row).then(function(){m.innerHTML='<div class="ok">'+esc(t('q_ok'))+'</div>';f.querySelector('button[type=submit]').disabled=true;}).catch(function(){m.innerHTML='<div class="err">'+esc(t('q_err'))+'</div>';});
+    return;
+  }
+  if(kind==='auth'){
+    var em=String(fd.get('email')||'').trim(),pw=String(fd.get('password')||''),am=$('#amsg');
+    if(pw.length<8){am.innerHTML='<div class="err">'+esc(t('pass_short'))+'</div>';return;}
+    if(authMode==='up'){
+      var meta={display_name:String(fd.get('name')||'').trim(),company:String(fd.get('company')||'').trim(),country:String(fd.get('country')||'').trim(),phone:String(fd.get('phone')||'').trim()};
+      if(!meta.display_name||!meta.country){am.innerHTML='<div class="err">'+esc(t('need_fields'))+'</div>';return;}
+      api.signUp(em,pw,meta).then(function(d){
+        if(d&&d.session){return api.session().then(function(u){setUser(u);closeModal();location.hash='#/sell';renderDash();});}
+        am.innerHTML='<div class="ok">'+esc(t('confirm'))+'</div>';
+      }).catch(function(er){am.innerHTML='<div class="err">'+esc(er&&er.message?er.message:t('err'))+'</div>';});
+    }else{
+      api.signIn(em,pw).then(function(){return api.session();}).then(function(u){setUser(u);closeModal();if(location.hash.indexOf('#/sell')===0)renderDash();else location.hash='#/sell';})
+        .catch(function(){am.innerHTML='<div class="err">'+esc(t('bad_login'))+'</div>';});
+    }
+    return;
+  }
+  if(kind==='listing'){
+    var g=function(k){return fd.get(k);};
+    var row2={title:String(g('title')||'').trim(),type:g('type'),brand:String(g('brand')||'').trim(),voltage_v:num(g('voltage_v')),capacity_ah:num(g('capacity_ah')),
+      length_mm:parseInt(g('length_mm'),10)||0,width_mm:parseInt(g('width_mm'),10)||0,height_mm:parseInt(g('height_mm'),10)||0,weight_kg:num(g('weight_kg'))||null,
+      qty:parseInt(g('qty'),10)||0,price:num(g('price'))||null,currency:g('currency'),condition:g('condition'),country:String(g('country')||'').trim(),description:String(g('description')||'').trim(),
+      images:state.editImages.slice(),status:state.user.is_admin?'approved':'pending'};
+    var lm=$('#lmsg');
+    if(!row2.title||!row2.voltage_v||!row2.capacity_ah||!row2.country||row2.qty<1){lm.innerHTML='<div class="err">'+esc(t('need_fields'))+'</div>';return;}
+    if(!row2.length_mm||!row2.width_mm||!row2.height_mm){lm.innerHTML='<div class="err">'+esc(t('need_dims'))+'</div>';return;}
+    if(!state.editId){row2.seller_id=state.user.id;row2.seller_name=state.user.company||state.user.display_name||'';row2.seller_country=state.user.country||'';}
+    api.save(row2,state.editId).then(function(){return refreshListings();}).then(function(){
+      state.editId=null;state.editImages=[];state.formDraft=null;state.tab='listings';renderDash();toast(t('saved'));
+    }).catch(function(er){lm.innerHTML='<div class="err">'+esc(er&&er.message?er.message:t('err'))+'</div>';});
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#modalRoot').innerHTML)closeModal();});
+window.addEventListener('hashchange',route);
+
+/* ============ BOOT ============ */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(function(n){n.textContent=t(n.getAttribute('data-i'));});
+  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===lang));});
+  var d=$('#demoBar');if(DEMO){d.hidden=false;d.textContent=t('demo');}
+  renderNav();route();
+}
+function refreshListings(){return api.list().then(function(rows){state.listings=rows||[];state.loaded=true;});}
+function boot(){
+  var start=function(){
+    api.session().then(function(u){state.user=u;}).catch(function(){}).then(function(){
+      applyLang();
+      refreshListings().then(function(){if($('#results'))updateResults();}).catch(function(){state.loaded=true;var r=$('#results');if(r)r.innerHTML='<div class="empty">'+esc(t('err'))+'</div>';});
+    });
+  };
+  if(DEMO){api=makeDemoApi();start();return;}
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onload=function(){sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);api=makeSbApi();start();};
+  s.onerror=function(){$('#app').innerHTML='<div class="wrap"><div class="empty">'+esc(t('err'))+'</div></div>';};
+  document.head.appendChild(s);
+}
+boot();
+})();
+</script>
+</body>
+</html>
