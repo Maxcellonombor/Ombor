@@ -349,7 +349,10 @@ function makeSbApi(){
       return sb.auth.getSession().then(function(r){
         var s=r.data&&r.data.session;if(!s)return null;
         return sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle().then(function(p){
-          var pr=p.data||{};return {id:s.user.id,email:s.user.email,display_name:pr.display_name||'',company:pr.company||'',country:pr.country||'',phone:pr.phone||'',is_admin:!!pr.is_admin};
+          var pr=p.data||{};
+          if(!p.data){var meta=s.user.user_metadata||{};pr={display_name:meta.display_name||'',company:meta.company||'',country:meta.country||'',phone:meta.phone||'',is_admin:false};
+            sb.from('profiles').insert({id:s.user.id,display_name:pr.display_name,company:pr.company,country:pr.country,phone:pr.phone}).then(function(){},function(){});}
+          return {id:s.user.id,email:s.user.email,display_name:pr.display_name||'',company:pr.company||'',country:pr.country||'',phone:pr.phone||'',is_admin:!!pr.is_admin};
         });
       });
     },
@@ -378,7 +381,7 @@ function fitOf(l){
 function filtered(){
   var q=F.q.trim().toLowerCase();
   var out=state.listings.filter(function(l){
-    if(F.volt&&Number(l.voltage_v)!==Number(F.volt))return false;
+    if(num(F.volt)>0&&Number(l.voltage_v)!==num(F.volt))return false;
     if(F.ah&&Number(l.capacity_ah)<num(F.ah))return false;
     if(F.type&&l.type!==F.type)return false;
     if(F.brand&&l.brand!==F.brand)return false;
@@ -424,7 +427,8 @@ function renderHome(){
   '<section class="cat"><div class="wrap">'+
     '<aside class="side"><h2>'+esc(t('filters'))+'</h2>'+
       '<div class="field"><label class="f" for="f_q">'+esc(t('search'))+'</label><input class="in" id="f_q" type="search" placeholder="'+esc(t('searchph'))+'" value="'+esc(F.q)+'"></div>'+
-      '<div class="field"><label class="f" for="f_volt">'+esc(t('volt'))+'</label><select class="in" id="f_volt"><option value="">'+esc(t('any'))+'</option>'+opts(uniq('voltage_v').sort(function(a,b){return a-b;}),F.volt,function(v){return v+' V';})+'</select></div>'+
+      '<div class="field"><label class="f" for="f_volt">'+esc(t('volt'))+'</label><div class="unit"><input class="in" id="f_volt" type="number" min="0" step="any" inputmode="decimal" list="voltList" placeholder="'+esc(t('any'))+'" value="'+esc(F.volt)+'"><span>V</span></div>'+
+        '<datalist id="voltList">'+uniq('voltage_v').sort(function(a,b){return a-b;}).map(function(v){return '<option value="'+esc(v)+'">';}).join('')+'</datalist></div>'+
       '<div class="field"><label class="f" for="f_type">'+esc(t('type'))+'</label><select class="in" id="f_type"><option value="">'+esc(t('all'))+'</option>'+opts(TYPES,F.type,typeName)+'</select></div>'+
       '<div class="field"><label class="f" for="f_brand">'+esc(t('brand'))+'</label><select class="in" id="f_brand"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('brand'),F.brand)+'</select></div>'+
       '<div class="field"><label class="f" for="f_country">'+esc(t('country'))+'</label><select class="in" id="f_country"><option value="">'+esc(t('all'))+'</option>'+opts(uniq('country'),F.country)+'</select></div>'+
@@ -657,12 +661,12 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('input',function(e){
   var id=e.target.id||'';
-  var map={f_L:'L',f_W:'W',f_H:'H',f_clr:'clr',f_ah:'ah',f_q:'q'};
+  var map={f_L:'L',f_W:'W',f_H:'H',f_clr:'clr',f_ah:'ah',f_q:'q',f_volt:'volt'};
   if(map[id]){F[map[id]]=e.target.value;state.shown=24;updateResults();}
 });
 document.addEventListener('change',function(e){
   var id=e.target.id||'';
-  var map={f_volt:'volt',f_type:'type',f_brand:'brand',f_country:'country',f_cond:'cond'};
+  var map={f_type:'type',f_brand:'brand',f_country:'country',f_cond:'cond'};
   if(map[id]){F[map[id]]=e.target.value;state.shown=24;updateResults();return;}
   if(id==='f_loose'){F.loose=e.target.checked;updateResults();return;}
   if(id==='l_files'){
