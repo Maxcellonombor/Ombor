@@ -206,6 +206,10 @@ h1,h2,h3{font-weight:800;letter-spacing:0}
 .promo.c svg{color:var(--blue2)}
 .pic{background:linear-gradient(160deg,#E3F4EA,#C9E9D6)}
 @media (max-width:560px){.top .wrap{gap:8px}.logo{font-size:15px}.logo svg{width:28px;height:28px}.lang button{padding:6px 7px}#navAuth .btn{white-space:nowrap;font-size:12.5px;padding:7px 9px}.topbar .wrap>span:first-child{display:none}}
+.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.qi{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+@media (max-width:640px){.qi{grid-template-columns:repeat(2,1fr)}.qi>*{grid-column:span 1!important}}
+#printRoot{display:none}.qd{color:#000;font:12px/1.45 Arial,sans-serif}.qd h1{font-size:20px;text-align:center;margin:16px 0}.qh{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #000;padding-bottom:8px}.qd table{width:100%;border-collapse:collapse}.qd th,.qd td{border:1px solid #666;padding:5px 6px;text-align:left;vertical-align:top}.qd th{background:#eee}.qd .n{text-align:right}.qs{text-align:right;margin:10px 0}.qs .qt{font-size:15px;font-weight:700}.qf{display:flex;justify-content:space-between;margin-top:40px}
+@media print{@page{size:A4;margin:14mm}body>*:not(#printRoot){display:none!important}#printRoot{display:block!important}}
 </style>
 </head>
 <body>
@@ -280,7 +284,8 @@ en:{
  wh_in:'Receive', wh_out:'Issue', wh_party:'Supplier / customer', wh_note:'Note', wh_date:'Date', wh_nomoves:'No movements yet.', wh_badqty:'Enter a quantity above zero.', wh_short:'Not enough stock for this issue.',
  wh_email:'Staff email (must already have an account)', wh_addm:'Add', wh_nouser:'No account with this email. Ask them to register first.', wh_lastdir:'A company must keep at least one director.', wh_you:'you',
  wh_perm:'Director: everything, including staff. Warehouse: products, receipts and issues. Sales: view stock.',
- cb_note:'{n} × {v} V in series', cb_short:'only {q} in stock, {n} needed'
+ cb_note:'{n} × {v} V in series', cb_short:'only {q} in stock, {n} needed',
+ qt_tab:'Quotes', qt_new:'New quote', qt_edit:'Edit', qt_none:'No quotes yet.', qt_client:'Client', qt_org:'Client company', qt_lang:'Document language', qt_valid:'Valid (days)', qt_pay:'Payment terms', qt_mgr:'Manager', qt_mgrph:'Manager phone', qt_items:'Items', qt_add:'Add item', qt_manual:'Manual item', qt_spec:'Specification', qt_qty:'Qty', qt_price:'Price', qt_deliv:'Delivery', qt_warr:'Warranty', qt_disc:'Discount', qt_pct:'Percent (%)', qt_sum:'Amount', qt_notes:'Notes', qt_sub:'Subtotal', qt_total:'Total', qt_save:'Save', qt_print:'Print / PDF', qt_accept:'Accepted', qt_cancel:'Cancel', qt_status:'Status', qt_st_draft:'Draft', qt_st_accepted:'Accepted', qt_st_cancelled:'Cancelled', qt_need:'Enter the client and at least one item with quantity.', qt_locked:'This quote is already accepted or cancelled.', qt_acc_q:'Mark as accepted? Stock will be issued automatically for items from the warehouse.', qt_acc_ok:'Accepted. Stock issued.'
 },
 ru:{
  tagline:'Тяговые батареи, которые подходят', footer:'ForkliftCell связывает владельцев погрузчиков с продавцами батарей. Каждое объявление проходит проверку перед публикацией.',
@@ -317,7 +322,8 @@ ru:{
  wh_in:'Приход', wh_out:'Расход', wh_party:'Поставщик / клиент', wh_note:'Примечание', wh_date:'Дата', wh_nomoves:'Движений пока нет.', wh_badqty:'Укажите количество больше нуля.', wh_short:'Недостаточно товара на складе.',
  wh_email:'Email сотрудника (аккаунт должен существовать)', wh_addm:'Добавить', wh_nouser:'Аккаунта с таким email нет. Пусть сначала зарегистрируется.', wh_lastdir:'В компании должен остаться хотя бы один директор.', wh_you:'вы',
  wh_perm:'Директор: всё, включая сотрудников. Склад: товары, приход и расход. Продажи: просмотр остатков.',
- cb_note:'{n} × {v} В последовательно', cb_short:'в наличии только {q}, нужно {n}'
+ cb_note:'{n} × {v} В последовательно', cb_short:'в наличии только {q}, нужно {n}',
+ qt_tab:'Предложения', qt_new:'Новое предложение', qt_edit:'Изменить', qt_none:'Предложений пока нет.', qt_client:'Клиент', qt_org:'Компания клиента', qt_lang:'Язык документа', qt_valid:'Действует (дней)', qt_pay:'Условия оплаты', qt_mgr:'Менеджер', qt_mgrph:'Телефон менеджера', qt_items:'Позиции', qt_add:'Добавить позицию', qt_manual:'Вручную', qt_spec:'Характеристики', qt_qty:'Кол-во', qt_price:'Цена', qt_deliv:'Срок поставки', qt_warr:'Гарантия', qt_disc:'Скидка', qt_pct:'Процент (%)', qt_sum:'Сумма', qt_notes:'Примечание', qt_sub:'Итого', qt_total:'К оплате', qt_save:'Сохранить', qt_print:'Печать / PDF', qt_accept:'Принято', qt_cancel:'Отмена', qt_status:'Статус', qt_st_draft:'Черновик', qt_st_accepted:'Принято', qt_st_cancelled:'Отменено', qt_need:'Укажите клиента и хотя бы одну позицию с количеством.', qt_locked:'Предложение уже принято или отменено.', qt_acc_q:'Отметить как принятое? Товары со склада будут списаны автоматически.', qt_acc_ok:'Принято. Товар списан со склада.'
 },
 uz:{
  tagline:'Mos keladigan tyagoviy akkumulyatorlar', footer:'ForkliftCell forklift egalarini akkumulyator sotuvchilari bilan bog\u2018laydi. Har bir e\u2019lon e\u2019lon qilinishdan oldin tekshiriladi.',
@@ -354,7 +360,8 @@ uz:{
  wh_in:'Kirim', wh_out:'Chiqim', wh_party:'Yetkazuvchi / mijoz', wh_note:'Izoh', wh_date:'Sana', wh_nomoves:'Harakatlar hali yo\u2018q.', wh_badqty:'Miqdorni noldan katta kiriting.', wh_short:'Omborda tovar yetarli emas.',
  wh_email:'Xodim emaili (hisobi bo\u2018lishi kerak)', wh_addm:'Qo\u2018shish', wh_nouser:'Bu email bilan hisob yo\u2018q. Avval ro\u2018yxatdan o\u2018tsin.', wh_lastdir:'Kompaniyada kamida bitta direktor qolishi kerak.', wh_you:'siz',
  wh_perm:'Direktor: hammasi, xodimlar ham. Sklad: tovar, kirim va chiqim. Sotuv bo\u2018limi: qoldiqni ko\u2018rish.',
- cb_note:'{n} ta × {v} V ketma-ket', cb_short:'omborda faqat {q} ta, {n} ta kerak'
+ cb_note:'{n} ta × {v} V ketma-ket', cb_short:'omborda faqat {q} ta, {n} ta kerak',
+ qt_tab:'Takliflar', qt_new:'Yangi taklif', qt_edit:'Tahrirlash', qt_none:'Takliflar hali yo\u2018q.', qt_client:'Mijoz', qt_org:'Mijoz kompaniyasi', qt_lang:'Hujjat tili', qt_valid:'Amal qiladi (kun)', qt_pay:'To\u2018lov shartlari', qt_mgr:'Menejer', qt_mgrph:'Menejer telefoni', qt_items:'Pozitsiyalar', qt_add:'Pozitsiya qo\u2018shish', qt_manual:'Qo\u2018lda kiritish', qt_spec:'Xususiyatlari', qt_qty:'Soni', qt_price:'Narx', qt_deliv:'Yetkazib berish', qt_warr:'Kafolat', qt_disc:'Chegirma', qt_pct:'Foiz (%)', qt_sum:'Summa', qt_notes:'Izoh', qt_sub:'Jami', qt_total:'To\u2018lanadi', qt_save:'Saqlash', qt_print:'Chop etish / PDF', qt_accept:'Qabul qilindi', qt_cancel:'Bekor', qt_status:'Holat', qt_st_draft:'Qoralama', qt_st_accepted:'Qabul qilingan', qt_st_cancelled:'Bekor qilingan', qt_need:'Mijozni va kamida bitta pozitsiyani (sonini) kiriting.', qt_locked:'Bu taklif allaqachon qabul qilingan yoki bekor qilingan.', qt_acc_q:'Qabul qilindi deb belgilaysizmi? Ombordagi tovarlar avtomatik chiqim qilinadi.', qt_acc_ok:'Qabul qilindi. Tovar ombordan chiqim qilindi.'
 }};
 var lang=localStorage.getItem('fc_lang')||((navigator.language||'en').slice(0,2));
 if(!I18N[lang])lang='en';
@@ -383,7 +390,7 @@ function demoData(){
 }
 
 function makeDemoApi(){
-  var store={listings:demoData(),inqs:[],pos:[],cos:[],mem:[],prods:[],moves:[],user:null};
+  var store={listings:demoData(),inqs:[],pos:[],cos:[],mem:[],prods:[],moves:[],quotes:[],user:null};
   try{var u=localStorage.getItem('fc_demo_user');if(u)store.user=JSON.parse(u);}catch(e){}
   var uid=function(){return 'demo-'+Math.random().toString(36).slice(2,9);};
   function onHand(pid){return store.moves.filter(function(m){return m.product_id===pid;}).reduce(function(a,m){return a+(m.kind==='in'?m.qty:-m.qty);},0);}
@@ -398,6 +405,11 @@ function makeDemoApi(){
     remove:function(id){store.listings=store.listings.filter(function(l){return l.id!==id;});return Promise.resolve();},
     inquiries:function(){return Promise.resolve(store.inqs.slice());},
     sendInquiry:function(row){row.created_at=new Date().toISOString();var l=store.listings.filter(function(x){return x.id===row.listing_id;})[0];row.listing_title=l?l.title:'';store.inqs.unshift(row);return Promise.resolve();},
+    quotes:function(cid){return Promise.resolve(store.quotes.filter(function(q){return q.company_id===cid;}).slice().reverse());},
+    saveQuote:function(cid,qid,client,total,cur,data){if(qid){var q=store.quotes.filter(function(x){return x.id===qid;})[0];if(!q||q.status==='accepted')return Promise.reject(new Error('LOCKED'));q.client=client;q.total=total;q.currency=cur;q.data=data;return Promise.resolve(qid);}var n=store.quotes.filter(function(x){return x.company_id===cid;}).length+1,id=uid();store.quotes.push({id:id,company_id:cid,number:'KP-'+new Date().getFullYear()+'-'+('000'+n).slice(-4),client:client,total:total,currency:cur,status:'draft',data:data,created_at:new Date().toISOString()});return Promise.resolve(id);},
+    acceptQuote:function(qid){var q=store.quotes.filter(function(x){return x.id===qid;})[0];if(!q||q.status==='accepted'||q.status==='cancelled')return Promise.reject(new Error('LOCKED'));var its=(q.data.items||[]).filter(function(i){return i.pid&&i.qty>0;});for(var k=0;k<its.length;k++){if(onHand(its[k].pid)<its[k].qty)return Promise.reject(new Error('INSUFFICIENT'));}its.forEach(function(i){store.moves.push({id:uid(),company_id:q.company_id,product_id:i.pid,kind:'out',qty:i.qty,price:i.price,party:q.client,note:q.number,created_at:new Date().toISOString()});});q.status='accepted';return Promise.resolve();},
+    cancelQuote:function(qid){var q=store.quotes.filter(function(x){return x.id===qid;})[0];if(q&&q.status!=='accepted')q.status='cancelled';return Promise.resolve();},
+    delQuote:function(qid){store.quotes=store.quotes.filter(function(x){return x.id!==qid;});return Promise.resolve();},
     myCompanies:function(){var u=store.user&&store.user.id;return Promise.resolve(store.mem.filter(function(m){return m.user_id===u;}).map(function(m){var c=store.cos.filter(function(x){return x.id===m.company_id;})[0];return {id:c.id,name:c.name,phone:c.phone,address:c.address,role:m.role};}));},
     createCompany:function(n,p,a){var id=uid();store.cos.push({id:id,name:n,phone:p,address:a});store.mem.push({company_id:id,user_id:store.user.id,role:'director',name:store.user.display_name,email:store.user.email});return Promise.resolve(id);},
     members:function(cid){return Promise.resolve(store.mem.filter(function(m){return m.company_id===cid;}));},
@@ -433,6 +445,11 @@ function makeSbApi(){
     remove:function(id){return sb.from('listings').delete().eq('id',id).then(chk);},
     inquiries:function(){return sb.from('inquiries').select('*, listings(title)').eq('seller_id',state.user.id).order('created_at',{ascending:false}).then(function(r){var d=chk(r)||[];return d.map(function(x){x.listing_title=x.listings?x.listings.title:'';return x;});});},
     sendInquiry:function(row){return sb.from('inquiries').insert(row).then(chk);},
+    quotes:function(cid){return sb.from('quotes').select('*').eq('company_id',cid).order('created_at',{ascending:false}).limit(200).then(chk);},
+    saveQuote:function(cid,qid,client,total,cur,data){return sb.rpc('save_quote',{p_cid:cid,p_qid:qid||null,p_client:client,p_total:total,p_cur:cur,p_data:data}).then(chk);},
+    acceptQuote:function(qid){return sb.rpc('accept_quote',{p_qid:qid}).then(chk);},
+    cancelQuote:function(qid){return sb.rpc('set_quote_status',{p_qid:qid,p_status:'cancelled'}).then(chk);},
+    delQuote:function(qid){return sb.from('quotes').delete().eq('id',qid).then(chk);},
     myCompanies:function(){return sb.from('company_members').select('role,companies(id,name,phone,address)').eq('user_id',state.user.id).then(chk).then(function(rows){return rows.filter(function(r){return r.companies;}).map(function(r){return {id:r.companies.id,name:r.companies.name,phone:r.companies.phone,address:r.companies.address,role:r.role};});});},
     createCompany:function(n,p,a){return sb.rpc('create_company',{p_name:n,p_phone:p,p_address:a}).then(chk);},
     members:function(cid){return sb.rpc('company_members_list',{p_cid:cid}).then(chk);},
@@ -906,13 +923,14 @@ function coCreateHtml(){
 function coRender(){
   var P=$('#dpanel'),c=coCurObj(),sub=CO.sub;
   if(sub==='team'&&c.role!=='director')sub=CO.sub='stock';
-  var subs=[['stock',t('wh_t_stock')],['moves',t('wh_t_moves')]];if(c.role==='director')subs.push(['team',t('wh_t_team')]);
+  var subs=[['stock',t('wh_t_stock')],['moves',t('wh_t_moves')],['quotes',t('qt_tab')]];if(c.role==='director')subs.push(['team',t('wh_t_team')]);
   P.innerHTML='<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'+
    (CO.list.length>1?'<select class="in" id="co_sel" style="width:auto">'+CO.list.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===CO.cur?' selected':'')+'>'+esc(x.name)+'</option>';}).join('')+'</select>':'<h2 style="font-size:26px;margin:0">'+esc(c.name)+'</h2>')+
    '<span class="badge approved">'+esc(t('wh_role_'+c.role))+'</span><button class="btn sm dark" data-act="coNew">+ '+esc(t('wh_make'))+'</button></div>'+
    '<div class="tabs" role="tablist">'+subs.map(function(x){return '<button role="tab" aria-selected="'+(sub===x[0])+'" data-act="coSub" data-v="'+x[0]+'">'+esc(x[1])+'</button>';}).join('')+'</div><div id="cobody">'+esc(t('loading'))+'</div>';
   var B=$('#cobody');
   if(sub==='stock')api.stock(CO.cur).then(function(r){CO.rows=r;B.innerHTML=coStockHtml(r);}).catch(dashErr);
+  else if(sub==='quotes')api.quotes(CO.cur).then(function(r){CO.quotes=r;B.innerHTML=coQuotesHtml(r);}).catch(dashErr);
   else if(sub==='moves')api.moves(CO.cur).then(function(r){B.innerHTML=coMovesHtml(r);}).catch(dashErr);
   else api.members(CO.cur).then(function(r){B.innerHTML=coTeamHtml(r);}).catch(dashErr);
 }
@@ -985,7 +1003,7 @@ document.addEventListener('submit',function(e){
 
 
 /* ============ SITE CONFIG (o'zgartiring) ============ */
-var SITE={name:'ForkliftCell',owner:'Maxcellon',phones:['+998 55 055 55 52','+998 77 123 55 52'],telegram:'maxcellon',email:'info@maxcellon.uz',address:'Toshkent, O\u2018zbekiston',hours:'Du\u2013Sha 09:00\u201318:00'};
+var SITE={name:'ForkliftCell',owner:'Maxcellon',phones:['+998 90 000 00 00','+998 71 000 00 00'],telegram:'maxcellon',email:'info@example.uz',address:'Toshkent, O\u2018zbekiston',hours:'Du\u2013Sha 09:00\u201318:00'};
 var ST={
 uz:{n_size:'Razmer bo\u2018yicha qidiruv',n_list:'E\u2019lonlar',n_ombor:'Ombor',n_about:'Biz haqimizda',n_contact:'Kontakt',call:'Qo\u2018ng\u2018iroq',
  ad1t:'Li-ion akkumulyatorlar',ad1d:'Texnik xizmat talab qilmaydi, tez zaryadlanadi.',ad1c:'E\u2019lonlarni ko\u2018rish',
@@ -1058,6 +1076,123 @@ document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-act="navGo"]');if(a){e.preventDefault();goTo(a.getAttribute('data-go'));return;}
   var l=e.target.closest&&e.target.closest('a.promo[href="#listings"]');if(l){e.preventDefault();goTo('listings');}
 });
+
+
+/* ============ QUOTES (tijoriy taklif) ============ */
+var QL={
+ru:{title:'КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ',no:'№',date:'Дата',until:'Действительно до',to:'Кому',nm:'Наименование',spec:'Характеристики',qty:'Кол-во',price:'Цена',sum:'Сумма',deliv:'Срок поставки',warr:'Гарантия',sub:'Итого',disc:'Скидка',total:'К оплате',pay:'Условия оплаты',mgr:'Менеджер',sign:'Директор / М.П.',v:'В',ah:'Ач',pay0:'100% предоплата',d1:'3 дня (в наличии)',d2:'60-90 дней (под заказ)',w:'1 год',loc:'ru-RU'},
+uz:{title:'TIJORIY TAKLIF',no:'№',date:'Sana',until:'Amal qilish muddati',to:'Kimga',nm:'Nomi',spec:'Xususiyatlari',qty:'Soni',price:'Narx',sum:'Summa',deliv:'Yetkazib berish',warr:'Kafolat',sub:'Jami',disc:'Chegirma',total:'To\u2018lanadi',pay:'To\u2018lov shartlari',mgr:'Menejer',sign:'Direktor / M.O.',v:'V',ah:'Ah',pay0:'100% oldindan to\u2018lov',d1:'3 kun (omborda bor)',d2:'60-90 kun (buyurtma asosida)',w:'1 yil',loc:'uz-UZ'},
+en:{title:'COMMERCIAL PROPOSAL',no:'No.',date:'Date',until:'Valid until',to:'To',nm:'Item',spec:'Specification',qty:'Qty',price:'Price',sum:'Amount',deliv:'Delivery',warr:'Warranty',sub:'Subtotal',disc:'Discount',total:'Total due',pay:'Payment terms',mgr:'Manager',sign:'Director / Stamp',v:'V',ah:'Ah',pay0:'100% prepayment',d1:'3 days (in stock)',d2:'60-90 days (to order)',w:'1 year',loc:'en-GB'}};
+var QF=null;
+function canQuote(){var r=coRole();return r==='director'||r==='sotuv';}
+function qtCalc(items,dt,dv){var sub=0;items.forEach(function(it){sub+=(Number(it.qty)||0)*(Number(it.price)||0);});var d=dt==='pct'?sub*(Number(dv)||0)/100:(Number(dv)||0);d=Math.min(d,sub);return {sub:sub,disc:d,total:sub-d};}
+function qtSpec(p,lg){var L=QL[lg];return (p.volt?p.volt+' '+L.v:'')+(p.ah?(p.volt?', ':'')+p.ah+' '+L.ah:'');}
+function qtDefD(it){
+  if(it._dd===false||!it.pid)return;
+  var r=CO.rows.filter(function(x){return x.id===it.pid;})[0],L=QL[QF.lang];
+  it.deliv=(r&&Number(r.qty)>=(Number(it.qty)||0))?L.d1:L.d2;if(!it.warr)it.warr=L.w;
+}
+function qtNewItem(){return {pid:'',name:'',spec:'',qty:1,price:'',deliv:'',warr:''};}
+function coQuotesHtml(rows){
+  var can=canQuote(),stc={draft:'',accepted:'approved',cancelled:'rejected'};
+  var top=can?'<div style="margin:12px 0"><button class="btn" data-act="qtNew">+ '+esc(t('qt_new'))+'</button></div>':'';
+  if(!rows.length)return top+'<div class="empty" style="border:0">'+esc(t('qt_none'))+'</div>';
+  return top+'<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>№</th><th>'+esc(t('qt_client'))+'</th><th class="n">'+esc(t('qt_total'))+'</th><th>'+esc(t('qt_status'))+'</th><th></th></tr></thead><tbody>'+rows.map(function(q){
+    var live=q.status!=='accepted'&&q.status!=='cancelled';
+    return '<tr><td><b>'+esc(q.number)+'</b><div class="meta">'+esc(new Date(q.created_at).toLocaleDateString())+'</div></td><td>'+esc(q.client)+'</td><td class="n">'+fnum(q.total)+' '+esc(q.currency)+'</td><td><span class="badge '+(stc[q.status]||'')+'">'+esc(t('qt_st_'+q.status))+'</span></td><td class="n">'+
+     '<button class="btn sm" data-act="qtPrint" data-id="'+esc(q.id)+'">'+esc(t('qt_print'))+'</button> '+
+     (can&&live?'<button class="btn sm dark" data-act="qtEdit" data-id="'+esc(q.id)+'">'+esc(t('qt_edit'))+'</button> <button class="btn sm dark" data-act="qtAccept" data-id="'+esc(q.id)+'">'+esc(t('qt_accept'))+'</button> <button class="btn sm ghost" data-act="qtCancel" data-id="'+esc(q.id)+'">'+esc(t('qt_cancel'))+'</button>':'')+
+     (coRole()==='director'?' <button class="btn sm danger" data-act="qtDel" data-id="'+esc(q.id)+'">'+esc(t('del'))+'</button>':'')+'</td></tr>';
+  }).join('')+'</tbody></table></div>';
+}
+function qtOpen(q){
+  api.stock(CO.cur).then(function(rows){
+    CO.rows=rows;var c=coCurObj(),d=(q&&q.data)||{},lg=d.lang||'ru',u=state.user||{};
+    QF={id:q?q.id:null,client:q?q.client:'',phone:d.phone||'',org:d.org||'',lang:lg,cur:q?q.currency:'USD',valid:d.valid||7,payment:d.payment!=null?d.payment:QL[lg].pay0,_pd:QL[lg].pay0,notes:d.notes||'',mgr:d.mgr||u.display_name||'',mgrPhone:d.mgrPhone||(c&&c.phone)||'',discT:d.discT||'pct',discV:d.discV||0,items:(d.items||[]).map(function(x){return Object.assign({},x);})};
+    if(!QF.items.length)QF.items.push(qtNewItem());
+    qtRender();
+  }).catch(function(e){toast(coErr(e));});
+}
+function qtItemsHtml(){
+  return QF.items.map(function(it,i){
+    var opts='<option value="">'+esc(t('qt_manual'))+'</option>'+CO.rows.map(function(r){return '<option value="'+esc(r.id)+'"'+(r.id===it.pid?' selected':'')+'>'+esc(r.name+' ('+fnum(r.qty)+')')+'</option>';}).join('');
+    var f=function(k,ph,span,type){return '<input class="in" style="grid-column:span '+span+'" data-qf="'+k+'" data-i="'+i+'" placeholder="'+esc(ph)+'" title="'+esc(ph)+'" aria-label="'+esc(ph)+'" '+(type?'type="'+type+'" min="0" step="any" inputmode="decimal" ':'')+'value="'+esc(it[k])+'">';};
+    return '<div class="qi"><select class="in" style="grid-column:span 2" data-qf="pid" data-i="'+i+'">'+opts+'</select>'+f('name',t('wh_name'),3)+'<button type="button" class="btn sm danger" data-act="qtRow" data-i="'+i+'" aria-label="'+esc(t('del'))+'">×</button>'+
+      f('spec',t('qt_spec'),2)+f('qty',t('qt_qty'),1,'number')+f('price',t('qt_price'),1,'number')+f('deliv',t('qt_deliv'),1)+f('warr',t('qt_warr'),1)+'</div>';
+  }).join('');
+}
+function qtTotals(){
+  var c=qtCalc(QF.items,QF.discT,QF.discV),el=$('#qtTot');
+  if(el)el.innerHTML=esc(t('qt_sub'))+': <b>'+fnum(c.sub)+'</b>'+(c.disc?' · '+esc(t('qt_disc'))+': <b>−'+fnum(c.disc)+'</b>':'')+' · '+esc(t('qt_total'))+': <b style="font-size:20px">'+fnum(c.total)+' '+esc(QF.cur)+'</b>';
+}
+function qtRender(){
+  var g=function(k,label,type,extra){return '<div><label class="f">'+esc(label)+'</label><input class="in" data-qg="'+k+'" '+(type?'type="'+type+'" ':'')+(extra||'')+'value="'+esc(QF[k])+'"></div>';};
+  var sel=function(k,label,opts){return '<div><label class="f">'+esc(label)+'</label><select class="in" data-qg="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(QF[k]===o[0]?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select></div>';};
+  $('#modalRoot').innerHTML='<div class="ov" data-act="ovclose"><div class="md" role="dialog" aria-modal="true" style="max-width:920px"><button class="x" data-act="close" aria-label="'+esc(t('close'))+'">×</button><div class="pad">'+
+   '<h2 style="font-size:26px;padding-right:40px">'+esc(t(QF.id?'qt_edit':'qt_new'))+'</h2><div class="qg">'+
+   g('client',t('qt_client'),'','maxlength="160" ')+g('phone',t('q_phone'))+g('org',t('qt_org'))+
+   sel('lang',t('qt_lang'),[['ru','Русский'],['uz','O\u2018zbekcha'],['en','English']])+sel('cur',t('wh_cur'),[['USD','USD'],['UZS','UZS'],['EUR','EUR']])+g('valid',t('qt_valid'),'number','min="1" ')+
+   g('mgr',t('qt_mgr'))+g('mgrPhone',t('qt_mgrph'))+'<div style="grid-column:1/-1">'+g('payment',t('qt_pay'))+'</div></div>'+
+   '<h3 style="margin:16px 0 8px">'+esc(t('qt_items'))+'</h3><div id="qtItems">'+qtItemsHtml()+'</div><button type="button" class="btn sm dark" data-act="qtRow" data-i="add">+ '+esc(t('qt_add'))+'</button>'+
+   '<div class="qg" style="margin-top:14px">'+sel('discT',t('qt_disc'),[['pct',t('qt_pct')],['sum',t('qt_sum')]])+g('discV',t('qt_disc')+' ('+(QF.discT==='pct'?'%':QF.cur)+')','number','min="0" step="any" ')+'</div>'+
+   '<label class="f" style="margin-top:10px">'+esc(t('qt_notes'))+'</label><textarea class="in" data-qg="notes" rows="2" maxlength="600">'+esc(QF.notes)+'</textarea>'+
+   '<p id="qtTot" style="margin:14px 0 8px"></p><button class="btn" data-act="qtSave">'+esc(t('qt_save'))+'</button><div id="qtmsg" role="status"></div></div></div></div>';
+  qtTotals();
+}
+function qtHtmlDoc(q){
+  var d=q.data||{},L=QL[d.lang||'ru'],c=coCurObj()||{},items=d.items||[],k=qtCalc(items,d.discT,d.discV),fmt=function(v){return Number(v).toLocaleString(L.loc,{maximumFractionDigits:2});};
+  var dt=new Date(q.created_at),until=new Date(dt.getTime()+(Number(d.valid)||7)*86400000);
+  var rows=items.map(function(it,i){return '<tr><td>'+(i+1)+'</td><td><b>'+esc(it.name)+'</b></td><td>'+esc(it.spec||'')+'</td><td class="n">'+fmt(it.qty)+'</td><td class="n">'+fmt(it.price)+'</td><td class="n">'+fmt((Number(it.qty)||0)*(Number(it.price)||0))+'</td><td>'+esc(it.deliv||'')+'</td><td>'+esc(it.warr||'')+'</td></tr>';}).join('');
+  return '<div class="qd"><div class="qh"><div><b style="font-size:18px">'+esc(c.name||'')+'</b><div>'+esc(c.address||'')+'</div><div>'+esc(c.phone||'')+'</div></div><div style="text-align:right"><div>'+esc(L.no)+' <b>'+esc(q.number)+'</b></div><div>'+esc(L.date)+': '+esc(dt.toLocaleDateString(L.loc))+'</div><div>'+esc(L.until)+': '+esc(until.toLocaleDateString(L.loc))+'</div></div></div>'+
+   '<h1>'+esc(L.title)+'</h1><p><b>'+esc(L.to)+':</b> '+esc(q.client)+(d.org?', '+esc(d.org):'')+(d.phone?' · '+esc(d.phone):'')+'</p>'+
+   '<table><thead><tr><th>'+esc(L.no)+'</th><th>'+esc(L.nm)+'</th><th>'+esc(L.spec)+'</th><th>'+esc(L.qty)+'</th><th>'+esc(L.price)+', '+esc(q.currency)+'</th><th>'+esc(L.sum)+', '+esc(q.currency)+'</th><th>'+esc(L.deliv)+'</th><th>'+esc(L.warr)+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="qs"><div>'+esc(L.sub)+': '+fmt(k.sub)+' '+esc(q.currency)+'</div>'+(k.disc?'<div>'+esc(L.disc)+': −'+fmt(k.disc)+' '+esc(q.currency)+'</div>':'')+'<div class="qt">'+esc(L.total)+': '+fmt(k.total)+' '+esc(q.currency)+'</div></div>'+
+   (d.payment?'<p><b>'+esc(L.pay)+':</b> '+esc(d.payment)+'</p>':'')+(d.notes?'<p>'+esc(d.notes)+'</p>':'')+
+   '<div class="qf"><div><b>'+esc(L.mgr)+':</b> '+esc(d.mgr||'')+' '+esc(d.mgrPhone||'')+'</div><div class="sg">'+esc(L.sign)+' ____________</div></div></div>';
+}
+function qtPrint(q){
+  var r=$('#printRoot');if(!r){r=document.createElement('div');r.id='printRoot';document.body.appendChild(r);}
+  r.innerHTML=qtHtmlDoc(q);window.print();
+}
+function qtFind(id){return (CO.quotes||[]).filter(function(x){return x.id===id;})[0];}
+var _ce=coErr;coErr=function(e){var m=String((e&&e.message)||e||'');return m.indexOf('LOCKED')>=0?t('qt_locked'):_ce(e);};
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act'),id=a.getAttribute('data-id');
+  if(act==='qtNew')qtOpen(null);
+  else if(act==='qtEdit')qtOpen(qtFind(id));
+  else if(act==='qtPrint'){var q=qtFind(id);if(q)qtPrint(q);}
+  else if(act==='qtAccept'){if(confirm(t('qt_acc_q')))api.acceptQuote(id).then(function(){toast(t('qt_acc_ok'));coRender();}).catch(function(er){toast(coErr(er));});}
+  else if(act==='qtCancel'){if(confirm(t('del_q')))api.cancelQuote(id).then(coRender).catch(function(er){toast(coErr(er));});}
+  else if(act==='qtDel'){if(confirm(t('del_q')))api.delQuote(id).then(coRender).catch(function(er){toast(coErr(er));});}
+  else if(act==='qtRow'&&QF){var i=a.getAttribute('data-i');if(i==='add')QF.items.push(qtNewItem());else QF.items.splice(+i,1);if(!QF.items.length)QF.items.push(qtNewItem());$('#qtItems').innerHTML=qtItemsHtml();qtTotals();}
+  else if(act==='qtSave'&&QF){
+    var items=QF.items.filter(function(it){return String(it.name||'').trim()&&Number(it.qty)>0;}).map(function(it){return {pid:it.pid||'',name:String(it.name).trim(),spec:it.spec||'',qty:Number(it.qty),price:Number(it.price)||0,deliv:it.deliv||'',warr:it.warr||''};});
+    if(!String(QF.client).trim()||!items.length){coShow('qtmsg',t('qt_need'),'err');return;}
+    var k=qtCalc(items,QF.discT,QF.discV),data={phone:QF.phone,org:QF.org,lang:QF.lang,valid:Number(QF.valid)||7,payment:QF.payment,notes:QF.notes,mgr:QF.mgr,mgrPhone:QF.mgrPhone,discT:QF.discT,discV:Number(QF.discV)||0,items:items};
+    api.saveQuote(CO.cur,QF.id,String(QF.client).trim(),k.total,QF.cur,data).then(function(){closeModal();QF=null;coRender();}).catch(function(er){coShow('qtmsg',coErr(er),'err');});
+  }
+});
+function qtOnField(e){
+  var x=e.target;if(!QF||!x||!x.getAttribute)return;
+  var g=x.getAttribute('data-qg'),f=x.getAttribute('data-qf');
+  if(g){
+    QF[g]=x.value;
+    if(g==='lang'){if(QF.payment===QF._pd)QF.payment=QL[x.value].pay0;QF._pd=QL[x.value].pay0;QF.items.forEach(function(it){if(it._dd!==false&&it.pid){it.warr='';qtDefD(it);}});qtRender();}
+    else if(g==='discT')qtRender();
+    else qtTotals();
+  }else if(f){
+    var it=QF.items[+x.getAttribute('data-i')];if(!it)return;
+    if(f==='pid'){
+      it.pid=x.value;var r=CO.rows.filter(function(z){return z.id===x.value;})[0];
+      if(r){it.name=r.name+(r.brand?' '+r.brand:'');it.spec=qtSpec(r,QF.lang);if(r.price!=null&&r.price!=='')it.price=r.price;it._dd=true;it.warr='';qtDefD(it);}
+      $('#qtItems').innerHTML=qtItemsHtml();
+    }else{
+      it[f]=x.value;if(f==='deliv')it._dd=false;if(f==='qty'){qtDefD(it);var dEl=x.parentNode.querySelector('[data-qf=deliv][data-i="'+x.getAttribute('data-i')+'"]');if(dEl)dEl.value=it.deliv;}
+    }
+    qtTotals();
+  }
+}
+document.addEventListener('input',qtOnField);document.addEventListener('change',qtOnField);
 
 /* ============ UTIL ============ */
 function toast(msg){var r=$('#toastRoot');r.innerHTML='<div class="toast" role="status">'+esc(msg)+'</div>';setTimeout(function(){r.innerHTML='';},3200);}
