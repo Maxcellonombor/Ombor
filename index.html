@@ -212,6 +212,9 @@ h1,h2,h3{font-weight:800;letter-spacing:0}
 @media print{@page{size:A4;margin:14mm}body>*:not(#printRoot){display:none!important}#printRoot{display:block!important}}
 .kp{color:#000;font:10pt/1.4 Calibri,Carlito,Arial,sans-serif;padding-bottom:30mm}.kp .lg{height:15mm}.kp .kt{display:flex;justify-content:space-between;margin:10mm 0 4mm}.kp h2{text-align:center;font-size:11pt;margin:4mm 0}.kp p{margin:0 0 3mm}.kp .j{text-align:justify}.kp .pl{white-space:pre-line}.kp .cap{margin-top:3mm}.kp table{width:100%;border-collapse:collapse;margin:2mm 0 4mm}.kp th,.kp td{border:1px solid #000;padding:2mm 1.6mm;font-size:9pt;vertical-align:middle}.kp th{text-align:center;font-weight:400}.kp .c{text-align:center}.kp .n{text-align:right}.kp .ks{display:flex;align-items:flex-start;gap:12mm;margin-top:2mm}.kp .sm{font-size:9pt}.kp .st{width:36mm;margin-top:-3mm}.kp .kf{margin-top:12mm;text-align:center;font-size:8pt;color:#333}.kp .kf i{display:block;height:2px;background:linear-gradient(90deg,#1aa6b7,#6fd0d9);margin-bottom:2mm}
 @media print{html,body{background:#fff!important}#printRoot,.kp{background:#fff}.kp .kf{position:fixed;left:0;right:0;bottom:0}}
+.kp .kfr{display:flex;justify-content:center;align-items:center;gap:8mm}.kp .kb{font-size:7pt}.kp .kb img{height:7mm;display:block;margin:0 auto 1mm}
+.kp{font-size:9.2pt;line-height:1.3;padding-bottom:20mm}.kp .lg{height:12mm}.kp p{margin:0 0 1.6mm}.kp .kt{margin:5mm 0 2mm}.kp h2{margin:2mm 0;font-size:10.5pt}.kp th,.kp td{padding:1.1mm 1.4mm;font-size:8.6pt}.kp table{margin:1mm 0 2.5mm}.kp .ks{margin-top:0;gap:8mm;break-inside:avoid}.kp .st{width:30mm;margin-top:-9mm}.kp .kf{margin-top:6mm}
+@media print{@page{size:A4;margin:9mm 14mm}}
 </style>
 </head>
 <body>
@@ -288,7 +291,8 @@ en:{
  wh_perm:'Director: everything, including staff. Warehouse: products, receipts and issues. Sales: view stock.',
  cb_note:'{n} × {v} V in series', cb_short:'only {q} in stock, {n} needed',
  qt_tab:'Quotes', qt_new:'New quote', qt_edit:'Edit', qt_none:'No quotes yet.', qt_client:'Client', qt_org:'Client company', qt_lang:'Document language', qt_valid:'Valid (days)', qt_pay:'Payment terms', qt_mgr:'Manager', qt_mgrph:'Manager phone', qt_items:'Items', qt_add:'Add item', qt_manual:'Manual item', qt_spec:'Specification', qt_qty:'Qty', qt_price:'Price', qt_deliv:'Delivery', qt_warr:'Warranty', qt_disc:'Discount', qt_pct:'Percent (%)', qt_sum:'Amount', qt_notes:'Notes', qt_sub:'Subtotal', qt_total:'Total', qt_save:'Save', qt_print:'Print / PDF', qt_accept:'Accepted', qt_cancel:'Cancel', qt_status:'Status', qt_st_draft:'Draft', qt_st_accepted:'Accepted', qt_st_cancelled:'Cancelled', qt_need:'Enter the client and at least one item with quantity.', qt_locked:'This quote is already accepted or cancelled.', qt_acc_q:'Mark as accepted? Stock will be issued automatically for items from the warehouse.', qt_acc_ok:'Accepted. Stock issued.',
- kp_tab:'KP template', kp_set_t:'Quote template settings', kp_intro1:'Paragraph 1 (about the company)', kp_intro2:'Paragraph 2 (before the proposal)', kp_clients:'Clients line', kp_hope:'Closing sentence', kp_exec:'Default executor', kp_phone:'Executor phone', kp_block:'Characteristics and terms (default text)', kp_footer:'Page footer (one line per row)', kp_offset:'Last used quote number (new ones continue from it)', kp_logo:'Logo (PNG)', kp_stamp:'Stamp (PNG, transparent)', kp_sample:'Fill with the Maxcellon sample', kp_saved:'Saved', kp_up_ok:'Uploaded', kp_private:'Images are kept in private storage; only your company staff can see them.', qt_tech:'Equipment', qt_tech_n:'Equipment name', qt_tech_s:'Serial / number', qt_tech_r:'Tray size', qt_mfr:'Manufacturer', qt_unit:'Unit', qt_charger:'Charger', qt_stamp:'Print with stamp', qt_pick:'Which items should be issued from the warehouse?', qt_var_hint:'There are several variants: tick the one the client chose.', qt_nostock:'not in warehouse', qt_confirm:'Confirm'
+ kp_tab:'KP template', kp_set_t:'Quote template settings', kp_intro1:'Paragraph 1 (about the company)', kp_intro2:'Paragraph 2 (before the proposal)', kp_clients:'Clients line', kp_hope:'Closing sentence', kp_exec:'Default executor', kp_phone:'Executor phone', kp_block:'Characteristics and terms (default text)', kp_footer:'Page footer (one line per row)', kp_offset:'Last used quote number (new ones continue from it)', kp_logo:'Logo (PNG)', kp_stamp:'Stamp (PNG, transparent)', kp_sample:'Fill with the Maxcellon sample', kp_saved:'Saved', kp_up_ok:'Uploaded', kp_private:'Images are kept in private storage; only your company staff can see them.', qt_tech:'Equipment', qt_tech_n:'Equipment name', qt_tech_s:'Serial / number', qt_tech_r:'Tray size', qt_mfr:'Manufacturer', qt_unit:'Unit', qt_charger:'Charger', qt_stamp:'Print with stamp', qt_pick:'Which items should be issued from the warehouse?', qt_var_hint:'There are several variants: tick the one the client chose.', qt_nostock:'not in warehouse', qt_confirm:'Confirm',
+ wh_recv:'Receive goods', wh_other:'Other', wh_newprod:'+ New product', wh_pickbrand:'Choose a brand first.', wh_need_name:'Enter the product name.', kp_b_inci:'INCI GS YUASA text (characteristics, producer, service life, terms)', kp_b_aokly:'AOKLY text', kp_b_leoch_agm:'LEOCH AGM text (with certificates)', kp_b_leoch_li:'LEOCH Li-ion text', kp_brand_inci:'INCI GS YUASA logo (footer)', qt_blockov:'Own text instead of the brand text (leave empty: the brand text is added automatically)', qt_unitcol:'Show the unit price column'
 },
 ru:{
  tagline:'Тяговые батареи, которые подходят', footer:'ForkliftCell связывает владельцев погрузчиков с продавцами батарей. Каждое объявление проходит проверку перед публикацией.',
@@ -327,7 +331,8 @@ ru:{
  wh_perm:'Директор: всё, включая сотрудников. Склад: товары, приход и расход. Продажи: просмотр остатков.',
  cb_note:'{n} × {v} В последовательно', cb_short:'в наличии только {q}, нужно {n}',
  qt_tab:'Предложения', qt_new:'Новое предложение', qt_edit:'Изменить', qt_none:'Предложений пока нет.', qt_client:'Клиент', qt_org:'Компания клиента', qt_lang:'Язык документа', qt_valid:'Действует (дней)', qt_pay:'Условия оплаты', qt_mgr:'Менеджер', qt_mgrph:'Телефон менеджера', qt_items:'Позиции', qt_add:'Добавить позицию', qt_manual:'Вручную', qt_spec:'Характеристики', qt_qty:'Кол-во', qt_price:'Цена', qt_deliv:'Срок поставки', qt_warr:'Гарантия', qt_disc:'Скидка', qt_pct:'Процент (%)', qt_sum:'Сумма', qt_notes:'Примечание', qt_sub:'Итого', qt_total:'К оплате', qt_save:'Сохранить', qt_print:'Печать / PDF', qt_accept:'Принято', qt_cancel:'Отмена', qt_status:'Статус', qt_st_draft:'Черновик', qt_st_accepted:'Принято', qt_st_cancelled:'Отменено', qt_need:'Укажите клиента и хотя бы одну позицию с количеством.', qt_locked:'Предложение уже принято или отменено.', qt_acc_q:'Отметить как принятое? Товары со склада будут списаны автоматически.', qt_acc_ok:'Принято. Товар списан со склада.',
- kp_tab:'Шаблон КП', kp_set_t:'Настройки шаблона КП', kp_intro1:'Абзац 1 (о компании)', kp_intro2:'Абзац 2 (перед предложением)', kp_clients:'Строка о клиентах', kp_hope:'Заключительная фраза', kp_exec:'Исполнитель по умолчанию', kp_phone:'Телефон исполнителя', kp_block:'Характеристики и условия (текст по умолчанию)', kp_footer:'Нижний колонтитул (каждая строка отдельно)', kp_offset:'Последний использованный номер КП (новые продолжат с него)', kp_logo:'Логотип (PNG)', kp_stamp:'Печать (PNG, прозрачный фон)', kp_sample:'Заполнить образцом Maxcellon', kp_saved:'Сохранено', kp_up_ok:'Загружено', kp_private:'Изображения хранятся в закрытом хранилище, их видят только сотрудники компании.', qt_tech:'Техника', qt_tech_n:'Название техники', qt_tech_s:'Серия / номер', qt_tech_r:'Размер лотка', qt_mfr:'Произ-во', qt_unit:'Ед. изм', qt_charger:'Зарядное', qt_stamp:'Печатать с печатью', qt_pick:'Какие позиции списать со склада?', qt_var_hint:'Есть несколько вариантов: отметьте выбранный клиентом.', qt_nostock:'нет на складе', qt_confirm:'Подтвердить'
+ kp_tab:'Шаблон КП', kp_set_t:'Настройки шаблона КП', kp_intro1:'Абзац 1 (о компании)', kp_intro2:'Абзац 2 (перед предложением)', kp_clients:'Строка о клиентах', kp_hope:'Заключительная фраза', kp_exec:'Исполнитель по умолчанию', kp_phone:'Телефон исполнителя', kp_block:'Характеристики и условия (текст по умолчанию)', kp_footer:'Нижний колонтитул (каждая строка отдельно)', kp_offset:'Последний использованный номер КП (новые продолжат с него)', kp_logo:'Логотип (PNG)', kp_stamp:'Печать (PNG, прозрачный фон)', kp_sample:'Заполнить образцом Maxcellon', kp_saved:'Сохранено', kp_up_ok:'Загружено', kp_private:'Изображения хранятся в закрытом хранилище, их видят только сотрудники компании.', qt_tech:'Техника', qt_tech_n:'Название техники', qt_tech_s:'Серия / номер', qt_tech_r:'Размер лотка', qt_mfr:'Произ-во', qt_unit:'Ед. изм', qt_charger:'Зарядное', qt_stamp:'Печатать с печатью', qt_pick:'Какие позиции списать со склада?', qt_var_hint:'Есть несколько вариантов: отметьте выбранный клиентом.', qt_nostock:'нет на складе', qt_confirm:'Подтвердить',
+ wh_recv:'Приход товара', wh_other:'Другое', wh_newprod:'+ Новый товар', wh_pickbrand:'Сначала выберите бренд.', wh_need_name:'Введите название товара.', kp_b_inci:'Текст INCI GS YUASA (характеристики, производитель, срок службы, условия)', kp_b_aokly:'Текст AOKLY', kp_b_leoch_agm:'Текст LEOCH AGM (с сертификатами)', kp_b_leoch_li:'Текст LEOCH Li-ion', kp_brand_inci:'Логотип INCI GS YUASA (нижний колонтитул)', qt_blockov:'Свой текст вместо текста бренда (если пусто, текст бренда подставится автоматически)', qt_unitcol:'Показывать колонку цены за единицу'
 },
 uz:{
  tagline:'Mos keladigan tyagoviy akkumulyatorlar', footer:'ForkliftCell forklift egalarini akkumulyator sotuvchilari bilan bog\u2018laydi. Har bir e\u2019lon e\u2019lon qilinishdan oldin tekshiriladi.',
@@ -366,7 +371,8 @@ uz:{
  wh_perm:'Direktor: hammasi, xodimlar ham. Sklad: tovar, kirim va chiqim. Sotuv bo\u2018limi: qoldiqni ko\u2018rish.',
  cb_note:'{n} ta × {v} V ketma-ket', cb_short:'omborda faqat {q} ta, {n} ta kerak',
  qt_tab:'Takliflar', qt_new:'Yangi taklif', qt_edit:'Tahrirlash', qt_none:'Takliflar hali yo\u2018q.', qt_client:'Mijoz', qt_org:'Mijoz kompaniyasi', qt_lang:'Hujjat tili', qt_valid:'Amal qiladi (kun)', qt_pay:'To\u2018lov shartlari', qt_mgr:'Menejer', qt_mgrph:'Menejer telefoni', qt_items:'Pozitsiyalar', qt_add:'Pozitsiya qo\u2018shish', qt_manual:'Qo\u2018lda kiritish', qt_spec:'Xususiyatlari', qt_qty:'Soni', qt_price:'Narx', qt_deliv:'Yetkazib berish', qt_warr:'Kafolat', qt_disc:'Chegirma', qt_pct:'Foiz (%)', qt_sum:'Summa', qt_notes:'Izoh', qt_sub:'Jami', qt_total:'To\u2018lanadi', qt_save:'Saqlash', qt_print:'Chop etish / PDF', qt_accept:'Qabul qilindi', qt_cancel:'Bekor', qt_status:'Holat', qt_st_draft:'Qoralama', qt_st_accepted:'Qabul qilingan', qt_st_cancelled:'Bekor qilingan', qt_need:'Mijozni va kamida bitta pozitsiyani (sonini) kiriting.', qt_locked:'Bu taklif allaqachon qabul qilingan yoki bekor qilingan.', qt_acc_q:'Qabul qilindi deb belgilaysizmi? Ombordagi tovarlar avtomatik chiqim qilinadi.', qt_acc_ok:'Qabul qilindi. Tovar ombordan chiqim qilindi.',
- kp_tab:'KP shabloni', kp_set_t:'KP shabloni sozlamalari', kp_intro1:'1-abzats (kompaniya haqida)', kp_intro2:'2-abzats (taklif oldidan)', kp_clients:'Mijozlar qatori', kp_hope:'Yakuniy gap', kp_exec:'Standart ijrochi', kp_phone:'Ijrochi telefoni', kp_block:'Xususiyatlar va shartlar (standart matn)', kp_footer:'Pastki qism (har qator alohida)', kp_offset:'Oxirgi ishlatilgan taklif raqami (yangilari shundan davom etadi)', kp_logo:'Logotip (PNG)', kp_stamp:'Pechat (PNG, fonsiz)', kp_sample:'Maxcellon namunasi bilan to\u2018ldirish', kp_saved:'Saqlandi', kp_up_ok:'Yuklandi', kp_private:'Rasmlar yopiq xotirada saqlanadi, faqat kompaniya xodimlari ko\u2018ra oladi.', qt_tech:'Texnika', qt_tech_n:'Texnika nomi', qt_tech_s:'Seriya / raqami', qt_tech_r:'Lotok o\u2018lchami', qt_mfr:'Ishlab chiqaruvchi', qt_unit:'Birlik', qt_charger:'Zaryadka', qt_stamp:'Pechat bilan chiqarish', qt_pick:'Qaysi pozitsiyalar ombordan chiqim qilinsin?', qt_var_hint:'Bir nechta variant bor: mijoz tanlaganini belgilang.', qt_nostock:'omborda yo\u2018q', qt_confirm:'Tasdiqlash'
+ kp_tab:'KP shabloni', kp_set_t:'KP shabloni sozlamalari', kp_intro1:'1-abzats (kompaniya haqida)', kp_intro2:'2-abzats (taklif oldidan)', kp_clients:'Mijozlar qatori', kp_hope:'Yakuniy gap', kp_exec:'Standart ijrochi', kp_phone:'Ijrochi telefoni', kp_block:'Xususiyatlar va shartlar (standart matn)', kp_footer:'Pastki qism (har qator alohida)', kp_offset:'Oxirgi ishlatilgan taklif raqami (yangilari shundan davom etadi)', kp_logo:'Logotip (PNG)', kp_stamp:'Pechat (PNG, fonsiz)', kp_sample:'Maxcellon namunasi bilan to\u2018ldirish', kp_saved:'Saqlandi', kp_up_ok:'Yuklandi', kp_private:'Rasmlar yopiq xotirada saqlanadi, faqat kompaniya xodimlari ko\u2018ra oladi.', qt_tech:'Texnika', qt_tech_n:'Texnika nomi', qt_tech_s:'Seriya / raqami', qt_tech_r:'Lotok o\u2018lchami', qt_mfr:'Ishlab chiqaruvchi', qt_unit:'Birlik', qt_charger:'Zaryadka', qt_stamp:'Pechat bilan chiqarish', qt_pick:'Qaysi pozitsiyalar ombordan chiqim qilinsin?', qt_var_hint:'Bir nechta variant bor: mijoz tanlaganini belgilang.', qt_nostock:'omborda yo\u2018q', qt_confirm:'Tasdiqlash',
+ wh_recv:'Kirim qilish', wh_other:'Boshqa', wh_newprod:'+ Yangi tovar', wh_pickbrand:'Avval brendni tanlang.', wh_need_name:'Tovar nomini kiriting.', kp_b_inci:'INCI GS YUASA matni (xususiyatlar, ishlab chiqaruvchi, xizmat muddati, shartlar)', kp_b_aokly:'AOKLY matni', kp_b_leoch_agm:'LEOCH AGM matni (sertifikatlar bilan)', kp_b_leoch_li:'LEOCH Li-ion matni', kp_brand_inci:'INCI GS YUASA logotipi (pastki qism)', qt_blockov:'Brend matni o\u2018rniga o\u2018z matningiz (bo\u2018sh qoldirsangiz, brend matni o\u2018zi qo\u2018yiladi)', qt_unitcol:'Birlik narxi ustunini ko\u2018rsatish'
 }};
 var lang=localStorage.getItem('fc_lang')||((navigator.language||'en').slice(0,2));
 if(!I18N[lang])lang='en';
@@ -425,7 +431,7 @@ function makeDemoApi(){
     setRole:function(cid,u,role){var me=store.mem.filter(function(m){return m.company_id===cid&&m.user_id===u;})[0];var dirs=store.mem.filter(function(m){return m.company_id===cid&&m.role==='director';}).length;if(me&&me.role==='director'&&role!=='director'&&dirs<2)return Promise.reject(new Error('LASTDIR'));if(me)me.role=role;return Promise.resolve();},
     removeMember:function(cid,u){var me=store.mem.filter(function(m){return m.company_id===cid&&m.user_id===u;})[0];var dirs=store.mem.filter(function(m){return m.company_id===cid&&m.role==='director';}).length;if(me&&me.role==='director'&&dirs<2)return Promise.reject(new Error('LASTDIR'));store.mem=store.mem.filter(function(m){return m!==me;});return Promise.resolve();},
     stock:function(cid){return Promise.resolve(store.prods.filter(function(p){return p.company_id===cid;}).map(function(p){return Object.assign({},p,{qty:onHand(p.id)});}));},
-    addProduct:function(row){row.id=uid();row.created_at=new Date().toISOString();store.prods.push(row);return Promise.resolve();},
+    addProduct:function(row){row.id=uid();row.created_at=new Date().toISOString();store.prods.push(row);return Promise.resolve(row.id);},
     delProduct:function(id){store.prods=store.prods.filter(function(p){return p.id!==id;});store.moves=store.moves.filter(function(m){return m.product_id!==id;});return Promise.resolve();},
     moves:function(cid){return Promise.resolve(store.moves.filter(function(m){return m.company_id===cid;}).map(function(m){var p=store.prods.filter(function(x){return x.id===m.product_id;})[0]||{};return Object.assign({},m,{products:{name:p.name,unit:p.unit}});}).reverse());},
     addMove:function(row){if(row.kind==='out'&&onHand(row.product_id)<row.qty)return Promise.reject(new Error('INSUFFICIENT'));row.id=uid();row.created_at=new Date().toISOString();store.moves.push(row);return Promise.resolve();},
@@ -472,7 +478,7 @@ function makeSbApi(){
     setRole:function(cid,u,role){return sb.rpc('set_member_role',{p_cid:cid,p_uid:u,p_role:role}).then(chk);},
     removeMember:function(cid,u){return sb.rpc('remove_member',{p_cid:cid,p_uid:u}).then(chk);},
     stock:function(cid){return sb.from('stock').select('*').eq('company_id',cid).order('name').then(chk);},
-    addProduct:function(row){return sb.from('products').insert(row).then(chk);},
+    addProduct:function(row){return sb.from('products').insert(row).select('id').single().then(chk).then(function(r){return r&&r.id;});},
     delProduct:function(id){return sb.from('products').delete().eq('id',id).then(chk);},
     moves:function(cid){return sb.from('stock_moves').select('*,products(name,unit)').eq('company_id',cid).order('created_at',{ascending:false}).limit(200).then(chk);},
     addMove:function(row){return sb.from('stock_moves').insert(row).then(chk);},
@@ -913,6 +919,45 @@ function poRow(x){
 }
 
 
+
+/* ============ BRANDS / RECEIVE ============ */
+var BRANDS=[{id:'inci',n:'INCI GS YUASA',cats:[['2v','2V (PzS/PzB)']],keys:{'2v':'inci'}},{id:'aokly',n:'AOKLY',cats:[['2v','2V (PzS/PzB)']],keys:{'2v':'aokly'}},{id:'leoch',n:'LEOCH',cats:[['agm','AGM'],['li','Li-ion']],keys:{agm:'leoch_agm',li:'leoch_li'}}];
+var BK={inci:{mfr:'Турец.-яп.',unit:'шт',warr:'1 год'},aokly:{mfr:'Китай',unit:'шт',warr:'1 год'},leoch_agm:{mfr:'Китай',unit:'шт',warr:'1 год'},leoch_li:{mfr:'Китай',unit:'комплект',warr:'3 года'}};
+function bkOf(brand,cat){var b=BRANDS.filter(function(x){return x.n===brand;})[0];if(!b)return '';if(cat&&b.keys[cat])return b.keys[cat];return b.cats.length===1?b.keys[b.cats[0][0]]:'';}
+function bkLabel(r){var b=BRANDS.filter(function(x){return x.n===r.brand;})[0],cn='';if(b&&r.category){var c=b.cats.filter(function(z){return z[0]===r.category;})[0];cn=c?c[1]:'';}return (r.brand||'')+(cn?' \u00b7 '+cn:'');}
+function brandChips(pfx){
+  return '<div><label class="f">'+esc(t('wh_brand'))+'</label><div class="vgrid">'+BRANDS.map(function(b){return '<button type="button" class="vb" data-act="bfBrand" data-pfx="'+pfx+'" data-v="'+b.id+'">'+esc(b.n)+'</button>';}).join('')+'<button type="button" class="vb" data-act="bfBrand" data-pfx="'+pfx+'" data-v="other">'+esc(t('wh_other'))+'</button></div>'+
+   '<div class="vgrid" id="'+pfx+'Cats" style="margin-top:8px"></div><input class="in" id="'+pfx+'Other" placeholder="'+esc(t('wh_brand'))+'" style="display:none;margin-top:8px" maxlength="80"><input type="hidden" id="'+pfx+'Brand"><input type="hidden" id="'+pfx+'Cat"></div>';
+}
+function bfRead(pfx){var o=$('#'+pfx+'Other'),h=$('#'+pfx+'Brand'),c=$('#'+pfx+'Cat');return {brand:(o&&o.style.display!=='none')?o.value.trim():(h?h.value:''),cat:c?c.value:''};}
+function bfCats(pfx,bid){var b=BRANDS.filter(function(x){return x.id===bid;})[0],el=$('#'+pfx+'Cats');if(el)el.innerHTML=b?b.cats.map(function(c){return '<button type="button" class="vb" data-act="bfCat" data-pfx="'+pfx+'" data-v="'+c[0]+'">'+esc(c[1])+'</button>';}).join(''):'';}
+function bfMark(a){a.parentNode.querySelectorAll('.vb').forEach(function(x){x.classList.remove('on');});a.classList.add('on');}
+function rcFilter(){
+  var bf=bfRead('rc'),sel=$('#rcProd');if(!sel)return;
+  var rows=CO.rows.filter(function(r){return (!bf.brand||r.brand===bf.brand)&&(!bf.cat||(r.category||'')===bf.cat);});
+  sel.innerHTML='<option value="">'+esc(t('wh_newprod'))+'</option>'+rows.map(function(r){return '<option value="'+esc(r.id)+'">'+esc(r.name+' ('+fnum(r.qty)+')')+'</option>';}).join('');rcNewToggle();
+}
+function rcNewToggle(){var sel=$('#rcProd'),n=$('#rcNew');if(n)n.style.display=(sel&&sel.value)?'none':'';}
+function openReceive(){
+  api.stock(CO.cur).then(function(rows){
+    CO.rows=rows;
+    var f=function(id,name,label,type,extra){return '<div><label class="f" for="'+id+'">'+esc(label)+'</label><input class="in" id="'+id+'" name="'+name+'" '+(type?'type="'+type+'" ':'')+(extra||'')+'></div>';};
+    $('#modalRoot').innerHTML='<div class="ov" data-act="ovclose"><div class="md" role="dialog" aria-modal="true" style="max-width:640px"><button class="x" data-act="close" aria-label="'+esc(t('close'))+'">\u00d7</button><div class="pad"><h2 style="font-size:26px;padding-right:40px">'+esc(t('wh_recv'))+'</h2><form data-form="receive">'+
+     brandChips('rc')+'<label class="f" for="rcProd" style="margin-top:12px">'+esc(t('wh_name'))+'</label><select class="in" id="rcProd" name="pid"></select>'+
+     '<div id="rcNew" class="qg" style="margin-top:10px">'+f('rcName','pname',t('wh_name'),'','maxlength="160"')+f('rcVolt','volt',t('volt')+' (V)','number','min="0" step="any"')+f('rcAh','ah',t('d_cap')+' (Ah)','number','min="0" step="any"')+f('rcSp','sprice',t('wh_price'),'number','min="0" step="any"')+'</div>'+
+     '<div class="qg" style="margin-top:10px">'+f('rcQty','qty',t('wh_qty'),'number','min="0.01" step="any" required')+f('rcPrice','price',t('wh_price')+' ('+t('wh_in')+')','number','min="0" step="any"')+f('rcParty','party',t('wh_party'),'','maxlength="160"')+f('rcNote','note',t('wh_note'),'','maxlength="300"')+'</div>'+
+     '<div style="margin-top:12px"><button class="btn" type="submit">'+esc(t('wh_save'))+'</button></div><div id="rcmsg" role="status"></div></form></div></div></div>';
+    rcFilter();
+  }).catch(function(e){toast(coErr(e));});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act');
+  if(act==='bfBrand'){var pfx=a.getAttribute('data-pfx'),v=a.getAttribute('data-v'),b=BRANDS.filter(function(x){return x.id===v;})[0];bfMark(a);$('#'+pfx+'Brand').value=b?b.n:'';$('#'+pfx+'Cat').value='';$('#'+pfx+'Other').style.display=v==='other'?'':'none';bfCats(pfx,v);if(b&&b.cats.length===1){$('#'+pfx+'Cat').value=b.cats[0][0];var c1=$('#'+pfx+'Cats .vb');if(c1)c1.classList.add('on');}if(pfx==='rc')rcFilter();}
+  else if(act==='bfCat'){var pf=a.getAttribute('data-pfx');bfMark(a);$('#'+pf+'Cat').value=a.getAttribute('data-v');if(pf==='rc')rcFilter();}
+  else if(act==='rcOpen')openReceive();
+});
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='rcProd')rcNewToggle();});
+
 /* ============ COMPANY / WAREHOUSE ============ */
 var CO={list:[],cur:null,sub:'stock',rows:[]};
 function coCurObj(){return CO.list.filter(function(x){return x.id===CO.cur;})[0]||null;}
@@ -953,16 +998,12 @@ function coRender(){
 function fnum(v){return Number(v).toLocaleString(undefined,{maximumFractionDigits:2});}
 function coStockHtml(rows){
   var w=coWrite(),d=coRole()==='director',tot=0;rows.forEach(function(r){tot+=Number(r.qty)||0;});
-  var form=w?'<details style="margin:12px 0"><summary class="btn sm dark" style="display:inline-block;cursor:pointer">+ '+esc(t('wh_add'))+'</summary><form data-form="product" style="margin-top:10px;max-width:640px">'+
-    '<div class="row two"><div><label class="f" for="pr_n">'+esc(t('wh_name'))+'</label><input class="in" id="pr_n" name="name" required maxlength="160"></div><div><label class="f" for="pr_b">'+esc(t('wh_brand'))+'</label><input class="in" id="pr_b" name="brand" maxlength="80"></div></div>'+
-    '<div class="row two" style="margin-top:10px"><div><label class="f" for="pr_v">'+esc(t('volt'))+' (V)</label><input class="in" id="pr_v" name="volt" type="number" min="0" step="any"></div><div><label class="f" for="pr_a">'+esc(t('d_cap'))+' (Ah)</label><input class="in" id="pr_a" name="ah" type="number" min="0" step="any"></div></div>'+
-    '<div class="row two" style="margin-top:10px"><div><label class="f" for="pr_p">'+esc(t('wh_price'))+'</label><input class="in" id="pr_p" name="price" type="number" min="0" step="any"></div><div><label class="f" for="pr_c">'+esc(t('wh_cur'))+'</label><select class="in" id="pr_c" name="currency"><option>USD</option><option>UZS</option><option>EUR</option></select></div></div>'+
-    '<input type="hidden" name="unit" value="'+esc(t('wh_unit'))+'"><div style="margin-top:10px"><button class="btn" type="submit">'+esc(t('wh_save'))+'</button></div><div id="prmsg" role="status"></div></form></details>':'';
-  if(!rows.length)return form+'<div class="empty" style="border:0">'+esc(t('wh_none'))+'</div>';
-  return form+'<p style="color:var(--steel);margin:8px 0">'+esc(t('wh_total',{n:rows.length,q:fnum(tot)}))+'</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>'+esc(t('wh_name'))+'</th><th>V / Ah</th><th class="n">'+esc(t('wh_qty'))+'</th><th class="n">'+esc(t('wh_price'))+'</th><th></th></tr></thead><tbody>'+
+  var top=w?'<div style="margin:12px 0"><button class="btn" data-act="rcOpen">+ '+esc(t('wh_recv'))+'</button></div>':'';
+  if(!rows.length)return top+'<div class="empty" style="border:0">'+esc(t('wh_none'))+'</div>';
+  return top+'<p style="color:var(--steel);margin:8px 0">'+esc(t('wh_total',{n:rows.length,q:fnum(tot)}))+'</p><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>'+esc(t('wh_name'))+'</th><th>V / Ah</th><th class="n">'+esc(t('wh_qty'))+'</th><th class="n">'+esc(t('wh_price'))+'</th><th></th></tr></thead><tbody>'+
    rows.map(function(r){
-     var q=Number(r.qty)||0;
-     return '<tr><td><b>'+esc(r.name)+'</b>'+(r.brand?'<div class="meta">'+esc(r.brand)+'</div>':'')+'</td><td>'+(r.volt?esc(r.volt)+' V':'')+(r.ah?' · '+esc(r.ah)+' Ah':'')+'</td><td class="n'+(q<=0?' low':'')+'">'+fnum(q)+' '+esc(r.unit||'')+'</td><td class="n">'+(r.price!=null&&r.price!==''?fnum(r.price)+' '+esc(r.currency||''):'')+'</td><td class="n">'+
+     var q=Number(r.qty)||0,bl=bkLabel(r);
+     return '<tr><td><b>'+esc(r.name)+'</b>'+(bl?'<div class="meta">'+esc(bl)+'</div>':'')+'</td><td>'+(r.volt?esc(r.volt)+' V':'')+(r.ah?' \u00b7 '+esc(r.ah)+' Ah':'')+'</td><td class="n'+(q<=0?' low':'')+'">'+fnum(q)+' '+esc(r.unit||'')+'</td><td class="n">'+(r.price!=null&&r.price!==''?fnum(r.price)+' '+esc(r.currency||''):'')+'</td><td class="n">'+
       (w?'<button class="btn sm" data-act="mvOpen" data-kind="in" data-id="'+esc(r.id)+'">'+esc(t('wh_in'))+'</button> <button class="btn sm dark" data-act="mvOpen" data-kind="out" data-id="'+esc(r.id)+'">'+esc(t('wh_out'))+'</button> ':'')+
       (d?'<button class="btn sm danger" data-act="prodDel" data-id="'+esc(r.id)+'">'+esc(t('del'))+'</button>':'')+'</td></tr>';
    }).join('')+'</tbody></table></div>';
@@ -1007,13 +1048,26 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('submit',function(e){
   var f=e.target.closest&&e.target.closest('form[data-form]');if(!f)return;
-  var k=f.getAttribute('data-form');if(['cocreate','product','move','member'].indexOf(k)<0)return;
+  var k=f.getAttribute('data-form');if(['cocreate','product','move','member','receive'].indexOf(k)<0)return;
   e.preventDefault();
   var fd=new FormData(f),g=function(n){return String(fd.get(n)||'').trim();},nz=function(n){return g(n)===''?null:num(g(n));};
   if(k==='cocreate'){api.createCompany(g('name'),g('phone'),g('address')).then(function(id){CO.cur=id;CO.sub='stock';renderCompany();}).catch(function(er){coShow('comsg',coErr(er),'err');});}
   else if(k==='product'){api.addProduct({company_id:CO.cur,name:g('name'),brand:g('brand'),volt:nz('volt'),ah:nz('ah'),unit:g('unit')||'dona',price:nz('price'),currency:g('currency')||'USD'}).then(coRender).catch(function(er){coShow('prmsg',coErr(er),'err');});}
   else if(k==='move'){var q=num(g('qty'));if(!(q>0)){coShow('mvmsg',t('wh_badqty'),'err');return;}
     api.addMove({company_id:CO.cur,product_id:f.getAttribute('data-pid'),kind:f.getAttribute('data-kind'),qty:q,price:nz('price'),party:g('party'),note:g('note')}).then(function(){closeModal();coRender();}).catch(function(er){coShow('mvmsg',coErr(er),'err');});}
+  else if(k==='receive'){
+    var q=num(g('qty'));if(!(q>0)){coShow('rcmsg',t('wh_badqty'),'err');return;}
+    var bf=bfRead('rc'),pid=g('pid');
+    var mv=function(id){return api.addMove({company_id:CO.cur,product_id:id,kind:'in',qty:q,price:nz('price'),party:g('party'),note:g('note')});};
+    var done=function(){closeModal();coRender();},fail=function(er){coShow('rcmsg',coErr(er),'err');};
+    if(pid){mv(pid).then(done).catch(fail);}
+    else{
+      if(!bf.brand){coShow('rcmsg',t('wh_pickbrand'),'err');return;}
+      if(!g('pname')){coShow('rcmsg',t('wh_need_name'),'err');return;}
+      var bk0=bkOf(bf.brand,bf.cat),prof=BK[bk0]||{};
+      api.addProduct({company_id:CO.cur,name:g('pname'),brand:bf.brand,category:bf.cat,volt:nz('volt'),ah:nz('ah'),unit:prof.unit||'dona',price:nz('sprice'),currency:'UZS'}).then(function(id){return mv(id);}).then(done).catch(fail);
+    }
+  }
   else if(k==='member'){api.addMember(CO.cur,g('email'),g('role')).then(coRender).catch(function(er){coShow('tmmsg',coErr(er),'err');});}
 });
 
@@ -1104,8 +1158,13 @@ var KP_SAMPLE={
  hope:'Надеемся на долгосрочное сотрудничество с Вами.',
  executor:'Носиржонов Асадуллох',phone:'+998 77 352 55 52',
  footer:'Адрес: Узбекистан, 100084, г.Ташкент, ул. Чингиза Айтматова, 2Б\nФизико-технический институт имени С.А. Азимова\nВебсайт: www.maxcellon.uz  Email: sales@maxcellon.uz  Tel: +998 55 055 55 52',
- block:'',offset:0};
-var KP_FIELDS=[['intro1','kp_intro1','ta'],['intro2','kp_intro2','ta'],['clients','kp_clients','ta'],['hope','kp_hope',''],['executor','kp_exec',''],['phone','kp_phone',''],['block','kp_block','ta'],['footer','kp_footer','ta'],['offset','kp_offset','num']];
+ offset:0,
+ b_inci:'**Характеристики**: Обслуживаемые кислотно-свинцовые тяговые аккумуляторы залитые электролитом; соединены между собой гибкими перемычками и болтами; проверенное стабильное высокое качество, надежный длительный срок службы, безопасные в использовании. Новые, не бывшие в употреблении.\n\n**Производитель**: Японско-Турецкое СП «INCI GS YUASA» (завод в Турции) согласно немецкому DIN, британскому BS стандартам под управлением японской “GS Yuasa Corporation”. GS Yuasa занимает первое место во всей Азии, их аккумуляторы используют такие крупные предприятия как CAT, Still, Linde, Jungheinrich, Mitsubishi, Toyota, Hyundai и т.д.\n\n**Предназначенный срок службы**: 1500 циклов при 80% разряде (5 лет при полной односменной работе при условии соблюдения правил эксплуатации батарей, а также в зависимости от состояния спецтехники). Срок бесплатного гарантийного обслуживания/замены: 1 год.\n\n**Условия оплаты:** {{PAYTERMS}}  Цены включают: гибкие перемычки, болты Inox, колпачки, а также сборку. Консультирование, обучение бесплатно. Цены не включают: металлический лоток (ящик).\n\n* Уточняйте наличие перед оплатой, количество ограничено.\n* Стоимость металлического лотка – дополнительно 3 млн. сум с НДС.',
+ b_aokly:'**Характеристики**: Обслуживаемые кислотно-свинцовые тяговые аккумуляторы залитые электролитом; соединены между собой гибкими перемычками и болтами; надежный длительный срок службы, безопасные, новые.\n\n**Производитель**: Китай, согласно британскому BS (PzB) стандарту.\nИмеет сертификаты: UN, CE, ISO9001, TS16949, ISO14001, ROHS, IEC60095, Uzstandart.\n\n**Предназначенный срок службы**: 1500 циклов при 80% разряде (5 лет при полной односменной работе при условии соблюдения правил эксплуатации батарей, а также в зависимости от состояния спецтехники). Срок бесплатного гарантийного обслуживания/замены: 1 год.\n\n**Условия оплаты**: {{PAYTERMS}}  Цены включают: гибкие перемычки, болты Inox, колпачки, а также сборку. Консультирование, обучение бесплатно. Цены не включают: металлический лоток (ящик).\n* Уточняйте наличие перед оплатой, количество ограничено.\n* Стоимость металлического лотка – дополнительно 3 млн. сум с НДС.',
+ b_leoch_agm:'**Характеристики**: промышленные свинцово-кислотные тяговые аккумуляторы по технологии AGM+Gel;\n- решение для спецтехники, отличающийся высоким качеством, надежным длительным сроком службы;\n- необслуживаемые на протяжении всего срока службы;\n- экологичные за счёт герметичности (VRLA) – предотвращается утечка электролита и выделение ядовитых газов, что снижает риск коррозии и обеспечивается безопасность эксплуатации;\n- ударопрочные, виброустойчивые (ABS корпус), влагостойкие, согласно техпаспорту (прилагается).\n\n**Производитель**: Китай. Один из крупнейших в Китае экспортёров свинцово-кислотных аккумуляторов. Имеются сертификаты на товар: CE, ISO9001, ISO14001 (SGS), IATF16949 (TUV), ISSA.\n\n**Предназначенный срок службы**: прим. 750 циклов при 80% разряде (2,5 года при односменной работе при условии соблюдения правил эксплуатации батарей, а также в зависимости от состояния и хранения спецтехники). Срок бесплатного гарантийного обслуживания/замены: 1 год.\n\n**Условия оплаты**: {{PAYTERMS}}',
+ b_leoch_li:'**Характеристики**: решение отличаются длительным сроком службы, эффективностью, высоким качеством;\n- необслуживаемые на протяжении всего срока службы аккумуляторы по технологии LiFePO4;\n- премиум класс решение, использующие “Grade A” тяговые ячейки (батареи), поддерживающие 0,5C.\n- экологичные за счёт герметичности и безопасность – без ядовитых газов, кислот и свинца;\n- быстрый заряд; можно разряжать до 97%.\n- BMS обеспечивает защиту от перегрева, перегрузки по току, перенапряжения и чрезмерного разряда.\n- дисплей, IP65, CAN/RS485, Bluetooth, 4G, CC/CV, CE/T-CCMA 0110-2020 (HFC-Li) согласно техпаспорту.\n- рабочая температура: разряд -20~+60℃, заряд 0~+55℃. Ударопрочные, виброустойчивые, влагостойкие.\n\n**Производитель**: Китай – одна из самых крупных производителей аккумуляторов в Китае. **Стандарты**: UN38.3, CE, ISO9001/14001/45001, IATF16949, IEC62619, UzStandart.\n\n**Предназначенный срок службы**: 3500+ циклов при 80% разряде (10 лет при односменной работе в зависимости от состояния, хранения спецтехники).\n**Гарантия на аккумуляторы:** 3 лет с даты производства или 10 000 часов работы (что наступит раньше).\nГарантийный срок на комплектующие и зарядные устройства: 12 месяцев.\n\n**Условия оплаты**: {{PAYTERMS}}\nЦены включают полный комплект: модуль ячеек, BMS, дисплей, контакторы; установку и обучение.'};
+var KP_FIELDS=[['intro1','kp_intro1','ta'],['intro2','kp_intro2','ta'],['clients','kp_clients','ta'],['hope','kp_hope',''],['executor','kp_exec',''],['phone','kp_phone',''],['footer','kp_footer','ta'],['b_inci','kp_b_inci','ta'],['b_aokly','kp_b_aokly','ta'],['b_leoch_agm','kp_b_leoch_agm','ta'],['b_leoch_li','kp_b_leoch_li','ta'],['offset','kp_offset','num']];
+var ASSETS=[['logo','kp_logo','Logo'],['stamp','kp_stamp','Stamp'],['brand_inci','kp_brand_inci','Inci']];
 function coKp(){var c=coCurObj();return (c&&c.kp)||{};}
 function canQuote(){var r=coRole();return r==='director'||r==='sotuv';}
 function qtCalc(items,dt,dv){var sub=0;items.forEach(function(it){sub+=(Number(it.qty)||0)*(Number(it.price)||0);});var d=dt==='pct'?sub*(Number(dv)||0)/100:(Number(dv)||0);d=Math.min(d,sub);return {sub:sub,disc:d,total:sub-d};}
@@ -1117,7 +1176,22 @@ function qtDefD(it){
   var r=CO.rows.filter(function(x){return x.id===it.pid;})[0];
   it.deliv=(r&&Number(r.qty)>=(Number(it.qty)||0))?QD.d1:QD.d2;if(!it.warr)it.warr=QD.w;
 }
-function qtNewItem(){return {pid:'',name:'',mfr:'',unit:'шт',qty:1,price:'',deliv:'',warr:'',z:false};}
+function qtNewItem(){return {pid:'',bk:'',name:'',mfr:'',unit:'шт',qty:1,price:'',deliv:'',warr:'',z:false};}
+function qtName(it){
+  var p=CO.rows.filter(function(z){return z.id===it.pid;})[0];if(!p)return it.name;
+  var model=String(p.name||'').trim(),q=Number(it.qty)||0,v=Number(p.volt)||0;
+  if(it.bk==='aokly'||it.bk==='leoch_agm'||it.bk==='leoch_li')model=model.replace(/leoch|aokly/ig,'').replace(/\s+/g,' ').trim();
+  if(it.bk==='leoch_li')model=model.replace(/^lfp\s*/i,'');
+  if(it.bk==='inci'||it.bk==='aokly'){var tot=v&&v<=2?q*v:v;return 'Тяговые аккумуляторы 2В, '+model+' залитые электролитом'+((tot&&p.ah)?' (всего составляют – '+tot+'В, '+p.ah+' Ач)':'');}
+  if(it.bk==='leoch_agm')return 'Тяговые аккумуляторы SLA AGM, модель '+model;
+  if(it.bk==='leoch_li')return 'Литий-ионные тяговые батареи (LiFeP04) LFP '+model+' в комплекте';
+  var sp=qtSpec(p);return model+(p.brand?' '+p.brand:'')+(sp?' ('+sp+')':'');
+}
+function qtBlocks(items,k,d){
+  if(d.block&&String(d.block).trim())return [d.block];
+  var seen={},out=[];items.forEach(function(it){if(it.z||!it.bk||seen[it.bk])return;seen[it.bk]=1;if(k['b_'+it.bk])out.push(k['b_'+it.bk]);});return out;
+}
+function kpRich(txt,pay){return esc(String(txt).replace(/\{\{PAYTERMS\}\}/g,pay)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n\s*\n/).map(function(x){return '<p class="pl">'+x.replace(/\n/g,'<br>')+'</p>';}).join('');}
 function coQuotesHtml(rows){
   var can=canQuote(),stc={draft:'',accepted:'approved',cancelled:'rejected'};
   var top=can?'<div style="margin:12px 0"><button class="btn" data-act="qtNew">+ '+esc(t('qt_new'))+'</button></div>':'';
@@ -1133,7 +1207,7 @@ function coQuotesHtml(rows){
 function qtOpen(q){
   api.stock(CO.cur).then(function(rows){
     CO.rows=rows;var c=coCurObj(),k=coKp(),d=(q&&q.data)||{},tc=d.tech||{};
-    QF={id:q?q.id:null,client:q?q.client:'',cur:q?q.currency:'UZS',techN:tc.n||'',techS:tc.s||'',techR:tc.r||'',payment:d.payment!=null?d.payment:QD.pay,block:d.block!=null?d.block:(k.block||''),mgr:d.mgr||k.executor||(state.user&&state.user.display_name)||'',mgrPhone:d.mgrPhone||k.phone||(c&&c.phone)||'',discT:d.discT||'pct',discV:d.discV||0,stamp:d.stamp!==false,items:(d.items||[]).map(function(x){return Object.assign({},x);})};
+    QF={id:q?q.id:null,client:q?q.client:'',cur:q?q.currency:'UZS',techN:tc.n||'',techS:tc.s||'',techR:tc.r||'',payment:d.payment!=null?d.payment:QD.pay,block:d.block||'',unitCol:d.unitCol===undefined?null:d.unitCol,mgr:d.mgr||k.executor||(state.user&&state.user.display_name)||'',mgrPhone:d.mgrPhone||k.phone||(c&&c.phone)||'',discT:d.discT||'pct',discV:d.discV||0,stamp:d.stamp!==false,items:(d.items||[]).map(function(x){return Object.assign({},x);})};
     if(!QF.items.length)QF.items.push(qtNewItem());
     qtRender();
   }).catch(function(e){toast(coErr(e));});
@@ -1159,41 +1233,45 @@ function qtRender(){
    '<h3 style="margin:14px 0 8px">'+esc(t('qt_tech'))+'</h3><div class="qg">'+g('techN',t('qt_tech_n'))+g('techS',t('qt_tech_s'))+g('techR',t('qt_tech_r'))+'</div>'+
    '<h3 style="margin:16px 0 8px">'+esc(t('qt_items'))+'</h3><div id="qtItems">'+qtItemsHtml()+'</div><button type="button" class="btn sm dark" data-act="qtRow" data-i="add">+ '+esc(t('qt_add'))+'</button>'+
    '<div class="qg" style="margin-top:14px">'+sel('discT',t('qt_disc'),[['pct',t('qt_pct')],['sum',t('qt_sum')]])+g('discV',t('qt_disc')+' ('+(QF.discT==='pct'?'%':QF.cur)+')','number','min="0" step="any" ')+'<div style="grid-column:1/-1">'+g('payment',t('qt_pay'))+'</div></div>'+
-   '<label class="f" style="margin-top:10px">'+esc(t('kp_block'))+'</label><textarea class="in" data-qg="block" rows="4">'+esc(QF.block)+'</textarea>'+
+   '<label class="f" style="margin-top:10px">'+esc(t('qt_blockov'))+'</label><textarea class="in" data-qg="block" rows="3">'+esc(QF.block)+'</textarea>'+'<label class="chk" style="margin-top:10px"><input type="checkbox" data-qg="unitCol"'+((QF.unitCol===null?!String(QF.techN).trim():QF.unitCol)?' checked':'')+'> '+esc(t('qt_unitcol'))+'</label>'+
    '<label class="chk" style="margin-top:10px"><input type="checkbox" data-qg="stamp"'+(QF.stamp?' checked':'')+'> '+esc(t('qt_stamp'))+'</label>'+
    '<p id="qtTot" style="margin:14px 0 8px"></p><button class="btn" data-act="qtSave">'+esc(t('qt_save'))+'</button><div id="qtmsg" role="status"></div></div></div></div>';
   qtTotals();
 }
 function qtDocHtml(q,u){
-  var d=q.data||{},c=coCurObj()||{},k=coKp(),items=d.items||[],tc=d.tech||{},cur=q.currency==='UZS'?'сум':q.currency;
+  var d=q.data||{},c=coCurObj()||{},k=coKp(),items=d.items||[],tc=d.tech||{},cur=q.currency==='UZS'?'сум':q.currency,pay=d.payment||QD.pay;
   var fmt=function(v){return Number(v).toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/[\u00a0\u202f]/g,' ');};
+  var hasTech=!!(tc.n&&String(tc.n).trim()),uc=d.unitCol!==undefined?d.unitCol:!hasTech;
   var main=items.filter(function(i){return !i.z;}).length,ni=0,sum=0,letters='абвгдежзик';
   var rows=items.map(function(it){
     var tot=(Number(it.qty)||0)*(Number(it.price)||0),lbl;sum+=tot;
     if(it.z)lbl=main>1?'+':String(main+1);else{lbl=main>1?(letters.charAt(ni)||String(ni+1)):'1';ni++;}
-    return '<tr><td class="c">'+esc(lbl)+'</td><td>'+esc(it.name)+'</td><td class="c">'+esc(it.mfr||'')+'</td><td class="c">'+esc(it.unit||'шт')+'</td><td class="c">'+fmt(it.qty)+'</td><td class="n">'+fmt(tot)+'</td><td class="c">'+esc(it.deliv||'')+'</td><td class="c">'+esc(it.warr||'')+'</td></tr>';
+    return '<tr><td class="c">'+esc(lbl)+'</td><td>'+esc(it.name)+'</td><td class="c">'+esc(it.mfr||'')+'</td><td class="c">'+esc(it.unit||'шт')+'</td><td class="c">'+fmt(it.qty)+'</td>'+(uc?'<td class="n">'+fmt(it.price)+'</td>':'')+'<td class="n">'+fmt(tot)+'</td><td class="c">'+esc(it.deliv||'')+'</td><td class="c">'+esc(it.warr||'')+'</td></tr>';
   }).join('');
-  var disc=qtCalc(items,d.discT,d.discV).disc;
+  var disc=qtCalc(items,d.discT,d.discV).disc,span=uc?5:4;
   if(main===1){
-    if(disc>0)rows+='<tr><td></td><td colspan="4"><b>Специальная скидка</b></td><td class="n"><b>-'+fmt(disc)+'</b></td><td colspan="2"></td></tr>';
-    rows+='<tr><td></td><td colspan="4"><b>Итого</b></td><td class="n"><b>'+fmt(sum-disc)+'</b></td><td colspan="2"></td></tr>';
+    if(disc>0)rows+='<tr><td></td><td colspan="'+span+'"><b>Специальная скидка</b></td><td class="n"><b>-'+fmt(disc)+'</b></td><td colspan="2"></td></tr>';
+    rows+='<tr><td></td><td colspan="'+span+'"><b>Итого</b></td><td class="n"><b>'+fmt(sum-disc)+'</b></td><td colspan="2"></td></tr>';
   }
-  var dt=new Date(q.created_at),hasTech=!!(tc.n&&String(tc.n).trim());
+  var dt=new Date(q.created_at);
   var cap=hasTech?'<p class="cap"><b>'+esc(tc.n)+'</b>'+esc((tc.s?', '+tc.s:'')+(tc.r?', размер лотка (ящика): '+tc.r:'')+':')+'</p>':'';
   var para=function(x){return x?'<p class="j">'+esc(x)+'</p>':'';};
+  var bl=qtBlocks(items,k,d),joined=bl.join('\n'),blockHtml=bl.map(function(x){return kpRich(x,pay);}).join('');
+  var payLine=(joined.indexOf('{{PAYTERMS}}')<0&&pay)?'<p><b>Условия оплаты:</b> '+esc(pay)+'</p>':'';
   var foot=String(k.footer||'').split('\n').filter(function(x){return x.trim();}).map(function(x){return '<div>'+esc(x)+'</div>';}).join('');
+  var inci=u.inci&&items.some(function(i){return i.bk==='inci';});
   return '<div class="kp"><div class="kh">'+(u.logo?'<img class="lg" src="'+esc(u.logo)+'" alt="">':'<b>'+esc(c.name||'')+'</b>')+'</div>'+
    '<div class="kt"><div>№: '+esc(qtNum(q))+'<br>Дата: '+esc(dt.toLocaleDateString('ru-RU'))+'</div><div style="text-align:right">Руководству<br>ООО «'+esc(q.client)+'»</div></div>'+
    '<h2>Коммерческое предложение</h2>'+para(k.intro1)+para((k.intro2||'')+' '+(hasTech?'по замене аккумуляторов':'согласно техническому заданию:'))+cap+
-   '<table><thead><tr><th>№</th><th>Наименование</th><th>Произ-во</th><th>Един. изм</th><th>Кол-во</th><th>Стоимость, '+esc(cur)+' с НДС</th><th>Срок поставки</th><th>Гарантийный срок</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-   (d.block?'<p class="pl">'+esc(d.block)+'</p>':'')+(d.payment?'<p><b>Условия оплаты:</b> '+esc(d.payment)+'</p>':'')+para(k.clients)+para(k.hope)+'<p>С уважением,</p>'+
+   '<table><thead><tr><th>№</th><th>Наименование</th><th>Произ-во</th><th>Един. изм</th><th>Кол-во</th>'+(uc?'<th>Цена за ед., '+esc(cur)+' с НДС</th>':'')+'<th>Стоимость, '+esc(cur)+' с НДС</th><th>Срок поставки</th><th>Гарантийный срок</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   blockHtml+payLine+para(k.clients)+para(k.hope)+'<p>С уважением,</p>'+
    '<div class="ks"><div class="sm">Исполнитель: '+esc(d.mgr||'')+',<br>отдел продаж, моб.: '+esc(d.mgrPhone||'')+'</div>'+(u.stamp&&d.stamp!==false?'<img class="st" src="'+esc(u.stamp)+'" alt="">':'')+'</div>'+
-   '<div class="kf"><i></i>'+foot+'</div></div>';
+   '<div class="kf"><i></i><div class="kfr"><div>'+foot+'</div>'+(inci?'<div class="kb"><img src="'+esc(u.inci)+'" alt=""><div>www.incigsyuasa.com.tr</div></div>':'')+'</div></div></div>';
 }
 function qtPrint(q){
-  Promise.all([api.assetUrl(CO.cur,'logo'),api.assetUrl(CO.cur,'stamp')]).then(function(u){
+  Promise.all([api.assetUrl(CO.cur,'logo'),api.assetUrl(CO.cur,'stamp'),api.assetUrl(CO.cur,'brand_inci')]).then(function(u){
     var r=$('#printRoot');if(!r){r=document.createElement('div');r.id='printRoot';document.body.appendChild(r);}
-    r.innerHTML=qtDocHtml(q,{logo:u[0],stamp:u[1]});
+    r.innerHTML=qtDocHtml(q,{logo:u[0],stamp:u[1],inci:u[2]});
     var imgs=[].slice.call(r.querySelectorAll('img'));
     Promise.all(imgs.map(function(im){return im.decode?im.decode().catch(function(){}):Promise.resolve();})).then(function(){setTimeout(function(){window.print();},60);});
   });
@@ -1208,11 +1286,12 @@ function qtAcceptOpen(q){
 var _ce=coErr;coErr=function(e){var m=String((e&&e.message)||e||'');return m.indexOf('LOCKED')>=0?t('qt_locked'):_ce(e);};
 /* ---- company KP settings tab ---- */
 function coKpHtml(){
-  var k=coKp(),f=KP_FIELDS.map(function(x){var v=k[x[0]]!=null?k[x[0]]:'';return '<div><label class="f" for="kp_'+x[0]+'">'+esc(t(x[1]))+'</label>'+(x[2]==='ta'?'<textarea class="in" id="kp_'+x[0]+'" rows="'+(x[0]==='footer'||x[0]==='block'?3:4)+'">'+esc(v)+'</textarea>':'<input class="in" id="kp_'+x[0]+'" '+(x[2]==='num'?'type="number" min="0" ':'')+'value="'+esc(v)+'">')+'</div>';}).join('');
-  return '<p style="color:var(--steel);margin:10px 0">'+esc(t('kp_private'))+'</p><div class="qg" style="margin-bottom:12px"><div><label class="f">'+esc(t('kp_logo'))+'</label><input type="file" accept="image/png,image/jpeg" data-up="logo"><div><img id="kpImgLogo" alt="" style="max-height:48px;margin-top:6px"></div></div><div><label class="f">'+esc(t('kp_stamp'))+'</label><input type="file" accept="image/png" data-up="stamp"><div><img id="kpImgStamp" alt="" style="max-height:90px;margin-top:6px"></div></div></div>'+
+  var k=coKp(),f=KP_FIELDS.map(function(x){var v=k[x[0]]!=null?k[x[0]]:'';return '<div><label class="f" for="kp_'+x[0]+'">'+esc(t(x[1]))+'</label>'+(x[2]==='ta'?'<textarea class="in" id="kp_'+x[0]+'" rows="'+(x[0]==='footer'?3:(x[0].indexOf('b_')===0?9:4))+'">'+esc(v)+'</textarea>':'<input class="in" id="kp_'+x[0]+'" '+(x[2]==='num'?'type="number" min="0" ':'')+'value="'+esc(v)+'">')+'</div>';}).join('');
+  var up=ASSETS.map(function(x){return '<div><label class="f">'+esc(t(x[1]))+'</label><input type="file" accept="image/png,image/jpeg" data-up="'+x[0]+'"><div><img id="kpImg'+x[2]+'" alt="" style="max-height:56px;margin-top:6px"></div></div>';}).join('');
+  return '<p style="color:var(--steel);margin:10px 0">'+esc(t('kp_private'))+'</p><div class="qg" style="margin-bottom:12px">'+up+'</div>'+
    '<div style="display:grid;gap:10px;max-width:760px">'+f+'</div><div style="margin:14px 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="kpSave">'+esc(t('qt_save'))+'</button><button class="btn dark" data-act="kpSample">'+esc(t('kp_sample'))+'</button></div><div id="kpmsg" role="status"></div>';
 }
-function coKpImgs(){['logo','stamp'].forEach(function(kind){api.assetUrl(CO.cur,kind).then(function(u){var im=$('#kpImg'+(kind==='logo'?'Logo':'Stamp'));if(im&&u)im.src=u;});});}
+function coKpImgs(){ASSETS.forEach(function(x){api.assetUrl(CO.cur,x[0]).then(function(u){var im=$('#kpImg'+x[2]);if(im&&u)im.src=u;});});}
 function kpRead(){var o={};KP_FIELDS.forEach(function(x){var el=$('#kp_'+x[0]);if(el)o[x[0]]=x[2]==='num'?(Number(el.value)||0):el.value;});return o;}
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-act]');if(!a)return;var act=a.getAttribute('data-act'),id=a.getAttribute('data-id');
@@ -1223,13 +1302,13 @@ document.addEventListener('click',function(e){
   else if(act==='qtAcceptGo'){var idx=[];document.querySelectorAll('#modalRoot [data-pick]').forEach(function(c){if(c.checked)idx.push(+c.getAttribute('data-pick'));});api.acceptQuote(id,idx).then(function(){closeModal();toast(t('qt_acc_ok'));coRender();}).catch(function(er){coShow('qtmsg',coErr(er),'err');});}
   else if(act==='qtCancel'){if(confirm(t('del_q')))api.cancelQuote(id).then(coRender).catch(function(er){toast(coErr(er));});}
   else if(act==='qtDel'){if(confirm(t('del_q')))api.delQuote(id).then(coRender).catch(function(er){toast(coErr(er));});}
-  else if(act==='kpSample'){Object.keys(KP_SAMPLE).forEach(function(kk){var el=$('#kp_'+kk);if(el&&kk!=='offset'&&kk!=='block')el.value=KP_SAMPLE[kk];});}
+  else if(act==='kpSample'){Object.keys(KP_SAMPLE).forEach(function(kk){var el=$('#kp_'+kk);if(el&&kk!=='offset')el.value=KP_SAMPLE[kk];});}
   else if(act==='kpSave'){var kp=kpRead();api.saveKp(CO.cur,kp).then(function(){var c=coCurObj();if(c)c.kp=kp;coShow('kpmsg',t('kp_saved'),'ok');}).catch(function(er){coShow('kpmsg',coErr(er),'err');});}
   else if(act==='qtRow'&&QF){var i=a.getAttribute('data-i');if(i==='add')QF.items.push(qtNewItem());else QF.items.splice(+i,1);if(!QF.items.length)QF.items.push(qtNewItem());$('#qtItems').innerHTML=qtItemsHtml();qtTotals();}
   else if(act==='qtSave'&&QF){
-    var items=QF.items.filter(function(it){return String(it.name||'').trim()&&Number(it.qty)>0;}).map(function(it){return {pid:it.pid||'',name:String(it.name).trim(),mfr:it.mfr||'',unit:it.unit||'шт',qty:Number(it.qty),price:Number(it.price)||0,deliv:it.deliv||'',warr:it.warr||'',z:!!it.z};});
+    var items=QF.items.filter(function(it){return String(it.name||'').trim()&&Number(it.qty)>0;}).map(function(it){return {pid:it.pid||'',bk:it.bk||'',name:String(it.name).trim(),mfr:it.mfr||'',unit:it.unit||'шт',qty:Number(it.qty),price:Number(it.price)||0,deliv:it.deliv||'',warr:it.warr||'',z:!!it.z};});
     if(!String(QF.client).trim()||!items.length){coShow('qtmsg',t('qt_need'),'err');return;}
-    var kk2=qtCalc(items,QF.discT,QF.discV),data={lang:'ru',tech:{n:QF.techN,s:QF.techS,r:QF.techR},mgr:QF.mgr,mgrPhone:QF.mgrPhone,payment:QF.payment,block:QF.block,discT:QF.discT,discV:Number(QF.discV)||0,stamp:!!QF.stamp,items:items};
+    var kk2=qtCalc(items,QF.discT,QF.discV),data={lang:'ru',tech:{n:QF.techN,s:QF.techS,r:QF.techR},mgr:QF.mgr,mgrPhone:QF.mgrPhone,payment:QF.payment,block:QF.block,unitCol:(QF.unitCol===null?!String(QF.techN).trim():QF.unitCol),discT:QF.discT,discV:Number(QF.discV)||0,stamp:!!QF.stamp,items:items};
     api.saveQuote(CO.cur,QF.id,String(QF.client).trim(),kk2.total,QF.cur,data).then(function(){closeModal();QF=null;coRender();}).catch(function(er){coShow('qtmsg',coErr(er),'err');});
   }
 });
@@ -1248,12 +1327,12 @@ function qtOnField(e){
     var it=QF.items[+x.getAttribute('data-i')];if(!it)return;
     if(f==='pid'){
       it.pid=x.value;var r=CO.rows.filter(function(z){return z.id===x.value;})[0];
-      if(r){var sp=qtSpec(r);it.name=r.name+(r.brand?' '+r.brand:'')+(sp?' ('+sp+')':'');it.unit=qtUnit(r.unit);if(r.price!=null&&r.price!=='')it.price=r.price;it._dd=true;it.warr='';qtDefD(it);}
+      if(r){it.bk=bkOf(r.brand,r.category);var pf=BK[it.bk]||{};it.mfr=pf.mfr||it.mfr;it.unit=pf.unit||qtUnit(r.unit);it._an=true;it.name=qtName(it);if(r.price!=null&&r.price!=='')it.price=r.price;it._dd=true;it.warr=pf.warr||'';qtDefD(it);if(!it.warr)it.warr=QD.w;}
       $('#qtItems').innerHTML=qtItemsHtml();
     }else if(f==='z'){it.z=x.checked;}
     else{
-      it[f]=x.value;if(f==='deliv')it._dd=false;
-      if(f==='qty'){qtDefD(it);var dEl=x.parentNode.querySelector('[data-qf=deliv][data-i="'+x.getAttribute('data-i')+'"]');if(dEl)dEl.value=it.deliv;}
+      it[f]=x.value;if(f==='deliv')it._dd=false;if(f==='name')it._an=false;
+      if(f==='qty'){qtDefD(it);var ii=x.getAttribute('data-i'),dEl=x.parentNode.querySelector('[data-qf=deliv][data-i="'+ii+'"]');if(dEl)dEl.value=it.deliv;if(it._an!==false&&it.pid){it.name=qtName(it);var nEl=x.parentNode.querySelector('[data-qf=name][data-i="'+ii+'"]');if(nEl)nEl.value=it.name;}}
     }
     qtTotals();
   }
