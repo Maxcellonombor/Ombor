@@ -240,6 +240,7 @@ h1,h2,h3{font-weight:800;letter-spacing:0}
 <div id="modalRoot"></div>
 <div id="toastRoot"></div>
 
+<script src="site-config.js"></script>
 <script>
 (function(){
 'use strict';
@@ -1073,7 +1074,8 @@ document.addEventListener('submit',function(e){
 
 
 /* ============ SITE CONFIG (o'zgartiring) ============ */
-var SITE={name:'ForkliftCell',owner:'Maxcellon',phones:['+998 90 000 00 00','+998 71 000 00 00'],telegram:'maxcellon',email:'info@example.uz',address:'Toshkent, O\u2018zbekiston',hours:'Du\u2013Sha 09:00\u201318:00'};
+var SITE_DEF={name:'ForkliftCell',owner:'Maxcellon',phones:['+998 90 000 00 00','+998 71 000 00 00'],telegram:'maxcellon',email:'info@example.uz',address:'Toshkent, O\u2018zbekiston',hours:'Du\u2013Sha 09:00\u201318:00'};
+var SITE=Object.assign({},SITE_DEF,window.SITE_CONFIG||{});
 var ST={
 uz:{n_size:'Razmer bo\u2018yicha qidiruv',n_list:'E\u2019lonlar',n_ombor:'Ombor',n_about:'Biz haqimizda',n_contact:'Kontakt',call:'Qo\u2018ng\u2018iroq',
  ad1t:'Li-ion akkumulyatorlar',ad1d:'Texnik xizmat talab qilmaydi, tez zaryadlanadi.',ad1c:'E\u2019lonlarni ko\u2018rish',
