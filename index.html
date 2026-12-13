@@ -1161,7 +1161,7 @@ var CO={list:[],cur:null,sub:'stock',rows:[]};
 function coCurObj(){return CO.list.filter(function(x){return x.id===CO.cur;})[0]||null;}
 function coRole(){var c=coCurObj();return c?c.role:'';}
 function coWrite(){var r=coRole();return r==='director'||r==='sklad';}
-function coErr(e){var m=String((e&&e.message)||e||'');return m.indexOf('INSUFFICIENT')>=0?t('wh_short'):m.indexOf('NOUSER')>=0?t('wh_nouser'):m.indexOf('LASTDIR')>=0?t('wh_lastdir'):t('err');}
+function coErr(e){var m=String((e&&e.message)||e||'');return m.indexOf('INSUFFICIENT')>=0?t('wh_short'):m.indexOf('NOUSER')>=0?t('wh_nouser'):m.indexOf('LASTDIR')>=0?t('wh_lastdir'):t('err')+(m&&m!=='[object Object]'?' ('+m.slice(0,200)+')':'');}
 function coShow(id,msg,cls){var m=$('#'+id);if(m)m.innerHTML='<div class="'+cls+'">'+esc(msg)+'</div>';}
 function renderCompany(){
   var P=$('#dpanel');
