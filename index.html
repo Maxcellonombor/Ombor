@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0D3B2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#12202B; --ink2:#1D3142; --steel:#4A6275; --line:#CAD4DB; --paper:#EEF1F3; --card:#fff;
@@ -229,6 +229,27 @@ h1,h2,h3{font-weight:800;letter-spacing:0}
 .kp .kfr>div:first-child{width:100mm;margin:0 auto}
 .kp .kb img{width:27mm;height:auto;margin:0 auto 1mm}
 @media print{@page{size:A4;margin:12.5mm 12.8mm 8mm 20mm}}
+/* ---- Word kabi: sarlavha va pastki kolontitul har betda bir joyda ---- */
+.kp{padding-bottom:0}
+.kp .khd{position:fixed;top:14mm;left:18.6mm}
+.kp .khd .lg{margin:0}
+.kp .kft{position:fixed;left:20mm;bottom:8mm;width:177.2mm;color:#404040;font-size:7pt;line-height:1.3}
+.kp .kft .ln{display:block;width:167mm;height:0;border-top:1mm solid #27b4bb;background:none;margin:0 auto 1.6mm}
+.kp .kfg{display:grid;grid-template-columns:32mm 110mm 32mm;justify-content:center}
+.kp .kfc{text-align:center;white-space:normal;overflow-wrap:anywhere;padding:0 2mm}
+.kp .kfr img{display:block;width:27mm;height:auto;margin:.8mm 0 0 1.8mm}
+.kp .kfr div{font-size:7pt;margin-left:1.8mm}
+.kp .kw{display:table;table-layout:fixed;width:177.2mm;margin-left:20mm}
+.kp .kwh{display:table-header-group}.kp .kwh>div{height:24mm}
+.kp .kwb{display:table-row-group}
+.kp .kwf{display:table-footer-group}.kp .kwf>div{height:28mm}
+.kp .kt{margin:6mm 0 3mm}
+@media print{@page{size:A4;margin:0}}
+.kp table.kw{display:table;width:177.2mm;margin:0 0 0 20mm;border-collapse:collapse;table-layout:fixed}
+.kp table.kw>thead>tr>td,.kp table.kw>tfoot>tr>td,.kp table.kw>tbody>tr>td{border:0;padding:0;font-size:inherit;text-align:left;vertical-align:top}
+.kp .sph{height:24mm}.kp .spf{height:28mm}
+.kp tr{break-inside:avoid;page-break-inside:avoid}
+.kp .kfg>.kfr{display:block;gap:0}
 </style>
 </head>
 <body>
@@ -1529,20 +1550,21 @@ function qtDocHtml(q,u){
   var payLine=(joined.indexOf('{{PAYTERMS}}')<0&&pay)?'<p><b>Условия оплаты:</b> '+esc(pay)+'</p>':'';
   var foot=String(k.footer||'').split('\n').filter(function(x){return x.trim();}).map(function(x){return '<div>'+esc(x)+'</div>';}).join('');
   var inci=u.inci&&items.some(function(i){return i.bk==='inci';});
-  return '<div class="kp"><div class="kh">'+(u.logo?'<img class="lg" src="'+esc(u.logo)+'" alt="">':'<b>'+esc(c.name||'')+'</b>')+'</div>'+
-   '<div class="kt"><div>№: '+esc(qtNum(q))+'<br>Дата: '+esc(dt.toLocaleDateString('ru-RU'))+'</div><div style="text-align:right">Руководству<br>ООО «'+esc(q.client)+'»</div></div>'+
+  var head='<div class="khd">'+(u.logo?'<img class="lg" src="'+esc(u.logo)+'" alt="">':'<b>'+esc(c.name||'')+'</b>')+'</div>';
+  var foo='<div class="kft"><i class="ln"></i><div class="kfg"><div></div><div class="kfc">'+foot+'</div><div class="kfr">'+(inci?'<img src="'+esc(u.inci)+'" alt=""><div>www.incigsyuasa.com.tr</div>':'')+'</div></div></div>';
+  var body='<div class="kt"><div>№: '+esc(qtNum(q))+'<br>Дата: '+esc(dt.toLocaleDateString('ru-RU'))+'</div><div style="text-align:right">Руководству<br>ООО «'+esc(q.client)+'»</div></div>'+
    '<h2>Коммерческое предложение</h2>'+para(k.intro1)+para((k.intro2||'')+(hasTech?':':' согласно техническому заданию:'))+cap+
    '<table><thead><tr><th>№</th><th>Наименование</th><th>Произ-во</th><th>Един. изм</th><th>Кол-во</th>'+(uc?'<th>Цена за ед., '+esc(cur)+' с НДС</th>':'')+'<th>Стоимость, '+esc(cur)+' с НДС</th><th>Срок поставки</th><th>Гарантийный срок</th></tr></thead><tbody>'+rows+'</tbody></table>'+
    blockHtml+payLine+para(k.clients)+para(k.hope)+'<p>С уважением,</p>'+
-   '<div class="ks"><div class="sm">Исполнитель: '+esc(d.mgr||'')+',<br>отдел продаж, моб.: '+esc(d.mgrPhone||'')+'</div>'+(u.stamp&&d.stamp!==false?'<img class="st" src="'+esc(u.stamp)+'" alt="">':'')+'</div>'+
-   '<div class="kf"><i></i><div class="kfr"><div>'+foot+'</div>'+(inci?'<div class="kb"><img src="'+esc(u.inci)+'" alt=""><div>www.incigsyuasa.com.tr</div></div>':'')+'</div></div></div>';
+   '<div class="ks"><div class="sm">Исполнитель: '+esc(d.mgr||'')+',<br>отдел продаж, моб.: '+esc(d.mgrPhone||'')+'</div>'+(u.stamp&&d.stamp!==false?'<img class="st" src="'+esc(u.stamp)+'" alt="">':'')+'</div>';
+  return '<div class="kp">'+head+foo+'<table class="kw"><thead><tr><td><div class="sph"></div></td></tr></thead><tfoot><tr><td><div class="spf"></div></td></tr></tfoot><tbody><tr><td>'+body+'</td></tr></tbody></table></div>';
 }
 function qtPrint(q){
   Promise.all([api.assetUrl(CO.cur,'logo'),api.assetUrl(CO.cur,'stamp'),api.assetUrl(CO.cur,'brand_inci')]).then(function(u){
     var r=$('#printRoot');if(!r){r=document.createElement('div');r.id='printRoot';document.body.appendChild(r);}
     r.innerHTML=qtDocHtml(q,{logo:u[0],stamp:u[1],inci:u[2]});
     var imgs=[].slice.call(r.querySelectorAll('img'));
-    Promise.all(imgs.map(function(im){return im.decode?im.decode().catch(function(){}):Promise.resolve();})).then(function(){setTimeout(function(){window.print();},60);});
+    Promise.all(imgs.map(function(im){return im.decode?im.decode().catch(function(){}):Promise.resolve();}).concat([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()])).then(function(){setTimeout(function(){window.print();},80);});
   });
 }
 function qtFind(id){return (CO.quotes||[]).filter(function(x){return x.id===id;})[0];}
